@@ -165,9 +165,10 @@ function extractedFor (slug) {
   return extractedDesignCodes.get(`${slug}-design-code`)
 }
 
-// Landing page for design codes, linking to the guidance and the finder (as in v2)
-router.get('/design-code', (req, res) => {
-  res.render(`${VIEWS}/design-code`)
+// The finder used to be at /design-code/find: it's now the Design code page itself
+router.get('/design-code/find', (req, res) => {
+  const query = new URLSearchParams(req.query).toString()
+  res.redirect(`${BASE_URL}/design-code${query ? `?${query}` : ''}`)
 })
 
 // Guidance on preparing a design code
@@ -277,9 +278,10 @@ function boundaryUrl (areaId, pin) {
   return `${BASE_URL}/design-code/find/boundary?${params}`
 }
 
-// Figma node 1268:39405: search for a local authority, postcode or area. One match goes straight to
-// "Add a location boundary"; several are listed to choose from.
-router.get('/design-code/find', (req, res) => {
+// The Design code page (Figma node 1424:45054), which replaced v5's landing page: search for a
+// local authority, postcode or area. One match goes straight to "Add a location boundary"; several
+// are listed to choose from. "Learn more about design codes" is under Related content.
+router.get('/design-code', (req, res) => {
   const search = String(req.query.q || '').trim()
   if (!('q' in req.query)) return res.render(`${VIEWS}/design-code/find`, { search })
 
@@ -319,14 +321,14 @@ function readBoundary (value) {
   return points.length >= 3 ? points : null
 }
 
-// Figma node 1367:41746: the area on a map, where a polygon or square can be drawn round a specific
+// Figma node 1408:43091: the area on a map, where a polygon or square can be drawn round a specific
 // part of it. The map works out roughly what kind of place the boundary is (as v4's does), and the
 // counts on the left say how many design requirements are for it. Continue goes to the list.
 // Drawing is optional: without a boundary, the list has every requirement in the area.
 router.get('/design-code/find/boundary', (req, res) => {
   const area = designCodeData.areas.find(item => item.id === req.query.area)
   const extracted = area && extractedFor(area.designCode)
-  if (!extracted) return res.redirect(`${BASE_URL}/design-code/find`)
+  if (!extracted) return res.redirect(`${BASE_URL}/design-code`)
 
   const lat = Number(req.query.lat)
   const lng = Number(req.query.lng)
@@ -368,7 +370,7 @@ router.get('/design-code/find/results', (req, res) => {
   const codes = (area ? [area] : designCodeData.areas)
     .map(item => ({ area: item, slug: item.designCode, extracted: extractedFor(item.designCode) }))
     .filter(item => item.extracted)
-  if (!codes.length) return res.redirect(`${BASE_URL}/design-code/find`)
+  if (!codes.length) return res.redirect(`${BASE_URL}/design-code`)
 
   const filters = filterOptions.readFilters(req.query)
   const kind = area && placeKinds.KINDS[req.query.kind] ? String(req.query.kind) : ''
@@ -421,8 +423,9 @@ router.get('/design-code/find/results', (req, res) => {
         { key: 'Design code', value: item.extracted.title },
         { key: 'Feature', value: rule.features.map(featureName).join(', ') },
         { key: 'Issue', value: rule.nationalDesignIssue || '' },
-        { key: 'Development type', value: rule.developmentTypes.join(', ') }
-      ].filter(row => row.value)
+        // On one shortened line, with Expand to see them all (v5-results.js)
+        { key: 'Development type', types: rule.developmentTypes }
+      ].filter(row => row.value || (row.types && row.types.length))
     }))
     .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }))
 
@@ -446,9 +449,21 @@ router.get('/design-code/find/results', (req, res) => {
     if (req.query[key]) boundaryParams.set(key, String(req.query[key]))
   }
 
+  const boundaryHref = `${BASE_URL}/design-code/find/boundary?${boundaryParams}`
+  const lat = Number(req.query.lat)
+  const lng = Number(req.query.lng)
+
   res.render(`${VIEWS}/design-code/results`, {
     area,
     kind,
+    // "Your location" at the top of the filters: a small map of the area, the boundary drawn or the
+    // place searched for, and "Amend your selection" back to the boundary page
+    location: area && {
+      area: area.id,
+      pin: Number.isFinite(lat) && Number.isFinite(lng) && req.query.lat && req.query.lng ? { lat, lng } : null,
+      boundary: readBoundary(req.query.boundary),
+      amendHref: boundaryHref
+    },
     filters,
     filterGroups: groups,
     appliedFilters,
@@ -461,7 +476,7 @@ router.get('/design-code/find/results', (req, res) => {
       .filter(key => req.query[key] && (key !== 'kind' || kind))
       .map(key => ({ name: key, value: String(req.query[key]) })),
     clearHref: resultsUrl(key => !['area', 'lat', 'lng', 'place'].includes(key)),
-    backHref: area ? `${BASE_URL}/design-code/find/boundary?${boundaryParams}` : `${BASE_URL}/design-code/find`,
+    backHref: area ? boundaryHref : `${BASE_URL}/design-code`,
     questionsHref: area && area.id === 'east-riding' ? `${BASE_URL}/design-code/east-riding/questions` : ''
   })
 })
@@ -899,7 +914,7 @@ router.get('/design-code/:code', (req, res, next) => {
         : expected.developmentTypes.map(value => filterOptions.optionText(filterOptions.DEVELOPMENT_TYPES, value)).join(' or '),
       changeHref: questionsUrl(req.params.code, journey.path[journey.path.length - 1])
     },
-    backHref: cameFromEntity ? referrerPath : BASE_URL + '/design-code/find?area=' + page.designCode.area,
+    backHref: cameFromEntity ? referrerPath : BASE_URL + '/design-code?area=' + page.designCode.area,
     code: req.params.code,
     ...page,
     appliedFilters,

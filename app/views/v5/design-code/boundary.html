@@ -1,7 +1,7 @@
 {% extends "v5/layouts/main.html" %}
 
 {#
-  v5: "Add a location boundary", from the Figma frame (node 1367:41746). After searching for an
+  v5: "Add a location boundary", from the Figma frame (node 1408:43091). After searching for an
   area, its map, where a polygon or square can be drawn round a specific part of it. The counts say
   how many design requirements there are: for the whole area, or once a boundary is drawn, for the
   kind of place it is. Drawing is optional. Continue goes to the list of design requirements
@@ -9,7 +9,6 @@
 #}
 
 {% set pageName = "Add a location boundary - " + area.council %}
-{% set mainClasses = "app-dc-page__main" %}
 
 {% block stylesheets %}
   {{ super() }}
@@ -18,14 +17,13 @@
 
 {% block beforeContent %}
   {{ super() }}
-  {{ govukBackLink({ text: "Back", href: baseUrl + "/design-code/find", classes: "app-dc-page__back-link" }) }}
+  {{ govukBackLink({ text: "Back", href: baseUrl + "/design-code" }) }}
 {% endblock %}
 
 {% block content %}
 <div class="app-v5-boundary">
   <div class="app-v5-boundary__details">
     <div>
-      <span class="govuk-caption-m app-v5-boundary__caption">{{ area.council }}</span>
       <h1 class="govuk-heading-l app-v5-boundary__title">Add a location boundary</h1>
       <p class="govuk-body">You can add a location boundary for a specific area using a polygon or square.</p>
 
@@ -38,7 +36,7 @@
         ]
       }) }}
 
-      {# What kind of place the boundary looks like, once one is drawn #}
+      {# Shown when a boundary is drawn outside the area #}
       <p class="govuk-body-s app-v5-boundary__place" id="v5-place" aria-live="polite" hidden></p>
     </div>
 
@@ -54,7 +52,7 @@
       <input type="hidden" name="kind" value="">
       {{ govukButton({ text: "Continue", classes: "govuk-!-margin-bottom-0" }) }}
       <p class="govuk-body govuk-!-margin-bottom-0">
-        <a class="govuk-link" href="{{ baseUrl }}/design-code/find">Search for design requirements in a different area</a>
+        <a class="govuk-link" href="{{ baseUrl }}/design-code">Search for design requirements in a different area</a>
       </p>
     </form>
   </div>

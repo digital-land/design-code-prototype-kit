@@ -1,18 +1,15 @@
 {% extends "v5/layouts/main.html" %}
 
 {#
-  v5: search for the area to find design requirements for (Figma node 1268:39405). One match goes
-  straight to "Add a location boundary" (boundary.html); several are listed to choose from. See the
-  find route in app/routes/v5.js.
+  v5's Design code page (Figma node 1424:45054), at /v5/design-code: search for the area to find
+  design requirements for. It replaced the landing page, so it has no back link, and links to the
+  guidance under Related content. One match goes straight to "Add a location boundary"
+  (boundary.html); several are listed to choose from. See the /design-code route in app/routes/v5.js.
 #}
 
 {% set heading = "Find design requirements for an area" %}
 {% set pageName = ("Error: " if error else "") + heading %}
 
-{% block beforeContent %}
-  {{ super() }}
-  {{ govukBackLink({ text: "Back", href: baseUrl + "/design-code" }) }}
-{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
@@ -24,7 +21,7 @@
       }) }}
     {% endif %}
 
-    <form action="{{ baseUrl }}/design-code/find" method="get" novalidate>
+    <form action="{{ baseUrl }}/design-code" method="get" novalidate>
       {{ govukInput({
         id: "area-search",
         name: "q",
@@ -39,7 +36,7 @@
       {{ govukButton({ text: "Search", classes: "app-v4-search__button" }) }}
     </form>
 
-    <p class="govuk-body"><a class="govuk-link" href="{{ baseUrl }}/design-code/find/results">View all design requirements</a></p>
+    <p class="govuk-body"><a class="govuk-link" href="{{ baseUrl }}/design-code/find/results">View design requirements for all authorities in England</a></p>
 
     {# Several areas match: choose one #}
     {% if choices %}
@@ -54,5 +51,14 @@
       </ul>
     {% endif %}
   </div>
+
+  <aside class="govuk-grid-column-one-third app-related" role="complementary">
+    <h2 class="govuk-heading-s app-related__heading" id="related-content">Related content</h2>
+    <nav aria-labelledby="related-content">
+      <ul class="govuk-list">
+        <li><a class="govuk-link" href="{{ baseUrl }}/design-code/learn">Learn more about design codes</a></li>
+      </ul>
+    </nav>
+  </aside>
 </div>
 {% endblock %}

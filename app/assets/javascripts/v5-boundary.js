@@ -1,5 +1,5 @@
-// v5: "Add a location boundary" (Figma node 1367:41746). The area that was searched for on a
-// map that stays on it (as in v4), where a polygon or square can be drawn round a specific part of
+// v5: "Add a location boundary" (Figma node 1408:43091). The area that was searched for, its whole
+// outline shown on a map that can be zoomed and moved freely, where a polygon or square can be drawn round a specific part of
 // it. The map works out roughly what kind of place the boundary is, from the map's colours (as in
 // v4), and the counts beside it say how many design requirements are for that kind of place.
 // Continue takes the boundary and its kind of place to the list of design requirements.
@@ -36,14 +36,6 @@
   var areaGeometry = null
   var areaBounds = null
 
-  // Keep the map on the area: it can't be dragged away from it, or zoomed out past it
-  function lockToArea () {
-    var limit = areaBounds.pad(0.35)
-    map.setMaxBounds(limit)
-    map.options.maxBoundsViscosity = 1
-    map.setMinZoom(Math.max(map.getBoundsZoom(limit, false) - 1, 5))
-  }
-
   fetch(data.boundaries)
     .then(function (response) { return response.json() })
     .then(function (geojson) {
@@ -61,14 +53,12 @@
         var points = data.boundary.map(function (point) { return L.latLng(point[0], point[1]) })
         map.fitBounds(L.latLngBounds(points), padding)
         restoreBoundary(points)
-      } else if (data.pin) {
-        // A postcode or town: centre on it, zoomed in a little
-        map.setView([data.pin.lat, data.pin.lng], 13)
-        setPin(L.latLng(data.pin.lat, data.pin.lng))
       } else {
+        // Arriving: the council's whole outline, with a pin on the postcode or town searched for.
+        // The map can then be zoomed and moved freely.
         map.fitBounds(areaBounds, padding)
+        if (data.pin) setPin(L.latLng(data.pin.lat, data.pin.lng))
       }
-      lockToArea()
     })
 
   // ---- Is a place in the area? ----
@@ -157,14 +147,9 @@
     if (details && count) {
       kindInput.value = kind
       requirementsCount.textContent = count
-      setNote('This looks like ' + details.label + ', so ' + count + ' of the ' + total +
-        ' design requirements are for it.')
     } else {
       kindInput.value = ''
       requirementsCount.textContent = total
-      setNote(details
-        ? 'This looks like ' + details.label + ', but no design requirements are just for ' + details.plural + ', so all ' + total + ' are shown.'
-        : 'We could not tell what kind of place this is, so all ' + total + ' design requirements are shown.')
     }
   }
 
@@ -183,7 +168,7 @@
       return
     }
     kindInput.value = ''
-    setNote('Checking what kind of place this is…')
+    setNote('') // Only the outside-the-area message shows here, not the kind of place
     placeKind(samples || [centre]).then(function (kind) {
       if (current === lookup) showKind(kind)
     })

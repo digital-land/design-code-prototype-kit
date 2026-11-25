@@ -13,12 +13,11 @@
 #}
 
 {% set pageName = rule.title + " (" + rule.printedReference + ") - " + designCode.name %}
-{% set mainClasses = "app-dc-page__main" %}
 
 {% block beforeContent %}
   {{ super() }}
   {# Back to the list of design requirements #}
-  {{ govukBackLink({ text: "Back", href: backHref, classes: "app-dc-page__back-link" }) }}
+  {{ govukBackLink({ text: "Back", href: backHref }) }}
 {% endblock %}
 
 {% block content %}

@@ -3175,9 +3175,9 @@ summary.app-dc-applied__summary {
   max-width: 100%;
 }
 
-// ---- v5: "Add a location boundary" (Figma node 1367:41746) ----
+// ---- v5: "Add a location boundary" (Figma node 1408:43091) ----
 
-// The area's name, the counts and Continue on the left; the map on the right
+// The heading, the counts and Continue on the left; the map on the right
 .app-v5-boundary {
   display: flex;
   flex-direction: column;
@@ -3199,10 +3199,6 @@ summary.app-dc-applied__summary {
   @include govuk-media-query($from: desktop) {
     flex: 0 0 377px;
   }
-}
-
-.app-v5-boundary__caption {
-  margin-bottom: 20px;
 }
 
 .app-v5-boundary__title {
@@ -3232,7 +3228,7 @@ summary.app-dc-applied__summary {
   }
 }
 
-// "This looks like a street, so…", under the counts
+// "This boundary is outside…", under the counts
 .app-v5-boundary__place {
   margin: govuk-spacing(3) 0 0;
   color: govuk-functional-colour("secondary-text");
@@ -3290,15 +3286,35 @@ summary.app-dc-applied__summary {
   margin-bottom: 0;
 }
 
-// "Apply filter", the width of the filters, with "Clear filters" under it
+// "Apply filter", with "Clear filters" under it, just under the "Filter" heading
 .app-v5-filters__actions {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+}
 
-  .govuk-button {
-    width: 100%;
+// "Your location" at the top of the filters: a small map, with "Amend your selection" under it
+.app-v5-location {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.app-v5-location__label.govuk-body {
+  margin: 0;
+  color: govuk-functional-colour("secondary-text");
+}
+
+.app-v5-location__map {
+  box-sizing: border-box;
+  width: 100%;
+  height: 140px;
+  border: 1px solid govuk-functional-colour("border");
+
+  .leaflet-control-attribution {
+    font-size: 10px;
   }
 }
 
@@ -3318,26 +3334,33 @@ summary.app-dc-applied__summary {
 .app-v5-results__bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: govuk-spacing(2);
   margin-bottom: 20px;
 }
 
 .app-v5-requirements {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   margin: 0 0 govuk-spacing(6);
 }
 
-// A design requirement: its title, a sentence or so, then what it is
+// A design requirement, as a card (Figma "Design code v1"): its title, a sentence or so, then a
+// table of what it is
 .app-v5-requirement {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 15px;
   margin: 0;
-  padding: 20px 10px;
-  border-top: 1px solid govuk-functional-colour("border");
+  padding: 20px 25px;
+  border: 1px solid govuk-functional-colour("border");
+  border-radius: 8px;
+  background: govuk-colour("white");
 
-  &:last-child {
-    border-bottom: 1px solid govuk-functional-colour("border");
+  @media (max-width: 40.0525em) {
+    padding: 15px;
   }
 }
 
@@ -3346,30 +3369,158 @@ summary.app-dc-applied__summary {
 }
 
 .app-v5-requirement__description.govuk-body {
-  margin: 0 0 10px;
+  @include govuk-font($size: 16);
+  margin: 0 0 5px;
 }
 
 .app-v5-requirement__details {
   @include govuk-font($size: 16);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  font-size: 14px; // As in the Figma design: GOV.UK Frontend has no 14px size
+  line-height: 20px;
   margin: 0;
 }
 
-// "Design code: Chatham Centre Design Code": the key in grey
+// "Design code | Chatham Centre Design Code": the key in bold, a line under each row but the last
 .app-v5-requirement__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 5px 0;
+  border-bottom: 1px solid govuk-functional-colour("border");
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
   dt {
-    display: inline;
-    color: govuk-functional-colour("secondary-text");
+    flex: 0 0 135px;
+    font-weight: $govuk-font-weight-bold;
   }
 
   dd {
-    display: inline;
+    flex: 1 1 0;
+    min-width: 0;
     margin: 0;
+  }
+
+  @media (max-width: 40.0525em) {
+    gap: 15px;
+
+    dt {
+      flex-basis: 110px;
+    }
+  }
+}
+
+// "RULE", above the title
+.app-v5-requirement__tag.govuk-tag {
+  @include govuk-font($size: 16, $weight: bold);
+  align-self: flex-start;
+  padding: 5px 8px 4px;
+  color: #0f385c;
+  background-color: #d2e2f1;
+  text-transform: uppercase;
+}
+
+// The development types, one to a line, with "Collapse" beside them. Collapsed: on one line, cut
+// short, with "Expand".
+.app-v5-types {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.app-v5-types__list.govuk-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+
+  > li {
+    margin-bottom: 0;
+  }
+}
+
+.app-v5-types--collapsed .app-v5-types__list {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  > li {
+    display: inline;
+  }
+
+  > li + li::before {
+    content: ", ";
+  }
+}
+
+.app-v5-types__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 17px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: govuk-functional-colour("text");
+  background: none;
+  font: inherit;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus {
+    @include govuk-focused-text;
+  }
+}
+
+.app-v5-types__toggle-text {
+  text-decoration: underline;
+}
+
+.app-v5-types__icon {
+  flex: none;
+  margin: -1px 0 -1px;
+  transform: rotate(180deg);
+
+  .app-v5-types--collapsed & {
+    transform: none;
+  }
+}
+
+// "Sorted by" and its select, beside the number of results
+.app-v5-results__sort {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  .govuk-label {
+    margin: 0;
+  }
+
+  .govuk-select {
+    min-width: 0;
   }
 }
 
 .app-v5-pagination {
   justify-content: center;
+}
+
+// "Related content" beside v5's Design code search (Figma node 1424:45054): a blue line on top
+.app-related {
+  @include govuk-media-query($until: desktop) {
+    margin-top: govuk-spacing(6);
+  }
+}
+
+.app-related__heading.govuk-heading-s {
+  margin-bottom: 20px;
+  padding-top: 20px;
+  border-top: 3px solid govuk-functional-colour("brand");
 }

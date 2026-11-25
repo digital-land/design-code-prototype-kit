@@ -1,14 +1,14 @@
 {% extends "v5/layouts/main.html" %}
 
 {#
-  v5: the design requirements, from the Figma frame (node 1367:41275). Filters on the left, applied
-  with "Apply filter" as in the Figma design. Then a search, how many there are, sorted by name,
-  and 10 to a page. Each one links straight to its page (rule.html). See the results route in
-  app/routes/v5.js.
+  v5: the design requirements, from the Figma frame (node 1408:43154). On the left, kept in view
+  while the results scroll: "Your location" (a small map, with "Amend your selection"), then the
+  filters, applied with "Apply filter". Then a search, how many there are, sorted by name, and 10 to
+  a page. Each one links straight to its page (rule.html). See the results route in
+  app/routes/v5.js, and javascripts/v5-results.js for the map and "Expand".
 #}
 
 {% set pageName = "Design requirements" + (" - " + area.council if area else "") %}
-{% set mainClasses = "app-dc-page__main" %}
 
 {# A collapsible filter group, open when it has a selection #}
 {% macro filterGroup(params) %}
@@ -22,9 +22,14 @@
   </details>
 {% endmacro %}
 
+{% block stylesheets %}
+  {{ super() }}
+  {% if location %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endif %}
+{% endblock %}
+
 {% block beforeContent %}
   {{ super() }}
-  {{ govukBackLink({ text: "Back", href: backHref, classes: "app-dc-page__back-link" }) }}
+  {{ govukBackLink({ text: "Back", href: backHref }) }}
 {% endblock %}
 
 {% block content %}
@@ -35,6 +40,16 @@
     {% for field in hiddenFields %}
       <input type="hidden" name="{{ field.name }}" value="{{ field.value }}">
     {% endfor %}
+
+    {% if location %}
+      <div class="app-v5-location">
+        <p class="govuk-body app-v5-location__label">Your location</p>
+        {# Drawn by v5-results.js: the area's outline, and the boundary or the place searched for #}
+        <div class="app-v5-location__map" id="v5-location-map" role="img" aria-label="Map of {{ area.council }}{{ ' with your location boundary' if location.boundary else (' with the place you searched for' if location.pin else '') }}"></div>
+        <a href="{{ location.amendHref }}" class="govuk-link app-v5-location__amend">Amend your selection</a>
+      </div>
+    {% endif %}
+
     <h2 class="govuk-heading-m app-v5-filters__heading">Filter</h2>
 
     <div class="app-v5-filters__actions">
@@ -77,7 +92,7 @@
 
     {% if questionsHref %}
       <p class="govuk-body govuk-!-margin-bottom-0">
-        <a href="{{ questionsHref }}" class="govuk-link">Not sure what I am looking for?</a>
+        <a href="{{ questionsHref }}" class="govuk-link">Check what rules apply to your type of development</a>
       </p>
     {% endif %}
   </form>
@@ -102,20 +117,45 @@
 
     <div class="app-v5-results__bar">
       <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="v5-results-count">{{ resultCount }} {{ "result" if resultCount == 1 else "results" }}</p>
-      <p class="govuk-body govuk-!-margin-bottom-0">Sorted by: <strong>Name</strong></p>
+      {# Only by name for now. Part of the filters' form, so the filters stay. #}
+      <div class="app-v5-results__sort">
+        <label class="govuk-label" for="v5-sort">Sorted by</label>
+        <select class="govuk-select" id="v5-sort" name="sort" form="v5-filters">
+          <option value="name" selected>Name</option>
+        </select>
+      </div>
     </div>
 
     {% if results.length %}
       <ul class="govuk-list app-v5-requirements">
         {% for item in results %}
+          {% set resultIndex = loop.index %}
           <li class="app-v5-requirement">
+            <strong class="govuk-tag app-v5-requirement__tag">Rule</strong>
             <a class="govuk-link app-v5-requirement__title" href="{{ item.href }}">{{ item.title }}</a>
             {% if item.description %}<p class="govuk-body app-v5-requirement__description">{{ item.description }}</p>{% endif %}
             <dl class="app-v5-requirement__details">
               {% for row in item.rows %}
                 <div class="app-v5-requirement__detail">
-                  <dt>{{ row.key }}:</dt>
-                  <dd>{{ row.value }}</dd>
+                  <dt>{{ row.key }}</dt>
+                  {% if row.types %}
+                    {# One shortened line, with Expand to see them all (v5-results.js). Without
+                       JavaScript, they're all shown. #}
+                    <dd class="app-v5-types" data-v5-types>
+                      <ul class="govuk-list app-v5-types__list" id="v5-types-{{ resultIndex }}">
+                        {% for value in row.types %}<li>{{ value }}</li>{% endfor %}
+                      </ul>
+                      <button type="button" class="app-v5-types__toggle" aria-expanded="true" aria-controls="v5-types-{{ resultIndex }}" hidden>
+                        <span class="app-v5-types__toggle-text">Collapse</span><span class="govuk-visually-hidden"> development types for {{ item.title }}</span>
+                        <svg class="app-v5-types__icon" width="21" height="21" viewBox="0 0 21 21" aria-hidden="true" focusable="false">
+                          <circle cx="10.5" cy="10.5" r="10.5" fill="#d2e2f1"/>
+                          <path d="M11 12.9667L7 8.96667L7.93333 8.03333L11 11.1L14.0667 8.03333L15 8.96667L11 12.9667Z" fill="#1c1b1f"/>
+                        </svg>
+                      </button>
+                    </dd>
+                  {% else %}
+                    <dd>{{ row.value }}</dd>
+                  {% endif %}
                 </div>
               {% endfor %}
             </dl>
@@ -130,4 +170,19 @@
     {% endif %}
   </section>
 </div>
+{% endblock %}
+
+{% block pageScripts %}
+  {% if location %}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      window.v5LocationData = {
+        area: {{ location.area | dump | safe }},
+        pin: {{ location.pin | dump | safe }},
+        boundary: {{ location.boundary | dump | safe }},
+        boundaries: '/public/data/v2/design-code-areas.geojson'
+      }
+    </script>
+  {% endif %}
+  <script src="/public/javascripts/v5-results.js"></script>
 {% endblock %}
