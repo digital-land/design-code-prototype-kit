@@ -4,6 +4,14 @@
 
 Never start, stop or kill a dev server. The user runs it themselves.
 
+## Git workflow (GitHub flow)
+
+- Never commit or push directly to main.
+- Before starting any change, pull the latest main and create a new branch with a short descriptive name, e.g. `add-filter-drawer`.
+- Commit to that branch with clear messages.
+- When I say "ready for review", push the branch and open a pull request into main with a short summary of what changed and how to check it. Give me the PR link.
+- After I say a PR is merged, switch back to main, pull, and delete the old branch.
+
 ## Versions
 
 Each version of the prototype runs under its own path, for example `/v2`, and the start page at `/` lists them all.
