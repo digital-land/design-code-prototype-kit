@@ -3245,11 +3245,13 @@ summary.app-dc-applied__summary {
   gap: 20px;
 }
 
+// The map fills the rest of the row, 30px from the text (Figma node 1519:52449)
 .app-v5-boundary__map-area {
   position: relative;
 
   @include govuk-media-query($from: desktop) {
-    flex: 0 0 497px;
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 
