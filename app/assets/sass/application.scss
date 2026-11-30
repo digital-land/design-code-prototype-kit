@@ -2971,6 +2971,14 @@ summary.app-dc-applied__summary {
   .app-v4-rule__details {
     max-width: none;
   }
+
+  // No bigger than the Figma design's figure (403 by 261px): tall figures are shortened to fit,
+  // keeping their shape, and small ones aren't enlarged. "Open figure in new tab" shows them in full.
+  .app-v4-rule__figure-image {
+    width: auto;
+    max-width: 100%;
+    max-height: 261px;
+  }
 }
 
 // The design code's name, in the heading above the title
