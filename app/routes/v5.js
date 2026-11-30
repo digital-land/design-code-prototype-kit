@@ -363,7 +363,7 @@ const RESULTS_LIST_PAGE_SIZE = 10
 // Figma node 1367:41275: the design requirements, with filters on the left (applied with the
 // "Apply filter" button, as in the Figma design), a search, how many there are, sorted by name,
 // and 10 to a page. With an area, it's that area's; with a boundary, those for the kind of place
-// it is ("Location boundary: Streets", which can be removed). Without an area ("View all design
+// it is ("Selected location", which can be removed). Without an area ("View all design
 // requirements"), every design code's.
 router.get('/design-code/find/results', (req, res) => {
   const area = req.query.area ? designCodeData.areas.find(item => item.id === req.query.area) : null
@@ -403,7 +403,8 @@ router.get('/design-code/find/results', (req, res) => {
     return `${BASE_URL}/design-code/find/results${search ? '?' + search : ''}`
   }
   const appliedFilters = [
-    ...(kind ? [{ label: `Location boundary: ${placeKinds.KINDS[kind].plural.charAt(0).toUpperCase()}${placeKinds.KINDS[kind].plural.slice(1)}`, href: resultsUrl(key => key === 'kind' || key === 'boundary') }] : []),
+    // A boundary drawn on the map: "Selected location", not the kind of place it was
+    ...(kind ? [{ label: 'Selected location', href: resultsUrl(key => key === 'kind' || key === 'boundary') }] : []),
     ...(filters.search ? [{ label: `Search: ${filters.search}`, href: resultsUrl(key => key === 'q') }] : []),
     ...groups.flatMap(group => group.items.filter(option => option.checked)
       .map(option => ({ label: option.text, href: resultsUrl((key, item) => key === group.name && item === option.value) })))
