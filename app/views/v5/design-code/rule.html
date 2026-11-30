@@ -2,7 +2,7 @@
 
 {#
   One code or piece of key guidance in full, linked from the list of design requirements.
-  Layout from the Figma frames:
+  Styling and spacing from the Figma frame 1519:52053. Layout from the Figma frames:
     Where the rule applies tab - node 1270:39842
     Guidance tab               - node 1270:40253
     Source tab                 - node 1270:39985
@@ -21,17 +21,20 @@
 {% endblock %}
 
 {% block content %}
-<div class="app-v4-rule__top{% if not rule.figure %} app-v4-rule__top--no-figure{% endif %}">
+<div class="app-v4-rule__top app-v5-rule__top{% if not rule.figure %} app-v4-rule__top--no-figure{% endif %}">
   <div class="app-v4-rule__summary">
-    <span class="govuk-caption-m app-v4-rule__caption">{{ designCode.name }}</span>
-    <h1 class="govuk-heading-l app-v4-rule__title">{{ rule.title }}</h1>
+    {# The design code's name is part of the page heading, so it's read with the title #}
+    <h1 class="govuk-heading-l app-v4-rule__title app-v5-rule__title">
+      <span class="govuk-caption-m app-v4-rule__caption">{{ designCode.name }}</span>
+      {{ rule.title }}
+    </h1>
     {# Key guidance's text is guidance, so it's shown here as well as the rule's #}
     <div class="app-v4-rule__text">{{ rule.requirementText | designCodeText }}</div>
 
     <dl class="app-dc-details app-dc-details--summary app-v4-rule__details">
       <div class="app-dc-details__row">
         <dt class="app-dc-details__key">Status</dt>
-        <dd class="app-dc-details__value">{{ govukTag({ text: designCode.status.text, classes: "govuk-tag--turquoise app-design-code__reference" }) }}</dd>
+        <dd class="app-dc-details__value">{{ govukTag({ text: designCode.status.text, classes: "govuk-tag--green app-v5-rule__status" }) }}</dd>
       </div>
       {% if features %}
         <div class="app-dc-details__row">
