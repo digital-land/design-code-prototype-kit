@@ -3307,6 +3307,11 @@ summary.app-dc-applied__summary {
   color: govuk-functional-colour("secondary-text");
 }
 
+// "Chatham, Medway": the location as text, so it isn't only shown on the map
+.app-v5-location__place.govuk-body {
+  margin: 0;
+}
+
 .app-v5-location__map {
   box-sizing: border-box;
   width: 100%;
@@ -3364,6 +3369,12 @@ summary.app-dc-applied__summary {
   }
 }
 
+// The title: a heading holding the link, in regular weight as in the Figma design
+.app-v5-requirement__heading {
+  @include govuk-font($size: 19);
+  margin: 0;
+}
+
 .app-v5-requirement__title {
   @include govuk-font($size: 19);
 }
@@ -3375,8 +3386,6 @@ summary.app-dc-applied__summary {
 
 .app-v5-requirement__details {
   @include govuk-font($size: 16);
-  font-size: 14px; // As in the Figma design: GOV.UK Frontend has no 14px size
-  line-height: 20px;
   margin: 0;
 }
 
@@ -3412,23 +3421,38 @@ summary.app-dc-applied__summary {
   }
 }
 
-// "RULE", above the title
+// "Rule", above the title
 .app-v5-requirement__tag.govuk-tag {
-  @include govuk-font($size: 16, $weight: bold);
+  @include govuk-font($size: 19);
   align-self: flex-start;
+  margin: 0;
   padding: 5px 8px 4px;
   color: #0f385c;
   background-color: #d2e2f1;
-  text-transform: uppercase;
 }
 
-// The development types, one to a line, with "Collapse" beside them. Collapsed: on one line, cut
-// short, with "Expand".
+// The development types, one to a line, with "Collapse" beside them. Collapsed: the first and how
+// many more ("Major – Homes and 4 more"), with "Expand", in the middle of the row.
 .app-v5-types {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+}
+
+.app-v5-requirement__detail:has(.app-v5-types--collapsed),
+.app-v5-types--collapsed {
+  align-items: center;
+}
+
+.app-v5-types__summary {
+  display: none;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  .app-v5-types--collapsed & {
+    display: block;
+  }
 }
 
 .app-v5-types__list.govuk-list {
@@ -3444,17 +3468,7 @@ summary.app-dc-applied__summary {
 }
 
 .app-v5-types--collapsed .app-v5-types__list {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-
-  > li {
-    display: inline;
-  }
-
-  > li + li::before {
-    content: ", ";
-  }
+  display: none;
 }
 
 .app-v5-types__toggle {
@@ -3462,6 +3476,7 @@ summary.app-dc-applied__summary {
   flex: none;
   align-items: center;
   gap: 17px;
+  min-height: 24px; // At least 24 by 24px to select, with the icon
   margin: 0;
   padding: 0;
   border: 0;

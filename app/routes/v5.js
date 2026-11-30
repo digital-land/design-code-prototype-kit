@@ -460,6 +460,12 @@ router.get('/design-code/find/results', (req, res) => {
     // place searched for, and "Amend your selection" back to the boundary page
     location: area && {
       area: area.id,
+      // Also as text, so it isn't only shown on the map: "Chatham, Medway", "Selected location,
+      // Medway" for a boundary drawn on the map, or just "Medway"
+      label: [
+        readBoundary(req.query.boundary) ? 'Selected location' : String(req.query.place || '').trim(),
+        area.name
+      ].filter(Boolean).join(', '),
       pin: Number.isFinite(lat) && Number.isFinite(lng) && req.query.lat && req.query.lng ? { lat, lng } : null,
       boundary: readBoundary(req.query.boundary),
       amendHref: boundaryHref

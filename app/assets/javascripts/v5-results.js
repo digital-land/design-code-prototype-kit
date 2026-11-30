@@ -1,10 +1,10 @@
-// v5: the design requirements (Figma node 1408:43154).
+// v5: the design requirements (Figma node 1519:52531).
 //
 // "Your location": a small map of the area's outline, with the boundary drawn on the boundary page
-// or a pin on the place searched for. It can't be moved: "Amend your selection" goes back to change it.
+// or a pin on the place searched for. It can't be moved: "Change location" goes back to change it.
 //
-// "Development type": shortened to one line, with Expand to show them all and Collapse to shorten
-// them again. Without JavaScript they're all shown.
+// "Development type": the first and how many more ("Major – Homes and 4 more"), with Expand to
+// show them all and Collapse to go back. Without JavaScript they're all shown.
 
 (function () {
   // ---- Your location ----
@@ -72,12 +72,9 @@
   document.querySelectorAll('[data-v5-types]').forEach(function (types) {
     var list = types.querySelector('.app-v5-types__list')
     var toggle = types.querySelector('.app-v5-types__toggle')
+    // Only one: it's shown as it is, with nothing to expand
+    if (list.children.length < 2) return
     setExpanded(types, false)
-    // Expand only when there's more to see: more than one type, or one too long for the line
-    if (list.children.length < 2 && list.scrollWidth <= list.clientWidth) {
-      types.classList.remove('app-v5-types--collapsed')
-      return
-    }
     toggle.hidden = false
     toggle.addEventListener('click', function () {
       setExpanded(types, toggle.getAttribute('aria-expanded') !== 'true')
