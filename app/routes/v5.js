@@ -469,7 +469,7 @@ router.get('/design-code/find/results', (req, res) => {
     area,
     kind,
     // "Your location" at the top of the filters: a small map of the area, the boundary drawn or the
-    // place searched for, and "Amend your selection" back to the boundary page
+    // place searched for, and "Change location" back to the boundary page
     location: area && {
       area: area.id,
       pin: Number.isFinite(lat) && Number.isFinite(lng) && req.query.lat && req.query.lng ? { lat, lng } : null,

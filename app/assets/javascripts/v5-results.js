@@ -1,9 +1,9 @@
-// v5: the design requirements (Figma node 1408:43154).
+// v5: the design requirements (Figma node 1519:52531).
 //
 // "Your location" is drawn on the Defra interactive map by v5-location-map.js.
 //
-// "Development type": shortened to one line, with Expand to show them all and Collapse to shorten
-// them again. Without JavaScript they're all shown.
+// "Development type": the first and how many more ("Major – Homes and 4 more"), with Expand to
+// show them all and Collapse to go back. Without JavaScript they're all shown.
 
 (function () {
   // ---- Development type: Expand and Collapse ----
@@ -18,12 +18,9 @@
   document.querySelectorAll('[data-v5-types]').forEach(function (types) {
     var list = types.querySelector('.app-v5-types__list')
     var toggle = types.querySelector('.app-v5-types__toggle')
+    // Only one: it's shown as it is, with nothing to expand
+    if (list.children.length < 2) return
     setExpanded(types, false)
-    // Expand only when there's more to see: more than one type, or one too long for the line
-    if (list.children.length < 2 && list.scrollWidth <= list.clientWidth) {
-      types.classList.remove('app-v5-types--collapsed')
-      return
-    }
     toggle.hidden = false
     toggle.addEventListener('click', function () {
       setExpanded(types, toggle.getAttribute('aria-expanded') !== 'true')

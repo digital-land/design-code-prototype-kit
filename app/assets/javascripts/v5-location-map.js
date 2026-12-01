@@ -3,7 +3,7 @@
 // route in app/routes/v5.js.
 //
 // A small map of the area's outline, with the boundary drawn on the boundary page, or a pin on the
-// place searched for. It can't be moved or zoomed: "Amend your selection" goes back to change it.
+// place searched for. It can't be moved or zoomed: "Change location" goes back to change it.
 
 (function () {
   var dataElement = document.getElementById('v5-location-data')
