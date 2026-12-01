@@ -3302,8 +3302,8 @@ summary.app-dc-applied__summary {
 }
 
 // The filter groups, styled like GOV.UK's option select (gov.uk/search), from the Figma frame (node
-// 1519:52531): 65px rows between grey lines, a chevron, and the group's name as a blue link, with how
-// many are selected under it. Opening a group turns the chevron over and shows its tick boxes.
+// 1519:52531): 65px rows between grey lines, a chevron, and the group's name as a blue link (19px, as
+// on GOV.UK), with how many are selected under it. Opening a group turns the chevron over and shows its tick boxes.
 .app-v5-options {
   border-top: 1px solid govuk-functional-colour("border");
 }
@@ -3315,7 +3315,7 @@ summary.app-dc-applied__summary {
 }
 
 .app-v5-filters .app-dc-filter__summary.app-v5-option__summary {
-  @include govuk-font($size: 16);
+  @include govuk-font($size: 19);
   box-sizing: border-box;
   justify-content: flex-start;
   gap: 10px;
