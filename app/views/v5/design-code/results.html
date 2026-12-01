@@ -10,11 +10,19 @@
 
 {% set pageName = "Design requirements" + (" - " + area.council if area else "") %}
 
-{# A collapsible filter group, open when it has a selection #}
+{# A collapsible filter group, open when it has a selection. Styled like GOV.UK's option select
+   (as on gov.uk/search), from the Figma frame (node 1519:52531): a chevron, the group's name, and
+   how many are selected under it. #}
 {% macro filterGroup(params) %}
-  <details class="app-dc-filter" {% if params.open %}open{% endif %}>
-    <summary class="app-dc-filter__summary">
-      <span class="app-dc-filter__title">{{ params.title }}{% if params.count %} ({{ params.count }}<span class="govuk-visually-hidden"> selected</span>){% endif %}</span>
+  <details class="app-dc-filter app-v5-option" {% if params.open %}open{% endif %}>
+    <summary class="app-dc-filter__summary app-v5-option__summary">
+      <svg class="app-v5-option__chevron" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+        <path d="M17 21.8167L8.5 13.3167L10.4833 11.3333L17 17.85L23.5167 11.3333L25.5 13.3167L17 21.8167Z" fill="currentColor"/>
+      </svg>
+      <span class="app-v5-option__text">
+        <span class="app-dc-filter__title app-v5-option__title">{{ params.title }}</span>
+        {% if params.count %}<span class="app-v5-option__selected">{{ params.count }} selected</span>{% endif %}
+      </span>
     </summary>
     <div class="app-dc-filter__body">
       {{ caller() }}
@@ -50,8 +58,11 @@
       </div>
     {% endif %}
 
-    <h2 class="govuk-heading-m app-v5-filters__heading">Filter</h2>
+    {# On a phone, v5-results.js makes "Filter" a button that shows and hides everything under it,
+       as on GOV.UK's search, so the results come first #}
+    <h2 class="govuk-heading-m app-v5-filters__heading" id="v5-filters-heading">Filter</h2>
 
+    <div class="app-v5-filters__options" id="v5-filter-options">
     <div class="app-v5-filters__actions">
       {{ govukButton({ text: "Apply filter", classes: "govuk-!-margin-bottom-0 app-v5-filters__submit" }) }}
       {% if hasFilters %}
@@ -76,6 +87,7 @@
       </ul>
     {% endif %}
 
+    <div class="app-v5-options">
     {% for group in filterGroups %}
       {% call filterGroup({ title: group.title, open: group.count, count: group.count }) %}
         {{ govukCheckboxes({
@@ -89,12 +101,14 @@
         }) }}
       {% endcall %}
     {% endfor %}
+    </div>
 
     {% if questionsHref %}
       <p class="govuk-body govuk-!-margin-bottom-0">
         <a href="{{ questionsHref }}" class="govuk-link">Check what rules apply to your type of development</a>
       </p>
     {% endif %}
+    </div>
   </form>
 
   <section class="app-v3-results app-v5-results__list" aria-labelledby="v5-results-heading">
