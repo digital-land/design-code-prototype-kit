@@ -236,6 +236,43 @@ function ruleSummary (slug, extracted, rule) {
 
 // ---- Searching for an area ----
 
+// ---- Searching the design requirements ----
+//
+// What's typed is matched against what a result shows: its title, description, design issue, design
+// features and reference. Each word typed must be there as a whole word (or its plural), in any
+// order, so "tree" finds "trees" but not "street", and "park" finds "parks" but not "parking".
+// Small words such as "and" are left out when other words are typed. The guidance isn't searched,
+// as it isn't shown in the results, so matches there looked unrelated.
+
+const SEARCH_SMALL_WORDS = new Set(['a', 'an', 'and', 'the', 'of', 'for', 'in', 'on', 'to', 'with', 'or', 'at', 'by'])
+
+// "Street trees, 3.3.26" -> ['street', 'trees', '3.3.26']
+const searchWords = text => String(text || '').toLowerCase()
+  .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  .match(/[a-z0-9]+(?:\.[a-z0-9]+)*/g) || []
+
+// The same word, or one is the other's plural: tree and trees, bus and buses, facility and facilities
+function sameWord (typed, word) {
+  if (typed === word) return true
+  const plurals = text => [text + 's', text + 'es', text.endsWith('y') ? text.slice(0, -1) + 'ies' : null]
+  return plurals(typed).includes(word) || plurals(word).includes(typed)
+}
+
+function matchesSearch (rule, search) {
+  const typed = searchWords(search)
+  const meaningful = typed.filter(word => !SEARCH_SMALL_WORDS.has(word))
+  const wanted = meaningful.length ? meaningful : typed
+  if (!wanted.length) return true
+  const words = searchWords([
+    rule.title,
+    rule.requirementText,
+    rule.nationalDesignIssue,
+    rule.reference,
+    ...rule.features.map(featureName)
+  ].join(' '))
+  return wanted.every(want => words.some(word => sameWord(want, word)))
+}
+
 // "Medway Council" -> "medwaycouncil", for comparing what people type with names and postcodes
 const squash = text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '')
 
@@ -411,7 +448,8 @@ router.get('/design-code/find/results', (req, res) => {
 
   // Every matching rule, sorted by name
   const results = codes.flatMap(item => allRulesOf(item.extracted)
-    .filter(rule => filterOptions.ruleMatches(rule, filters, item.extracted) && filterOptions.hasFeature(rule, filters.features))
+    .filter(rule => filterOptions.ruleMatches(rule, { ...filters, search: '' }, item.extracted) &&
+      matchesSearch(rule, filters.search) && filterOptions.hasFeature(rule, filters.features))
     .map(rule => ({ rule, summary: ruleSummary(item.slug, item.extracted, rule), item })))
     .filter(({ summary }) => !kind || placeKinds.fitsKind(summary, kind))
     .map(({ rule, summary, item }) => ({
@@ -527,7 +565,8 @@ function parseBoundary (value) {
 // Does a rule match every filter, and apply somewhere in any drawn area? Design feature is
 // checked separately.
 function ruleMatches (rule, filters, extracted) {
-  if (!filterOptions.ruleMatches(rule, filters, extracted)) return false
+  if (!filterOptions.ruleMatches(rule, { ...filters, search: '' }, extracted)) return false
+  if (!matchesSearch(rule, filters.search)) return false
   const drawn = filters.boundaryOverlap
   if (drawn && !drawn.council) return false
   if (drawn && rule.placeTypeIds.length && !rule.placeTypeIds.some(id => drawn.placeTypeIds.includes(id))) return false
