@@ -1,11 +1,11 @@
 {% extends "v5/layouts/main.html" %}
 
 {#
-  v5: the design requirements, from the Figma frame (node 1408:43154). On the left, kept in view
-  while the results scroll: "Your location" (a small map, with "Amend your selection"), then the
+  v5: the design requirements, from the Figma frame (node 1519:52531). On the left, kept in view
+  while the results scroll: "Your location" (a small map, with "Change location"), then the
   filters, applied with "Apply filter". Then a search, how many there are, sorted by name, and 10 to
   a page. Each one links straight to its page (rule.html). See the results route in
-  app/routes/v5.js, and javascripts/v5-results.js for the map and "Expand".
+  app/routes/v5.js, and javascripts/v5-location-map.js for the map, and v5-results.js for "Expand".
 #}
 
 {% set pageName = "Design requirements" + (" - " + area.council if area else "") %}
@@ -24,7 +24,8 @@
 
 {% block stylesheets %}
   {{ super() }}
-  {% if location %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endif %}
+  {# The Defra interactive map, served from node_modules (see app/routes/v5.js) #}
+  {% if location %}<link rel="stylesheet" href="{{ baseUrl }}/defra-map/dist/css/index.css">{% endif %}
 {% endblock %}
 
 {% block beforeContent %}
@@ -44,9 +45,10 @@
     {% if location %}
       <div class="app-v5-location">
         <p class="govuk-body app-v5-location__label">Your location</p>
-        {# Drawn by v5-results.js: the area's outline, and the boundary or the place searched for #}
-        <div class="app-v5-location__map" id="v5-location-map" role="img" aria-label="Map of {{ area.council }}{{ ' with your location boundary' if location.boundary else (' with the place you searched for' if location.pin else '') }}"></div>
-        <a href="{{ location.amendHref }}" class="govuk-link app-v5-location__amend">Amend your selection</a>
+        {# The Defra interactive map (v5-location-map.js): the area's outline, and the boundary or the
+           place searched for. The label is what screen readers call the map. #}
+        <div class="app-v5-location__map" id="v5-location-map" data-map-label="Map of {{ area.council }}{{ ' with your location boundary' if location.boundary else (' with the place you searched for' if location.pin else '') }}"></div>
+        <a href="{{ location.amendHref }}" class="govuk-link app-v5-location__amend">Change location</a>
       </div>
     {% endif %}
 
@@ -116,7 +118,7 @@
     </div>
 
     <div class="app-v5-results__bar">
-      <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="v5-results-count">{{ resultCount }} {{ "result" if resultCount == 1 else "results" }}</p>
+      <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="v5-results-count" aria-live="polite">{{ resultCount }} {{ "result" if resultCount == 1 else "results" }}</p>
       {# Only by name for now. Part of the filters' form, so the filters stay. #}
       <div class="app-v5-results__sort">
         <label class="govuk-label" for="v5-sort">Sorted by</label>
@@ -132,16 +134,20 @@
           {% set resultIndex = loop.index %}
           <li class="app-v5-requirement">
             <strong class="govuk-tag app-v5-requirement__tag">Rule</strong>
-            <a class="govuk-link app-v5-requirement__title" href="{{ item.href }}">{{ item.title }}</a>
+            {# A heading, so screen reader users can move between results #}
+            <h2 class="app-v5-requirement__heading">
+              <a class="govuk-link app-v5-requirement__title" href="{{ item.href }}">{{ item.title }}</a>
+            </h2>
             {% if item.description %}<p class="govuk-body app-v5-requirement__description">{{ item.description }}</p>{% endif %}
             <dl class="app-v5-requirement__details">
               {% for row in item.rows %}
                 <div class="app-v5-requirement__detail">
                   <dt>{{ row.key }}</dt>
                   {% if row.types %}
-                    {# One shortened line, with Expand to see them all (v5-results.js). Without
-                       JavaScript, they're all shown. #}
+                    {# "Major – Homes and 4 more", with Expand to see them all (v5-results.js).
+                       Without JavaScript, they're all shown. #}
                     <dd class="app-v5-types" data-v5-types>
+                      <span class="app-v5-types__summary">{{ row.types[0] }}{% if row.types.length > 1 %} and {{ row.types.length - 1 }} more{% endif %}</span>
                       <ul class="govuk-list app-v5-types__list" id="v5-types-{{ resultIndex }}">
                         {% for value in row.types %}<li>{{ value }}</li>{% endfor %}
                       </ul>
@@ -174,15 +180,17 @@
 
 {% block pageScripts %}
   {% if location %}
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-      window.v5LocationData = {
-        area: {{ location.area | dump | safe }},
-        pin: {{ location.pin | dump | safe }},
-        boundary: {{ location.boundary | dump | safe }},
-        boundaries: '/public/data/v2/design-code-areas.geojson'
+    {# What the map needs: data, not code, so the map's setup stays in its own file #}
+    <script type="application/json" id="v5-location-data">
+      {
+        "area": {{ location.area | dump | safe }},
+        "pin": {{ location.pin | dump | safe }},
+        "boundary": {{ location.boundary | dump | safe }},
+        "boundaries": "/public/data/v2/design-code-areas.geojson"
       }
     </script>
+    <script src="{{ baseUrl }}/defra-map/dist/umd/index.js"></script>
+    <script src="/public/javascripts/v5-location-map.js"></script>
   {% endif %}
   <script src="/public/javascripts/v5-results.js"></script>
 {% endblock %}

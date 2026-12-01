@@ -22,6 +22,18 @@ router.use((req, res, next) => {
   next()
 })
 
+// The Defra interactive map's browser files, served straight from node_modules so they stay up to
+// date with the installed package: its UMD scripts and CSS (dist) and the Draw plugin's
+// (plugins/draw/dist). Used by the boundary page, at /v5/defra-map/...
+const DEFRA_MAP_DIR = require('path').resolve(require.resolve('@defra/interactive-map'), '..', '..', '..')
+const DEFRA_MAP_FOLDERS = ['dist/umd/', 'dist/css/', 'plugins/draw/dist/umd/', 'plugins/draw/dist/css/']
+
+router.get(/^\/defra-map\/(.+)$/, (req, res, next) => {
+  const file = require('path').posix.normalize(req.params[0])
+  if (file.includes('..') || !DEFRA_MAP_FOLDERS.some(folder => file.startsWith(folder))) return next()
+  res.sendFile(file, { root: DEFRA_MAP_DIR, maxAge: 0 }, error => { if (error) next() })
+})
+
 // GOV.UK's accessible autocomplete (alphagov/accessible-autocomplete), for suggesting councils as
 // they're typed on the Design code page. Its script and CSS are served straight from node_modules,
 // so they stay up to date with the installed package, at /v5/accessible-autocomplete/...
@@ -470,7 +482,7 @@ router.get('/design-code/find/results', (req, res) => {
     area,
     kind,
     // "Your location" at the top of the filters: a small map of the area, the boundary drawn or the
-    // place searched for, and "Amend your selection" back to the boundary page
+    // place searched for, and "Change location" back to the boundary page
     location: area && {
       area: area.id,
       pin: Number.isFinite(lat) && Number.isFinite(lng) && req.query.lat && req.query.lng ? { lat, lng } : null,
