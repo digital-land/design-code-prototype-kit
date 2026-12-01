@@ -3524,3 +3524,9 @@ summary.app-dc-applied__summary {
   padding-top: 20px;
   border-top: 3px solid govuk-functional-colour("brand");
 }
+
+// GOV.UK's accessible autocomplete on v5's Design code page (v5-council-autocomplete.js): the
+// suggested councils in GOV.UK's font
+.app-autocomplete .autocomplete__menu {
+  @include govuk-font($size: 19);
+}
