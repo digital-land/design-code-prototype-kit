@@ -3283,14 +3283,14 @@ summary.app-dc-applied__summary {
   color: govuk-functional-colour("secondary-text");
 }
 
+// The Defra interactive map (v5-location-map.js), which sets its own height (140px) and border
 .app-v5-location__map {
-  box-sizing: border-box;
   width: 100%;
-  height: 140px;
-  border: 1px solid govuk-functional-colour("border");
 
-  .leaflet-control-attribution {
+  // The map's credit, small enough to leave the map in view
+  .im-o-app__attributions {
     font-size: 10px;
+    line-height: 1.2;
   }
 }
 
