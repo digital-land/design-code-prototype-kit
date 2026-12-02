@@ -34,6 +34,17 @@ router.get(/^\/defra-map\/(.+)$/, (req, res, next) => {
   res.sendFile(file, { root: DEFRA_MAP_DIR, maxAge: 0 }, error => { if (error) next() })
 })
 
+// GOV.UK's accessible autocomplete (alphagov/accessible-autocomplete), for suggesting councils as
+// they're typed on the Design code page. Its script and CSS are served straight from node_modules,
+// so they stay up to date with the installed package, at /v5/accessible-autocomplete/...
+const AUTOCOMPLETE_DIR = require('path').resolve(require.resolve('accessible-autocomplete'), '..')
+const AUTOCOMPLETE_FILES = ['accessible-autocomplete.min.js', 'accessible-autocomplete.min.css']
+
+router.get('/accessible-autocomplete/:file', (req, res, next) => {
+  if (!AUTOCOMPLETE_FILES.includes(req.params.file)) return next()
+  res.sendFile(req.params.file, { root: AUTOCOMPLETE_DIR, maxAge: 0 }, error => { if (error) next() })
+})
+
 async function fetchJson (path) {
   const response = await fetch(PLANNING_DATA_URL + path)
   if (!response.ok) {
@@ -294,6 +305,8 @@ function boundaryUrl (areaId, pin) {
 // local authority, postcode or area. One match goes straight to "Add a location boundary"; several
 // are listed to choose from. "Learn more about design codes" is under Related content.
 router.get('/design-code', (req, res) => {
+  // Suggested as they're typed (up to 5): the councils with design code rules in this prototype
+  res.locals.councils = designCodeData.areas.filter(area => extractedFor(area.designCode)).map(area => area.council)
   const search = String(req.query.q || '').trim()
   if (!('q' in req.query)) return res.render(`${VIEWS}/design-code/find`, { search })
 
