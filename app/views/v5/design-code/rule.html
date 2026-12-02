@@ -63,16 +63,6 @@
       <p class="govuk-body-s app-v4-rule__figure-link">
         <a class="govuk-link" href="{{ rule.figure.src }}" target="_blank" rel="noopener noreferrer">Open figure in new tab to see in full size</a>
       </p>
-      <figcaption class="app-v4-rule__figure-text">
-        {% if rule.figure.caption %}<span class="app-v4-rule__figure-caption">{{ rule.figure.caption }}</span>{% endif %}
-        {% if rule.figure.description %}
-          <span>{{ rule.figure.description }}</span>
-        {% endif %}
-        {# Where the rule's own page has no figure, the closest one from its section #}
-        {% if rule.figure.note %}
-          <span class="app-v4-rule__figure-note">{{ rule.figure.note }}</span>
-        {% endif %}
-      </figcaption>
     </figure>
   {% endif %}
 </div>
