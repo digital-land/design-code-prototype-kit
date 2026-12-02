@@ -10,6 +10,7 @@
     "data": "node scripts/csv-to-json.js"
   },
   "dependencies": {
+    "@defra/interactive-map": "^0.0.64-alpha",
     "@govuk-prototype-kit/common-templates": "3.0.1",
     "govuk-frontend": "6.5.1",
     "govuk-prototype-kit": "13.20.5"

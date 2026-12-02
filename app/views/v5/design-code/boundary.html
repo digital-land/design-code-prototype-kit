@@ -5,14 +5,16 @@
   area, its map, where a polygon or square can be drawn round a specific part of it. The counts say
   how many design requirements there are: for the whole area, or once a boundary is drawn, for the
   kind of place it is. Drawing is optional. Continue goes to the list of design requirements
-  (results.html). See the boundary route in app/routes/v5.js and javascripts/v5-boundary.js.
+  (results.html). See the boundary route in app/routes/v5.js and javascripts/v5-boundary-map.js (the Defra interactive map).
 #}
 
 {% set pageName = "Add a location boundary - " + area.council %}
 
 {% block stylesheets %}
   {{ super() }}
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  {# The Defra interactive map and its Draw plugin, served from node_modules (see app/routes/v5.js) #}
+  <link rel="stylesheet" href="{{ baseUrl }}/defra-map/dist/css/index.css">
+  <link rel="stylesheet" href="{{ baseUrl }}/defra-map/plugins/draw/dist/css/index.css">
 {% endblock %}
 
 {% block beforeContent %}
@@ -47,7 +49,7 @@
         <input type="hidden" name="lng" value="{{ pin.lng }}">
         <input type="hidden" name="place" value="{{ pin.label }}">
       {% endif %}
-      {# Filled in by v5-boundary.js once a boundary is drawn #}
+      {# Filled in by v5-boundary-map.js once a boundary is drawn #}
       <input type="hidden" name="boundary" value="">
       <input type="hidden" name="kind" value="">
       {{ govukButton({ text: "Continue", classes: "govuk-!-margin-bottom-0" }) }}
@@ -60,60 +62,29 @@
   </div>
 
   <div class="app-v5-boundary__map-area">
-    <div id="v5-map" class="app-v5-boundary__map" role="region" aria-label="Map of {{ area.council }}. Add a location boundary to see the design requirements for a specific area."></div>
+    {# The Defra interactive map (v5-boundary-map.js), with "Add location boundary" on it. On small
+       screens it opens full screen from a button. #}
+    <div id="v5-map" class="app-v5-boundary__map"></div>
 
-    {# Draw a polygon or square (as in v4). Drawing needs the map, so this only shows with JavaScript. #}
-    <div class="app-v3-draw app-v5-draw" id="v5-draw" hidden>
-      <button type="button" class="govuk-button govuk-button--secondary app-v3-draw__toggle" id="v5-draw-toggle" aria-expanded="false" aria-controls="v5-draw-menu">
-        <span id="v5-draw-label">Add location boundary</span>
-        <img class="app-v3-draw__chevron" src="/public/images/design-codes/map/arrow-forward-ios.svg" width="16" height="16" alt="">
-      </button>
-      <ul class="app-v3-draw__menu" id="v5-draw-menu" hidden>
-        <li>
-          <button type="button" class="app-v3-draw__item" data-draw="polygon">
-            <img src="/public/images/design-codes/map/format-shapes.svg" width="24" height="24" alt="">
-            Add polygon
-          </button>
-        </li>
-        <li>
-          <button type="button" class="app-v3-draw__item" data-draw="square">
-            <img src="/public/images/design-codes/map/check-box-outline-blank.svg" width="24" height="24" alt="">
-            Add a square
-          </button>
-        </li>
-        <li id="v5-draw-delete" hidden>
-          <button type="button" class="app-v3-draw__item" data-draw="delete">
-            <img src="/public/images/design-codes/map/delete.svg" width="24" height="24" alt="">
-            Delete shape
-          </button>
-        </li>
-      </ul>
-    </div>
-
-    {# While drawing: keep the boundary or throw it away #}
-    <div class="app-v3-draw__status app-v5-draw__status" id="v5-draw-status" hidden>
-      <p class="govuk-visually-hidden" id="v5-draw-instructions" aria-live="polite"></p>
-      <p class="govuk-error-message app-v3-draw__error" id="v5-draw-error" hidden></p>
-      <div class="app-v3-draw__actions">
-        <button type="button" class="govuk-button app-v3-draw__button" id="v5-draw-done">Done</button>
-        <button type="button" class="govuk-button govuk-button--secondary app-v3-draw__button" id="v5-draw-cancel">Cancel<span class="govuk-visually-hidden"> drawing</span></button>
-      </div>
-    </div>
+    {# What to do next while drawing, for screen readers #}
+    <p class="govuk-visually-hidden" id="v5-draw-instructions" aria-live="polite"></p>
   </div>
 </div>
 {% endblock %}
 
 {% block pageScripts %}
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    window.v5BoundaryData = {
-      designCode: {{ designCode | dump | safe }},
-      pin: {{ pin | dump | safe }},
-      boundary: {{ boundary | dump | safe }},
-      kind: {{ kind | dump | safe }},
-      boundaries: '/public/data/v2/design-code-areas.geojson'
+  {# What the map needs: data, not code, so the map's setup stays in its own file #}
+  <script type="application/json" id="v5-boundary-data">
+    {
+      "designCode": {{ designCode | dump | safe }},
+      "pin": {{ pin | dump | safe }},
+      "boundary": {{ boundary | dump | safe }},
+      "kind": {{ kind | dump | safe }},
+      "boundaries": "/public/data/v2/design-code-areas.geojson"
     }
   </script>
+  <script src="{{ baseUrl }}/defra-map/dist/umd/index.js"></script>
+  <script src="{{ baseUrl }}/defra-map/plugins/draw/dist/umd/index.js"></script>
   <script src="/public/javascripts/place-kinds.js"></script>
-  <script src="/public/javascripts/v5-boundary.js"></script>
+  <script src="/public/javascripts/v5-boundary-map.js"></script>
 {% endblock %}

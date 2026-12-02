@@ -5,7 +5,7 @@
   while the results scroll: "Your location" (a small map, with "Change location"), then the
   filters, applied with "Apply filter". Then a search, how many there are, sorted by name, and 10 to
   a page. Each one links straight to its page (rule.html). See the results route in
-  app/routes/v5.js, and javascripts/v5-results.js for the map and "Expand".
+  app/routes/v5.js, and javascripts/v5-location-map.js for the map, and v5-results.js for "Expand".
 #}
 
 {% set pageName = "Design requirements" + (" - " + area.council if area else "") %}
@@ -24,7 +24,8 @@
 
 {% block stylesheets %}
   {{ super() }}
-  {% if location %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endif %}
+  {# The Defra interactive map, served from node_modules (see app/routes/v5.js) #}
+  {% if location %}<link rel="stylesheet" href="{{ baseUrl }}/defra-map/dist/css/index.css">{% endif %}
 {% endblock %}
 
 {% block beforeContent %}
@@ -44,8 +45,9 @@
     {% if location %}
       <div class="app-v5-location">
         <p class="govuk-body app-v5-location__label">Your location</p>
-        {# Drawn by v5-results.js: the area's outline, and the boundary or the place searched for #}
-        <div class="app-v5-location__map" id="v5-location-map" role="img" aria-label="Map of {{ area.council }}{{ ' with your location boundary' if location.boundary else (' with the place you searched for' if location.pin else '') }}"></div>
+        {# The Defra interactive map (v5-location-map.js): the area's outline, and the boundary or the
+           place searched for. The label is what screen readers call the map. #}
+        <div class="app-v5-location__map" id="v5-location-map" data-map-label="Map of {{ area.council }}{{ ' with your location boundary' if location.boundary else (' with the place you searched for' if location.pin else '') }}"></div>
         <a href="{{ location.amendHref }}" class="govuk-link app-v5-location__amend">Change location</a>
       </div>
     {% endif %}
@@ -178,15 +180,17 @@
 
 {% block pageScripts %}
   {% if location %}
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-      window.v5LocationData = {
-        area: {{ location.area | dump | safe }},
-        pin: {{ location.pin | dump | safe }},
-        boundary: {{ location.boundary | dump | safe }},
-        boundaries: '/public/data/v2/design-code-areas.geojson'
+    {# What the map needs: data, not code, so the map's setup stays in its own file #}
+    <script type="application/json" id="v5-location-data">
+      {
+        "area": {{ location.area | dump | safe }},
+        "pin": {{ location.pin | dump | safe }},
+        "boundary": {{ location.boundary | dump | safe }},
+        "boundaries": "/public/data/v2/design-code-areas.geojson"
       }
     </script>
+    <script src="{{ baseUrl }}/defra-map/dist/umd/index.js"></script>
+    <script src="/public/javascripts/v5-location-map.js"></script>
   {% endif %}
   <script src="/public/javascripts/v5-results.js"></script>
 {% endblock %}
