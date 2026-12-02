@@ -1,7 +1,7 @@
 {% extends "v5/layouts/main.html" %}
 
 {#
-  v5: "Add a location boundary", from the Figma frame (node 1408:43091). After searching for an
+  v5: "Add a location boundary", from the Figma frame (node 1519:52449). After searching for an
   area, its map, where a polygon or square can be drawn round a specific part of it. The counts say
   how many design requirements there are: for the whole area, or once a boundary is drawn, for the
   kind of place it is. Drawing is optional. Continue goes to the list of design requirements
@@ -51,8 +51,10 @@
       <input type="hidden" name="boundary" value="">
       <input type="hidden" name="kind" value="">
       {{ govukButton({ text: "Continue", classes: "govuk-!-margin-bottom-0" }) }}
+      {# The way round the map: drawing needs a mouse or touch, so this stays visible for keyboard
+         and screen reader users. It goes back to search by council, postcode or area. #}
       <p class="govuk-body govuk-!-margin-bottom-0">
-        <a class="govuk-link" href="{{ baseUrl }}/design-code">Search for design requirements in a different area</a>
+        <a class="govuk-link" href="{{ baseUrl }}/design-code">Search for a different area</a>
       </p>
     </form>
   </div>
