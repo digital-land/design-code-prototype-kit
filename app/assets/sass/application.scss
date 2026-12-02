@@ -2950,6 +2950,52 @@ summary.app-dc-applied__summary {
   }
 }
 
+// ---- v5: a rule on its own page (Figma node 1519:52053) ----
+//
+// v4's layout, with the text and summary list filling the left (30px from the figure), and 50px
+// down to the tabs
+
+.app-v4-rule__top.app-v5-rule__top {
+  margin-bottom: 50px;
+
+  @include govuk-media-query($from: desktop) {
+    gap: 30px;
+  }
+
+  .app-v4-rule__summary {
+    @include govuk-media-query($from: desktop) {
+      flex: 1 1 0;
+    }
+  }
+
+  .app-v4-rule__details {
+    max-width: none;
+  }
+
+  // No bigger than the Figma design's figure (403 by 261px): tall figures are shortened to fit,
+  // keeping their shape, and small ones aren't enlarged. "Open figure in new tab" shows them in full.
+  .app-v4-rule__figure-image {
+    width: auto;
+    max-width: 100%;
+    max-height: 261px;
+  }
+}
+
+// The design code's name, in the heading above the title
+.app-v5-rule__title .app-v4-rule__caption {
+  display: block;
+  margin-bottom: 20px;
+}
+
+// "Adopted", in green
+.app-v5-rule__status.govuk-tag {
+  @include govuk-font($size: 19);
+  margin: 0;
+  padding: 5px 8px 4px;
+  color: #09432d;
+  background-color: #cfe7de;
+}
+
 // ---- v4: the rules as a list ----
 
 .app-v4-list__title.govuk-heading-l {
