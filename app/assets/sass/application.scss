@@ -3318,6 +3318,120 @@ summary.app-dc-applied__summary {
   gap: 10px;
 }
 
+// Everything under the "Filter" heading, spaced as the rest of the filters are
+.app-v5-filters__options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+// The filter groups, styled like GOV.UK's option select (gov.uk/search), from the Figma frame (node
+// 1519:52531): 65px rows between grey lines, a chevron, and the group's name as a blue link (19px, as
+// on GOV.UK), with how many are selected under it. Opening a group turns the chevron over and shows its tick boxes.
+.app-v5-options {
+  border-top: 1px solid govuk-functional-colour("border");
+}
+
+.app-v5-filters .app-dc-filter.app-v5-option {
+  border: 0;
+  border-bottom: 1px solid govuk-functional-colour("border");
+  background: none;
+}
+
+.app-v5-filters .app-dc-filter__summary.app-v5-option__summary {
+  @include govuk-font($size: 19);
+  box-sizing: border-box;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 65px;
+  padding: 8px 7px 7px 11px;
+  color: govuk-functional-colour("link");
+  background: none;
+
+  // GOV.UK's option select has no chevron of its own: the icon below is the Figma design's
+  &::after {
+    display: none;
+  }
+
+  &:hover .app-v5-option__title {
+    text-decoration: underline;
+    text-decoration-thickness: max(3px, .1875rem, .12em);
+  }
+
+  &:focus {
+    @include govuk-focused-text;
+  }
+}
+
+.app-v5-option__chevron {
+  flex: none;
+  color: govuk-functional-colour("text");
+
+  .app-v5-option[open] & {
+    transform: rotate(180deg);
+  }
+}
+
+.app-v5-option__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// "1 selected", under the group's name
+.app-v5-option__selected {
+  @include govuk-font($size: 16);
+  color: govuk-functional-colour("text");
+}
+
+.app-v5-filters .app-dc-filter__body {
+  padding: 0 7px 15px 11px;
+}
+
+// On a phone, "Filter" is a button that shows and hides the filters (v5-results.js), as on GOV.UK's
+// search, so the results come first. On larger screens it's the heading, and the filters always show.
+.app-v5-filters__toggle {
+  display: none;
+}
+
+@include govuk-media-query($until: tablet) {
+  .app-v5-filters__heading--toggle {
+    .app-v5-filters__heading-text {
+      display: none;
+    }
+
+    .app-v5-filters__toggle {
+      @include govuk-font($size: 19, $weight: bold);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 0 -8px;
+      padding: 0;
+      border: 0;
+      color: govuk-functional-colour("link");
+      background: none;
+      cursor: pointer;
+
+      &:focus {
+        @include govuk-focused-text;
+      }
+
+      &[aria-expanded="true"] .app-v5-filters__toggle-icon {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .app-v5-filters__options--collapsible:not(.app-v5-filters__options--open) {
+    display: none;
+  }
+}
+
+.app-v5-filters__toggle-icon {
+  flex: none;
+  color: govuk-functional-colour("text");
+}
+
 // "Your location" at the top of the filters: a small map, with "Change location" under it
 .app-v5-location {
   display: flex;
