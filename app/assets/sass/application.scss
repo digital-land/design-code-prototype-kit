@@ -3673,6 +3673,42 @@ summary.app-dc-applied__summary {
   border-top: 3px solid govuk-functional-colour("brand");
 }
 
+// ---- v5: the Design code search page (Figma node 1519:52511) ----
+//
+// The heading (the search box's label) above a light grey panel holding the hint, the search box,
+// Search and the link to all authorities, 30px apart
+
+.app-v5-find__heading.govuk-label-wrapper {
+  margin: 0 0 35px;
+
+  .govuk-label {
+    margin-bottom: 0;
+  }
+}
+
+.app-v5-find__panel {
+  margin-bottom: govuk-spacing(6);
+  padding: 20px;
+  background-color: govuk-colour("light-grey");
+
+  .govuk-form-group {
+    margin-bottom: 30px;
+  }
+
+  // The council suggestions' search box is see-through, so it's given a white background here
+  .autocomplete__wrapper {
+    background-color: govuk-colour("white");
+  }
+}
+
+.app-v5-find__button.govuk-button {
+  margin-bottom: 30px;
+}
+
+.app-v5-find__link.govuk-body {
+  margin: 0;
+}
+
 // GOV.UK's accessible autocomplete on v5's Design code page (v5-council-autocomplete.js): the
 // suggested councils in GOV.UK's font
 .app-autocomplete .autocomplete__menu {

@@ -28,22 +28,32 @@
       }) }}
     {% endif %}
 
+    {# Styled from the Figma frame (node 1519:52511): the heading, which is the search box's label,
+       above a grey panel holding the hint, the search box, Search and the link to all authorities.
+       The box is written out (as govukInput would make it) so its label can sit outside the panel. #}
     <form action="{{ baseUrl }}/design-code" method="get" novalidate>
-      {{ govukInput({
-        id: "area-search",
-        name: "q",
-        value: search,
-        autocomplete: "off",
-        spellcheck: false,
-        label: { text: heading, classes: "govuk-label--l", isPageHeading: true },
-        hint: { html: '<span class="app-v4-search__lead">Enter a local authority, postcode or area</span> For example, ‘Medway Council’, ‘ME4 4TR’ or ‘Chatham’.' },
-        errorMessage: { text: error } if error else undefined
-      }) }}
+      <h1 class="govuk-label-wrapper app-v5-find__heading">
+        <label class="govuk-label govuk-label--l" for="area-search">{{ heading }}</label>
+      </h1>
 
-      {{ govukButton({ text: "Search", classes: "app-v4-search__button" }) }}
+      <div class="app-v5-find__panel">
+        <div class="govuk-form-group{% if error %} govuk-form-group--error{% endif %}">
+          <div id="area-search-hint" class="govuk-hint">
+            <span class="app-v4-search__lead">Enter a local authority, postcode or area</span> For example, ‘Medway Council’, ‘ME4 4TR’ or ‘Chatham’.
+          </div>
+          {% if error %}
+            <p id="area-search-error" class="govuk-error-message">
+              <span class="govuk-visually-hidden">Error:</span> {{ error }}
+            </p>
+          {% endif %}
+          <input class="govuk-input{% if error %} govuk-input--error{% endif %}" id="area-search" name="q" type="text" value="{{ search }}" autocomplete="off" spellcheck="false" aria-describedby="area-search-hint{% if error %} area-search-error{% endif %}">
+        </div>
+
+        {{ govukButton({ text: "Search", classes: "app-v4-search__button app-v5-find__button" }) }}
+
+        <p class="govuk-body app-v5-find__link"><a class="govuk-link" href="{{ baseUrl }}/design-code/find/results">View design requirements for all authorities in England</a></p>
+      </div>
     </form>
-
-    <p class="govuk-body"><a class="govuk-link" href="{{ baseUrl }}/design-code/find/results">View design requirements for all authorities in England</a></p>
 
     {# Several areas match: choose one #}
     {% if choices %}
