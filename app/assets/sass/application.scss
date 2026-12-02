@@ -3546,6 +3546,11 @@ summary.app-dc-applied__summary {
   .govuk-form-group {
     margin-bottom: 30px;
   }
+
+  // The council suggestions' search box is see-through, so it's given a white background here
+  .autocomplete__wrapper {
+    background-color: govuk-colour("white");
+  }
 }
 
 .app-v5-find__button.govuk-button {
