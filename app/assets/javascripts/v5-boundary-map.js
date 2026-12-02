@@ -312,6 +312,7 @@
       maplibre.addLayer({ id: 'v5-square-line', type: 'line', source: 'v5-square', paint: { 'line-color': BLUE, 'line-width': 2 } })
       maplibre.on('click', squareClick)
       maplibre.on('mousemove', squareMove)
+      setUpDrawDot()
       // The place searched for, unless the boundary drawn before has put its pin in the middle
       if (data.pin && !boundaryInput.value) setPin(data.pin)
     })
@@ -369,9 +370,46 @@
       }
     })
 
+    // ---- While drawing a polygon: a red dot on the pointer ----
+    //
+    // It trails the pointer slightly, to show drawing is on, as in earlier versions. The delay is a
+    // CSS transition (.app-v4-draw-dot), which is left out for people who prefer reduced motion.
+
+    var drawDot = null
+    var drawingPolygon = false
+
+    function setUpDrawDot () {
+      drawDot = document.createElement('div')
+      drawDot.className = 'app-v4-draw-dot'
+      drawDot.setAttribute('aria-hidden', 'true')
+      drawDot.hidden = true
+      maplibre.getContainer().appendChild(drawDot)
+      maplibre.on('mousemove', function (event) {
+        if (!drawingPolygon) return
+        var position = 'translate(' + event.point.x + 'px, ' + event.point.y + 'px)'
+        // Starts where the pointer is, rather than sliding in from where it was last seen
+        if (drawDot.hidden) {
+          drawDot.classList.add('app-v4-draw-dot--still')
+          drawDot.style.transform = position
+          drawDot.hidden = false
+          drawDot.offsetWidth // eslint-disable-line no-unused-expressions
+          drawDot.classList.remove('app-v4-draw-dot--still')
+          return
+        }
+        drawDot.style.transform = position
+      })
+      maplibre.on('mouseout', function () { drawDot.hidden = true })
+    }
+
+    function stopDrawDot () {
+      drawingPolygon = false
+      if (drawDot) drawDot.hidden = true
+    }
+
     // ---- A polygon, with the Draw plugin ----
 
     function startPolygon () {
+      drawingPolygon = true
       showMenu(false)
       boundaryId = 'v5-boundary-' + (++boundaryCount)
       drawPlugin.newPolygon(boundaryId, BOUNDARY_STYLE)
@@ -380,6 +418,7 @@
 
     interactiveMap.on('draw:created', function (event) {
       var feature = event && event.geometry ? event : (event && event.feature)
+      stopDrawDot()
       showMenu(true)
       if (!feature || !feature.geometry || feature.geometry.type !== 'Polygon') return
       boundaryId = feature.id || boundaryId
@@ -388,6 +427,7 @@
     })
 
     interactiveMap.on('draw:cancelled', function () {
+      stopDrawDot()
       showMenu(true)
       if (!boundaryInput.value) boundaryId = null
       announce('')
