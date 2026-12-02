@@ -3,12 +3,19 @@
 {#
   v5's Design code page (Figma node 1424:45054), at /v5/design-code: search for the area to find
   design requirements for. It replaced the landing page, so it has no back link, and links to the
-  guidance under Related content. One match goes straight to "Add a location boundary"
-  (boundary.html); several are listed to choose from. See the /design-code route in app/routes/v5.js.
+  guidance under Related content. Councils are suggested as they're typed (v5-council-autocomplete.js).
+  One match goes straight to "Add a location boundary" (boundary.html); several are listed to choose
+  from. See the /design-code route in app/routes/v5.js.
 #}
 
 {% set heading = "Find design requirements for an area" %}
 {% set pageName = ("Error: " if error else "") + heading %}
+
+{% block stylesheets %}
+  {{ super() }}
+  {# GOV.UK's accessible autocomplete, served from node_modules (see app/routes/v5.js) #}
+  <link rel="stylesheet" href="{{ baseUrl }}/accessible-autocomplete/accessible-autocomplete.min.css">
+{% endblock %}
 
 
 {% block content %}
@@ -71,4 +78,11 @@
     </nav>
   </aside>
 </div>
+{% endblock %}
+
+{% block pageScripts %}
+  {# The councils to suggest: data, not code, so the setup stays in its own file #}
+  <script type="application/json" id="v5-councils-data">{{ councils | dump | safe }}</script>
+  <script src="{{ baseUrl }}/accessible-autocomplete/accessible-autocomplete.min.js"></script>
+  <script src="/public/javascripts/v5-council-autocomplete.js"></script>
 {% endblock %}

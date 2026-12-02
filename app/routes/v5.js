@@ -22,6 +22,29 @@ router.use((req, res, next) => {
   next()
 })
 
+// The Defra interactive map's browser files, served straight from node_modules so they stay up to
+// date with the installed package: its UMD scripts and CSS (dist) and the Draw plugin's
+// (plugins/draw/dist). Used by the boundary page, at /v5/defra-map/...
+const DEFRA_MAP_DIR = require('path').resolve(require.resolve('@defra/interactive-map'), '..', '..', '..')
+const DEFRA_MAP_FOLDERS = ['dist/umd/', 'dist/css/', 'plugins/draw/dist/umd/', 'plugins/draw/dist/css/']
+
+router.get(/^\/defra-map\/(.+)$/, (req, res, next) => {
+  const file = require('path').posix.normalize(req.params[0])
+  if (file.includes('..') || !DEFRA_MAP_FOLDERS.some(folder => file.startsWith(folder))) return next()
+  res.sendFile(file, { root: DEFRA_MAP_DIR, maxAge: 0 }, error => { if (error) next() })
+})
+
+// GOV.UK's accessible autocomplete (alphagov/accessible-autocomplete), for suggesting councils as
+// they're typed on the Design code page. Its script and CSS are served straight from node_modules,
+// so they stay up to date with the installed package, at /v5/accessible-autocomplete/...
+const AUTOCOMPLETE_DIR = require('path').resolve(require.resolve('accessible-autocomplete'), '..')
+const AUTOCOMPLETE_FILES = ['accessible-autocomplete.min.js', 'accessible-autocomplete.min.css']
+
+router.get('/accessible-autocomplete/:file', (req, res, next) => {
+  if (!AUTOCOMPLETE_FILES.includes(req.params.file)) return next()
+  res.sendFile(req.params.file, { root: AUTOCOMPLETE_DIR, maxAge: 0 }, error => { if (error) next() })
+})
+
 async function fetchJson (path) {
   const response = await fetch(PLANNING_DATA_URL + path)
   if (!response.ok) {
@@ -236,6 +259,43 @@ function ruleSummary (slug, extracted, rule) {
 
 // ---- Searching for an area ----
 
+// ---- Searching the design requirements ----
+//
+// What's typed is matched against what a result shows: its title, description, design issue, design
+// features and reference. Each word typed must be there as a whole word (or its plural), in any
+// order, so "tree" finds "trees" but not "street", and "park" finds "parks" but not "parking".
+// Small words such as "and" are left out when other words are typed. The guidance isn't searched,
+// as it isn't shown in the results, so matches there looked unrelated.
+
+const SEARCH_SMALL_WORDS = new Set(['a', 'an', 'and', 'the', 'of', 'for', 'in', 'on', 'to', 'with', 'or', 'at', 'by'])
+
+// "Street trees, 3.3.26" -> ['street', 'trees', '3.3.26']
+const searchWords = text => String(text || '').toLowerCase()
+  .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  .match(/[a-z0-9]+(?:\.[a-z0-9]+)*/g) || []
+
+// The same word, or one is the other's plural: tree and trees, bus and buses, facility and facilities
+function sameWord (typed, word) {
+  if (typed === word) return true
+  const plurals = text => [text + 's', text + 'es', text.endsWith('y') ? text.slice(0, -1) + 'ies' : null]
+  return plurals(typed).includes(word) || plurals(word).includes(typed)
+}
+
+function matchesSearch (rule, search) {
+  const typed = searchWords(search)
+  const meaningful = typed.filter(word => !SEARCH_SMALL_WORDS.has(word))
+  const wanted = meaningful.length ? meaningful : typed
+  if (!wanted.length) return true
+  const words = searchWords([
+    rule.title,
+    rule.requirementText,
+    rule.nationalDesignIssue,
+    rule.reference,
+    ...rule.features.map(featureName)
+  ].join(' '))
+  return wanted.every(want => words.some(word => sameWord(want, word)))
+}
+
 // "Medway Council" -> "medwaycouncil", for comparing what people type with names and postcodes
 const squash = text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '')
 
@@ -282,6 +342,8 @@ function boundaryUrl (areaId, pin) {
 // local authority, postcode or area. One match goes straight to "Add a location boundary"; several
 // are listed to choose from. "Learn more about design codes" is under Related content.
 router.get('/design-code', (req, res) => {
+  // Suggested as they're typed (up to 5): the councils with design code rules in this prototype
+  res.locals.councils = designCodeData.areas.filter(area => extractedFor(area.designCode)).map(area => area.council)
   const search = String(req.query.q || '').trim()
   if (!('q' in req.query)) return res.render(`${VIEWS}/design-code/find`, { search })
 
@@ -363,7 +425,7 @@ const RESULTS_LIST_PAGE_SIZE = 10
 // Figma node 1367:41275: the design requirements, with filters on the left (applied with the
 // "Apply filter" button, as in the Figma design), a search, how many there are, sorted by name,
 // and 10 to a page. With an area, it's that area's; with a boundary, those for the kind of place
-// it is ("Location boundary: Streets", which can be removed). Without an area ("View all design
+// it is ("Selected location", which can be removed). Without an area ("View all design
 // requirements"), every design code's.
 router.get('/design-code/find/results', (req, res) => {
   const area = req.query.area ? designCodeData.areas.find(item => item.id === req.query.area) : null
@@ -403,7 +465,8 @@ router.get('/design-code/find/results', (req, res) => {
     return `${BASE_URL}/design-code/find/results${search ? '?' + search : ''}`
   }
   const appliedFilters = [
-    ...(kind ? [{ label: `Location boundary: ${placeKinds.KINDS[kind].plural.charAt(0).toUpperCase()}${placeKinds.KINDS[kind].plural.slice(1)}`, href: resultsUrl(key => key === 'kind' || key === 'boundary') }] : []),
+    // A boundary drawn on the map: "Selected location", not the kind of place it was
+    ...(kind ? [{ label: 'Selected location', href: resultsUrl(key => key === 'kind' || key === 'boundary') }] : []),
     ...(filters.search ? [{ label: `Search: ${filters.search}`, href: resultsUrl(key => key === 'q') }] : []),
     ...groups.flatMap(group => group.items.filter(option => option.checked)
       .map(option => ({ label: option.text, href: resultsUrl((key, item) => key === group.name && item === option.value) })))
@@ -411,7 +474,8 @@ router.get('/design-code/find/results', (req, res) => {
 
   // Every matching rule, sorted by name
   const results = codes.flatMap(item => allRulesOf(item.extracted)
-    .filter(rule => filterOptions.ruleMatches(rule, filters, item.extracted) && filterOptions.hasFeature(rule, filters.features))
+    .filter(rule => filterOptions.ruleMatches(rule, { ...filters, search: '' }, item.extracted) &&
+      matchesSearch(rule, filters.search) && filterOptions.hasFeature(rule, filters.features))
     .map(rule => ({ rule, summary: ruleSummary(item.slug, item.extracted, rule), item })))
     .filter(({ summary }) => !kind || placeKinds.fitsKind(summary, kind))
     .map(({ rule, summary, item }) => ({
@@ -457,7 +521,7 @@ router.get('/design-code/find/results', (req, res) => {
     area,
     kind,
     // "Your location" at the top of the filters: a small map of the area, the boundary drawn or the
-    // place searched for, and "Amend your selection" back to the boundary page
+    // place searched for, and "Change location" back to the boundary page
     location: area && {
       area: area.id,
       pin: Number.isFinite(lat) && Number.isFinite(lng) && req.query.lat && req.query.lng ? { lat, lng } : null,
@@ -527,7 +591,8 @@ function parseBoundary (value) {
 // Does a rule match every filter, and apply somewhere in any drawn area? Design feature is
 // checked separately.
 function ruleMatches (rule, filters, extracted) {
-  if (!filterOptions.ruleMatches(rule, filters, extracted)) return false
+  if (!filterOptions.ruleMatches(rule, { ...filters, search: '' }, extracted)) return false
+  if (!matchesSearch(rule, filters.search)) return false
   const drawn = filters.boundaryOverlap
   if (drawn && !drawn.council) return false
   if (drawn && rule.placeTypeIds.length && !rule.placeTypeIds.some(id => drawn.placeTypeIds.includes(id))) return false

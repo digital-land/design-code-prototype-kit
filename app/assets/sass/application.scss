@@ -2950,6 +2950,52 @@ summary.app-dc-applied__summary {
   }
 }
 
+// ---- v5: a rule on its own page (Figma node 1519:52053) ----
+//
+// v4's layout, with the text and summary list filling the left (30px from the figure), and 50px
+// down to the tabs
+
+.app-v4-rule__top.app-v5-rule__top {
+  margin-bottom: 50px;
+
+  @include govuk-media-query($from: desktop) {
+    gap: 30px;
+  }
+
+  .app-v4-rule__summary {
+    @include govuk-media-query($from: desktop) {
+      flex: 1 1 0;
+    }
+  }
+
+  .app-v4-rule__details {
+    max-width: none;
+  }
+
+  // No bigger than the Figma design's figure (403 by 261px): tall figures are shortened to fit,
+  // keeping their shape, and small ones aren't enlarged. "Open figure in new tab" shows them in full.
+  .app-v4-rule__figure-image {
+    width: auto;
+    max-width: 100%;
+    max-height: 261px;
+  }
+}
+
+// The design code's name, in the heading above the title
+.app-v5-rule__title .app-v4-rule__caption {
+  display: block;
+  margin-bottom: 20px;
+}
+
+// "Adopted", in green
+.app-v5-rule__status.govuk-tag {
+  @include govuk-font($size: 19);
+  margin: 0;
+  padding: 5px 8px 4px;
+  color: #09432d;
+  background-color: #cfe7de;
+}
+
 // ---- v4: the rules as a list ----
 
 .app-v4-list__title.govuk-heading-l {
@@ -3245,40 +3291,18 @@ summary.app-dc-applied__summary {
   gap: 20px;
 }
 
+// The map fills the rest of the row, 30px from the text (Figma node 1519:52449)
 .app-v5-boundary__map-area {
   position: relative;
 
   @include govuk-media-query($from: desktop) {
-    flex: 0 0 497px;
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 
-.app-v5-boundary__map {
-  box-sizing: border-box;
-  height: 400px;
-  border: 1px solid govuk-functional-colour("border");
-
-  @include govuk-media-query($from: desktop) {
-    height: 531px;
-  }
-}
-
-// "Add location boundary", over the top middle of the map
-.app-v5-draw {
-  position: absolute;
-  z-index: 1001;
-  top: 36px;
-  left: 50%;
-  min-width: 235px;
-  transform: translateX(-50%);
-}
-
-// While drawing: "Done" and "Cancel", at the bottom middle of the map
-.app-v5-draw__status.app-v3-draw__status {
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-}
+// The map is the Defra interactive map (v5-boundary-map.js): it sets its own height (531px) and
+// border, and on small screens it's a "Map view" button that opens it full screen
 
 // ---- v5: the design requirements (Figma node 1367:41275) ----
 
@@ -3294,7 +3318,121 @@ summary.app-dc-applied__summary {
   gap: 10px;
 }
 
-// "Your location" at the top of the filters: a small map, with "Amend your selection" under it
+// Everything under the "Filter" heading, spaced as the rest of the filters are
+.app-v5-filters__options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+// The filter groups, styled like GOV.UK's option select (gov.uk/search), from the Figma frame (node
+// 1519:52531): 65px rows between grey lines, a chevron, and the group's name as a blue link (19px, as
+// on GOV.UK), with how many are selected under it. Opening a group turns the chevron over and shows its tick boxes.
+.app-v5-options {
+  border-top: 1px solid govuk-functional-colour("border");
+}
+
+.app-v5-filters .app-dc-filter.app-v5-option {
+  border: 0;
+  border-bottom: 1px solid govuk-functional-colour("border");
+  background: none;
+}
+
+.app-v5-filters .app-dc-filter__summary.app-v5-option__summary {
+  @include govuk-font($size: 19);
+  box-sizing: border-box;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 65px;
+  padding: 8px 7px 7px 11px;
+  color: govuk-functional-colour("link");
+  background: none;
+
+  // GOV.UK's option select has no chevron of its own: the icon below is the Figma design's
+  &::after {
+    display: none;
+  }
+
+  &:hover .app-v5-option__title {
+    text-decoration: underline;
+    text-decoration-thickness: max(3px, .1875rem, .12em);
+  }
+
+  &:focus {
+    @include govuk-focused-text;
+  }
+}
+
+.app-v5-option__chevron {
+  flex: none;
+  color: govuk-functional-colour("text");
+
+  .app-v5-option[open] & {
+    transform: rotate(180deg);
+  }
+}
+
+.app-v5-option__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// "1 selected", under the group's name
+.app-v5-option__selected {
+  @include govuk-font($size: 16);
+  color: govuk-functional-colour("text");
+}
+
+.app-v5-filters .app-dc-filter__body {
+  padding: 0 7px 15px 11px;
+}
+
+// On a phone, "Filter" is a button that shows and hides the filters (v5-results.js), as on GOV.UK's
+// search, so the results come first. On larger screens it's the heading, and the filters always show.
+.app-v5-filters__toggle {
+  display: none;
+}
+
+@include govuk-media-query($until: tablet) {
+  .app-v5-filters__heading--toggle {
+    .app-v5-filters__heading-text {
+      display: none;
+    }
+
+    .app-v5-filters__toggle {
+      @include govuk-font($size: 19, $weight: bold);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 0 -8px;
+      padding: 0;
+      border: 0;
+      color: govuk-functional-colour("link");
+      background: none;
+      cursor: pointer;
+
+      &:focus {
+        @include govuk-focused-text;
+      }
+
+      &[aria-expanded="true"] .app-v5-filters__toggle-icon {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .app-v5-filters__options--collapsible:not(.app-v5-filters__options--open) {
+    display: none;
+  }
+}
+
+.app-v5-filters__toggle-icon {
+  flex: none;
+  color: govuk-functional-colour("text");
+}
+
+// "Your location" at the top of the filters: a small map, with "Change location" under it
 .app-v5-location {
   display: flex;
   flex-direction: column;
@@ -3307,14 +3445,14 @@ summary.app-dc-applied__summary {
   color: govuk-functional-colour("secondary-text");
 }
 
+// The Defra interactive map (v5-location-map.js), which sets its own height (140px) and border
 .app-v5-location__map {
-  box-sizing: border-box;
   width: 100%;
-  height: 140px;
-  border: 1px solid govuk-functional-colour("border");
 
-  .leaflet-control-attribution {
+  // The map's credit, small enough to leave the map in view
+  .im-o-app__attributions {
     font-size: 10px;
+    line-height: 1.2;
   }
 }
 
@@ -3364,6 +3502,12 @@ summary.app-dc-applied__summary {
   }
 }
 
+// The title: a heading holding the link, in regular weight as in the Figma design
+.app-v5-requirement__heading {
+  @include govuk-font($size: 19);
+  margin: 0;
+}
+
 .app-v5-requirement__title {
   @include govuk-font($size: 19);
 }
@@ -3375,8 +3519,6 @@ summary.app-dc-applied__summary {
 
 .app-v5-requirement__details {
   @include govuk-font($size: 16);
-  font-size: 14px; // As in the Figma design: GOV.UK Frontend has no 14px size
-  line-height: 20px;
   margin: 0;
 }
 
@@ -3412,23 +3554,38 @@ summary.app-dc-applied__summary {
   }
 }
 
-// "RULE", above the title
+// "Rule", above the title
 .app-v5-requirement__tag.govuk-tag {
-  @include govuk-font($size: 16, $weight: bold);
+  @include govuk-font($size: 19);
   align-self: flex-start;
+  margin: 0;
   padding: 5px 8px 4px;
   color: #0f385c;
   background-color: #d2e2f1;
-  text-transform: uppercase;
 }
 
-// The development types, one to a line, with "Collapse" beside them. Collapsed: on one line, cut
-// short, with "Expand".
+// The development types, one to a line, with "Collapse" beside them. Collapsed: the first and how
+// many more ("Major – Homes and 4 more"), with "Expand", in the middle of the row.
 .app-v5-types {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+}
+
+.app-v5-requirement__detail:has(.app-v5-types--collapsed),
+.app-v5-types--collapsed {
+  align-items: center;
+}
+
+.app-v5-types__summary {
+  display: none;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  .app-v5-types--collapsed & {
+    display: block;
+  }
 }
 
 .app-v5-types__list.govuk-list {
@@ -3444,17 +3601,7 @@ summary.app-dc-applied__summary {
 }
 
 .app-v5-types--collapsed .app-v5-types__list {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-
-  > li {
-    display: inline;
-  }
-
-  > li + li::before {
-    content: ", ";
-  }
+  display: none;
 }
 
 .app-v5-types__toggle {
@@ -3462,6 +3609,7 @@ summary.app-dc-applied__summary {
   flex: none;
   align-items: center;
   gap: 17px;
+  min-height: 24px; // At least 24 by 24px to select, with the icon
   margin: 0;
   padding: 0;
   border: 0;
@@ -3559,4 +3707,10 @@ summary.app-dc-applied__summary {
 
 .app-v5-find__link.govuk-body {
   margin: 0;
+}
+
+// GOV.UK's accessible autocomplete on v5's Design code page (v5-council-autocomplete.js): the
+// suggested councils in GOV.UK's font
+.app-autocomplete .autocomplete__menu {
+  @include govuk-font($size: 19);
 }
