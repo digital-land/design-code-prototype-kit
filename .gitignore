@@ -11,5 +11,7 @@ migrate.log
 .DS_Store
 .idea
 
-# Source documents (not for the public repo)
-app/data/Sources/
+# Source documents (not for the public repo), apart from the figure mapping files
+# (app/data/sources/<design code>-figures.csv), which the data conversion reads
+app/data/Sources/*
+!app/data/Sources/*-figures.csv
