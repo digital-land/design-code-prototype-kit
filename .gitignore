@@ -11,5 +11,14 @@ migrate.log
 .DS_Store
 .idea
 
-# Source documents (not for the public repo)
-app/data/Sources/
+# Source documents (not for the public repo), apart from the figure mapping files
+# (app/data/sources/<design code>-figures.csv), which the data conversion reads
+app/data/Sources/*
+!app/data/Sources/*-figures.csv
+
+# Figures extracted from the design code PDFs by npm run images. Only the ones rules use are
+# committed, with git add -f (the mapping files say which: app/data/Sources/*-figures.csv)
+app/assets/images/design-codes/east-riding/figure-*.webp
+app/assets/images/design-codes/east-riding/figure-*.png
+app/assets/images/design-codes/east-riding/figure-*.svg
+app/assets/images/design-codes/chatham-centre/

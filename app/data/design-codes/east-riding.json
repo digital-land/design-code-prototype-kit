@@ -1,8 +1,8 @@
 {
   "extraction": {
     "source": "app/data/Sources/Design codes/East riding.xlsx (East Riding sheet)",
-    "extracted-date": "2026-11-18",
-    "method": "Converted from the spreadsheet export by scripts/csv-to-json.js. Sections come from the web page each rule links to (…entry=3_3_… is section 3.3), named after their national design issue; chapters are named after the issue's group. The spreadsheet gives some rules the same reference, so those have -1, -2… added; printed-reference keeps the spreadsheet's. Place types and development types are kept from the hand-extracted file (scripts/design-codes/east-riding.json) and matched to the spreadsheet's text. "
+    "extracted-date": "2026-12-03",
+    "method": "Converted from the spreadsheet export by scripts/csv-to-json.js. Sections come from the web page each rule links to (…entry=3_3_… is section 3.3), named after their national design issue; chapters are named after the issue's group. The spreadsheet gives some rules the same reference, so those have -1, -2… added; printed-reference keeps the spreadsheet's. Rules marked \"extracted from PDF\" in app/data/Sources/east-riding-figures.csv show the figure extracted from the design code's PDF by scripts/extract-images.js, with that file's caption and alt text; other rules keep the spreadsheet's picture. Place types and development types are kept from the hand-extracted file (scripts/design-codes/east-riding.json) and matched to the spreadsheet's text. "
   },
   "design-code": {
     "reference": "east-riding-design-code",
@@ -375,8 +375,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_1_green_infrastructure",
       "extraction-notes": "Rule wording appears only in a figure image (Figure 19) on the web page – text here is summarised from the surrounding guidance. Applies-to list from figure caption.",
-      "design-code-figure": "figure-7203afa6f7",
-      "figure-alt-text": "Axonometric drawing of a housing layout with green infrastructure highlighted, with circular close-ups of a connected wooded area, street trees and SuDS along the movement network."
+      "design-code-figure": "pdf-figure-19",
+      "figure-alt-text": "Drawing of a housing layout with green links, and close-ups of a wooded area, a green open space and drainage along a street."
     },
     {
       "reference": "3.3.2",
@@ -421,7 +421,9 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_2_biodiversity",
-      "extraction-notes": "Web page cites ENV4 (sites of importance for biodiversity) as well as ENV1/S9; Appendix D lists ENV5."
+      "extraction-notes": "Web page cites ENV4 (sites of importance for biodiversity) as well as ENV1/S9; Appendix D lists ENV5.",
+      "design-code-figure": "pdf-figure-20",
+      "figure-alt-text": "Drawings of the same site before and after development, with hedges, trees, fields and ponds kept and improved."
     },
     {
       "reference": "3.3.3-1",
@@ -471,8 +473,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_3_trees_and_hedgerows",
       "extraction-notes": "Tree categories per BS5837 arboricultural survey.",
-      "design-code-figure": "figure-91c6e3ad74",
-      "figure-alt-text": "Photo of a large bare tree silhouetted against a low winter sun, reflected in still water."
+      "design-code-figure": "pdf-figure-21",
+      "figure-alt-text": "Photo of a large tree at sunset, reflected in still water."
     },
     {
       "reference": "3.3.3-2",
@@ -521,8 +523,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_3_trees_and_hedgerows",
-      "design-code-figure": "figure-91c6e3ad74",
-      "figure-alt-text": "Photo of a large bare tree silhouetted against a low winter sun, reflected in still water."
+      "design-code-figure": "pdf-figure-21",
+      "figure-alt-text": "Photo of a large tree at sunset, reflected in still water."
     },
     {
       "reference": "3.3.3-3",
@@ -568,8 +570,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_3_trees_and_hedgerows",
-      "design-code-figure": "figure-91c6e3ad74",
-      "figure-alt-text": "Photo of a large bare tree silhouetted against a low winter sun, reflected in still water."
+      "design-code-figure": "pdf-figure-21",
+      "figure-alt-text": "Photo of a large tree at sunset, reflected in still water."
     },
     {
       "reference": "3.3.3-4",
@@ -612,8 +614,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_3_trees_and_hedgerows",
-      "design-code-figure": "figure-91c6e3ad74",
-      "figure-alt-text": "Photo of a large bare tree silhouetted against a low winter sun, reflected in still water."
+      "design-code-figure": "pdf-figure-21",
+      "figure-alt-text": "Photo of a large tree at sunset, reflected in still water."
     },
     {
       "reference": "3.3.3-5",
@@ -661,8 +663,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_3_trees_and_hedgerows",
-      "design-code-figure": "figure-91c6e3ad74",
-      "figure-alt-text": "Photo of a large bare tree silhouetted against a low winter sun, reflected in still water."
+      "design-code-figure": "pdf-figure-21",
+      "figure-alt-text": "Photo of a large tree at sunset, reflected in still water."
     },
     {
       "reference": "3.3.4",
@@ -717,7 +719,9 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_4_sustainable_drainage",
-      "extraction-notes": "Image alt text: 'Relevant to all development'. Opening words of rule reconstructed from context – check figure."
+      "extraction-notes": "Image alt text: 'Relevant to all development'. Opening words of rule reconstructed from context – check figure.",
+      "design-code-figure": "pdf-figure-22",
+      "figure-alt-text": "Drawings of four ways to drain surface water: a green roof, a pond, a swale and a bioretention bed."
     },
     {
       "reference": "3.3.5-1",
@@ -766,8 +770,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_5_renewable_energy",
       "extraction-notes": "Alt text lists '1-2 units, 10+ units, Mixed Use, 25+ units…' (3-9 units not listed – likely a source error). Image file named g5.png.",
-      "design-code-figure": "figure-c2bfa2e59d",
-      "figure-alt-text": "Cut-away axonometric drawing of a house with renewable energy features: solar panels on the back roof, a water butt and a heat pump, plus a note that some retrofit measures are not suitable for listed buildings or conservation areas."
+      "design-code-figure": "pdf-figure-23",
+      "figure-alt-text": "Drawing of a house with solar panels on the back roof, a water butt and a heat pump."
     },
     {
       "reference": "3.3.5-2",
@@ -813,8 +817,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=3_5_renewable_energy",
       "extraction-notes": "G4 is labelled only in image alt text – no separate rule text on the web page; summarised from guidance. Heritage buildings: see Historic England guidance.",
-      "design-code-figure": "figure-c2bfa2e59d",
-      "figure-alt-text": "Cut-away axonometric drawing of a house with renewable energy features: solar panels on the back roof, a water butt and a heat pump, plus a note that some retrofit measures are not suitable for listed buildings or conservation areas."
+      "design-code-figure": "pdf-figure-23",
+      "figure-alt-text": "Drawing of a house with solar panels on the back roof, a water butt and a heat pump."
     },
     {
       "reference": "4.4.1-1",
@@ -865,8 +869,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=4_1_respecting_the_local_context",
       "extraction-notes": "Shown as 'C07' on page; remainder of rule abridged.",
-      "design-code-figure": "figure-85edbcbc20",
-      "figure-alt-text": "Two circular street-level views, A and B, along streets towards a church tower highlighted in blue, showing views to the landmark being preserved."
+      "design-code-figure": "pdf-figure-26",
+      "figure-alt-text": "Two street views towards a church tower, keeping views of a landmark open."
     },
     {
       "reference": "4.4.1-2",
@@ -920,8 +924,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=4_1_respecting_the_local_context",
       "extraction-notes": "Labelled in alt text only; no separate rule statement.",
-      "design-code-figure": "figure-fdb2c4271a",
-      "figure-alt-text": "Axonometric drawing of a settlement layout with a church highlighted in blue as a landmark, labelled with increasing density where appropriate, the landmark staying prominent, sightlines preserved and established scale respected."
+      "design-code-figure": "pdf-figure-25",
+      "figure-alt-text": "Drawing of a settlement layout that keeps a church prominent and views open, with new buildings at the existing scale."
     },
     {
       "reference": "4.4.2-1",
@@ -966,8 +970,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=4_2_legibility",
       "extraction-notes": "Shown as 'C08'.",
-      "design-code-figure": "figure-cb6212ed6b",
-      "figure-alt-text": "Axonometric drawings of corner buildings highlighted in blue, showing options such as greater decoration and detailing, open space setbacks and a curved corner plot."
+      "design-code-figure": "pdf-figure-28",
+      "figure-alt-text": "Drawings of corner buildings that avoid blank walls, add canopies, step up in scale and follow a curved corner."
     },
     {
       "reference": "4.4.2-2",
@@ -1061,8 +1065,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=4_3_street_hierarchy",
-      "design-code-figure": "figure-fac2d75814",
-      "figure-alt-text": "Diagram of an interconnecting street network in blue and grey, with primary and secondary streets labelled within a grid of blocks."
+      "design-code-figure": "pdf-figure-29",
+      "figure-alt-text": "Diagram of a connected street network with primary, secondary, tertiary and local streets."
     },
     {
       "reference": "4.4.3-2",
@@ -1119,8 +1123,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=4_3_street_hierarchy",
       "extraction-notes": "Alt text lists 3-9, 10-24, 25+ units, Flats, ISD, Commercial (mapped to standard types here).",
-      "design-code-figure": "figure-fac2d75814",
-      "figure-alt-text": "Diagram of an interconnecting street network in blue and grey, with primary and secondary streets labelled within a grid of blocks."
+      "design-code-figure": "pdf-figure-29",
+      "figure-alt-text": "Diagram of a connected street network with primary, secondary, tertiary and local streets."
     },
     {
       "reference": "4.4.4-1",
@@ -1183,8 +1187,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=4_4_connectivity",
-      "design-code-figure": "figure-367bc0e380",
-      "figure-alt-text": "Axonometric drawing of a housing layout with circular close-ups showing good connectivity: through routes, footpaths and links to the existing street network."
+      "design-code-figure": "pdf-figure-31",
+      "figure-alt-text": "Drawing of a housing layout with close-ups of cycle paths, green links, direct routes and space for future connections."
     },
     {
       "reference": "4.4.4-2",
@@ -1245,8 +1249,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=4_4_connectivity",
-      "design-code-figure": "figure-367bc0e380",
-      "figure-alt-text": "Axonometric drawing of a housing layout with circular close-ups showing good connectivity: through routes, footpaths and links to the existing street network."
+      "design-code-figure": "pdf-figure-31",
+      "figure-alt-text": "Drawing of a housing layout with close-ups of cycle paths, green links, direct routes and space for future connections."
     },
     {
       "reference": "4.4.5-1",
@@ -1283,8 +1287,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=4_5_development_mix",
-      "design-code-figure": "figure-2eee4c9cc8",
-      "figure-alt-text": "Axonometric drawing of a neighbourhood layout with circular close-ups labelled good pedestrian connections and integration of uses, plus cycle parking and suitable car parking provision."
+      "design-code-figure": "pdf-figure-32",
+      "figure-alt-text": "Drawing of a neighbourhood with close-ups of walking routes, open space with seats and a mix of uses."
     },
     {
       "reference": "4.4.5-2",
@@ -1325,8 +1329,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=4_5_development_mix",
       "extraction-notes": "No separate rule statement on page.",
-      "design-code-figure": "figure-2eee4c9cc8",
-      "figure-alt-text": "Axonometric drawing of a neighbourhood layout with circular close-ups labelled good pedestrian connections and integration of uses, plus cycle parking and suitable car parking provision."
+      "design-code-figure": "pdf-figure-32",
+      "figure-alt-text": "Drawing of a neighbourhood with close-ups of walking routes, open space with seats and a mix of uses."
     },
     {
       "reference": "5.5.1",
@@ -1375,8 +1379,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=5_1_public_open_space_character",
       "extraction-notes": "Flats listed in alt text.",
-      "design-code-figure": "figure-2847274b96",
-      "figure-alt-text": "Three circular photos of public spaces with different characters in the East Riding: a busy market place, a green with a large pine tree, and a crescent-shaped lawn in front of a terrace."
+      "design-code-figure": "pdf-figure-34",
+      "figure-alt-text": "Three photos of public spaces in the East Riding, each with a different character."
     },
     {
       "reference": "5.5.2-1",
@@ -1422,8 +1426,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=5_2_design_for_all",
-      "design-code-figure": "figure-84f79fb933",
-      "figure-alt-text": "Axonometric drawing of a formal town centre public space shaded purple, labelled with a formal arrangement of trees and benches and no boundaries.",
+      "design-code-figure": "pdf-figure-35",
+      "figure-alt-text": "Drawings of three public spaces: a formal town centre space, a neighbourhood space and an informal space with natural planting.",
       "figure-note": "The rule's own page (PDF page 37) has no figure, so this is the closest related figure from the same section."
     },
     {
@@ -1471,8 +1475,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=5_2_design_for_all",
-      "design-code-figure": "figure-37b5ef7d1c",
-      "figure-alt-text": "Axonometric drawing of a public open space overlooked by surrounding buildings, labelled doors and windows facing the space, no fences for more visibility, and shops fronting the public space.",
+      "design-code-figure": "pdf-figure-37",
+      "figure-alt-text": "Drawing of a public open space overlooked by the doors and windows of the homes and shops around it, with no fences.",
       "figure-note": "The rule's own page (PDF page 37) has no figure, so this is the closest related figure from the same section."
     },
     {
@@ -1526,8 +1530,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=5_2_design_for_all",
-      "design-code-figure": "figure-6d3af42c33",
-      "figure-alt-text": "Axonometric drawing of a public open space with features highlighted in purple and circular close-ups: links to places beyond the site, a cycle path, a retained mature tree, a welcoming entrance, benches along paths and spaces for gathering.",
+      "design-code-figure": "pdf-figure-33",
+      "figure-alt-text": "Drawing of a public open space with play areas, paths, seating and planting, and close-ups of features such as hedges and drainage.",
       "figure-note": "The rule's own page (PDF page 37) has no figure, so this is the closest related figure from the same section."
     },
     {
@@ -1585,8 +1589,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=5_3_play_facilities",
       "extraction-notes": "Presented as 'Key guidance' – no separate rule statement.",
-      "design-code-figure": "figure-a9e9adc80b",
-      "figure-alt-text": "Three circular photos of play facilities in the East Riding: a playground on a green, play equipment beside new houses, and a fenced natural play area."
+      "design-code-figure": "pdf-figure-36",
+      "figure-alt-text": "Three photos of children's play areas in the East Riding."
     },
     {
       "reference": "5.5.3-2",
@@ -1643,8 +1647,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=5_3_play_facilities",
       "extraction-notes": "Presented as 'Key guidance'.",
-      "design-code-figure": "figure-a9e9adc80b",
-      "figure-alt-text": "Three circular photos of play facilities in the East Riding: a playground on a green, play equipment beside new houses, and a fenced natural play area."
+      "design-code-figure": "pdf-figure-36",
+      "figure-alt-text": "Three photos of children's play areas in the East Riding."
     },
     {
       "reference": "5.5.4",
@@ -1691,8 +1695,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=5_4_safety_and_surveillance",
-      "design-code-figure": "figure-37b5ef7d1c",
-      "figure-alt-text": "Axonometric drawing of a public open space overlooked by surrounding buildings, labelled doors and windows facing the space, no fences for more visibility, and shops fronting the public space."
+      "design-code-figure": "pdf-figure-37",
+      "figure-alt-text": "Drawing of a public open space overlooked by the doors and windows of the homes and shops around it, with no fences."
     },
     {
       "reference": "6.6.1",
@@ -1740,8 +1744,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=6_1_block_form_and_typologies",
       "extraction-notes": "Table 8 tick marks not readable from web page text – check source.",
-      "design-code-figure": "figure-3efd18b68b",
-      "figure-alt-text": "Axonometric drawing of a perimeter block of terraced houses round a central space, labelled with the transition from inner neighbourhood to neighbourhood centre place types."
+      "design-code-figure": "pdf-figure-38",
+      "figure-alt-text": "Drawings of terraced, courtyard, irregular and perimeter blocks, and a block that changes between place types."
     },
     {
       "reference": "6.6.2-1",
@@ -1786,8 +1790,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=6_2_block_size",
-      "design-code-figure": "figure-5b9d044282",
-      "figure-alt-text": "Axonometric drawing of an urban block with its length and width marked, and passive surveillance of a break in the block, with a circular street-level view through the gap."
+      "design-code-figure": "pdf-figure-40",
+      "figure-alt-text": "Drawing of a block's length and width, with a break between buildings that nearby homes overlook."
     },
     {
       "reference": "6.6.2-2",
@@ -1828,8 +1832,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=6_2_block_size",
-      "design-code-figure": "figure-5b9d044282",
-      "figure-alt-text": "Axonometric drawing of an urban block with its length and width marked, and passive surveillance of a break in the block, with a circular street-level view through the gap."
+      "design-code-figure": "pdf-figure-40",
+      "figure-alt-text": "Drawing of a block's length and width, with a break between buildings that nearby homes overlook."
     },
     {
       "reference": "6.6.2-3",
@@ -1871,8 +1875,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=6_2_block_size",
-      "design-code-figure": "figure-5b9d044282",
-      "figure-alt-text": "Axonometric drawing of an urban block with its length and width marked, and passive surveillance of a break in the block, with a circular street-level view through the gap."
+      "design-code-figure": "pdf-figure-40",
+      "figure-alt-text": "Drawing of a block's length and width, with a break between buildings that nearby homes overlook."
     },
     {
       "reference": "7.7.1",
@@ -1911,8 +1915,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_1_active_frontages",
-      "design-code-figure": "figure-8d7ce5233a",
-      "figure-alt-text": "Two circular photos of active frontages: a covered arcade with café tables, and a shopfront with large windows and a bench outside."
+      "design-code-figure": "pdf-figure-41",
+      "figure-alt-text": "Two photos of active shop fronts with outdoor seating."
     },
     {
       "reference": "7.7.2-1",
@@ -1978,8 +1982,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_2_footways_footpaths_and_crossings",
-      "design-code-figure": "figure-36e0a888cd",
-      "figure-alt-text": "Axonometric drawing of a street junction labelled with level footways, accessible footpaths, cycle path integration and priorities, and continuous crossings in red paving across side roads."
+      "design-code-figure": "pdf-figure-43",
+      "figure-alt-text": "Drawing of a street with level footways, continuous crossings and cycle paths."
     },
     {
       "reference": "7.7.2-2",
@@ -2045,8 +2049,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_2_footways_footpaths_and_crossings",
-      "design-code-figure": "figure-36e0a888cd",
-      "figure-alt-text": "Axonometric drawing of a street junction labelled with level footways, accessible footpaths, cycle path integration and priorities, and continuous crossings in red paving across side roads."
+      "design-code-figure": "pdf-figure-43",
+      "figure-alt-text": "Drawing of a street with level footways, continuous crossings and cycle paths."
     },
     {
       "reference": "7.7.2-3",
@@ -2115,8 +2119,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_2_footways_footpaths_and_crossings",
-      "design-code-figure": "figure-36e0a888cd",
-      "figure-alt-text": "Axonometric drawing of a street junction labelled with level footways, accessible footpaths, cycle path integration and priorities, and continuous crossings in red paving across side roads."
+      "design-code-figure": "pdf-figure-43",
+      "figure-alt-text": "Drawing of a street with level footways, continuous crossings and cycle paths."
     },
     {
       "reference": "7.7.3-1",
@@ -2165,8 +2169,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_3_resting_points_and_street_furniture",
-      "design-code-figure": "figure-26c4c8da02",
-      "figure-alt-text": "Axonometric drawing of a street with resting points and street furniture, with circular close-ups of benches, planters and seating along the footway."
+      "design-code-figure": "pdf-figure-46",
+      "figure-alt-text": "Drawing of a street with close-ups of informal resting places, formal benches and seats combined with planting."
     },
     {
       "reference": "7.7.3-2",
@@ -2211,8 +2215,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_3_resting_points_and_street_furniture",
-      "design-code-figure": "figure-ebee3329cb",
-      "figure-alt-text": "Three circular photos of street furniture: benches and planters in a market square, an information sign and seating in a wet street, and timber benches beside planting."
+      "design-code-figure": "pdf-figure-45",
+      "figure-alt-text": "Three photos of benches and street furniture in town centres."
     },
     {
       "reference": "7.7.4",
@@ -2250,8 +2254,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_4_enclosure",
-      "design-code-figure": "figure-06b2a8276a",
-      "figure-alt-text": "Three circular photos of historic street enclosure in East Riding towns: narrow streets lined continuously with two- and three-storey brick buildings."
+      "design-code-figure": "pdf-figure-47",
+      "figure-alt-text": "Three photos of narrow historic streets enclosed by buildings."
     },
     {
       "reference": "7.7.5-1",
@@ -2295,8 +2299,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_5_building_line",
-      "design-code-figure": "figure-af5f6e0d49",
-      "figure-alt-text": "Axonometric drawing of a terraced street with one new house shaded red that follows the universal building line of its neighbours."
+      "design-code-figure": "pdf-figure-49",
+      "figure-alt-text": "Two drawings of terraced streets: one with a single building line and one with a varied building line."
     },
     {
       "reference": "7.7.5-2",
@@ -2346,8 +2350,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_5_building_line",
-      "design-code-figure": "figure-af5f6e0d49",
-      "figure-alt-text": "Axonometric drawing of a terraced street with one new house shaded red that follows the universal building line of its neighbours."
+      "design-code-figure": "pdf-figure-49",
+      "figure-alt-text": "Two drawings of terraced streets: one with a single building line and one with a varied building line."
     },
     {
       "reference": "7.7.5-3",
@@ -2397,8 +2401,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_5_building_line",
-      "design-code-figure": "figure-af5f6e0d49",
-      "figure-alt-text": "Axonometric drawing of a terraced street with one new house shaded red that follows the universal building line of its neighbours."
+      "design-code-figure": "pdf-figure-49",
+      "figure-alt-text": "Two drawings of terraced streets: one with a single building line and one with a varied building line."
     },
     {
       "reference": "7.7.6-1",
@@ -2452,8 +2456,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_6_carriageways",
       "extraction-notes": "Exceptions must be justified in the compliance checklist.",
-      "design-code-figure": "figure-b2af42dff4",
-      "figure-alt-text": "Street section with a cycle lane integrated into the carriageway, between buildings on both sides.",
+      "design-code-figure": "pdf-figure-50",
+      "figure-alt-text": "Three street sections with segregated cycle lanes, drainage buffers, on-street parking and narrow carriageways.",
       "figure-note": "The rule's own page (PDF page 48) has no figure, so this is the closest related figure from the same section."
     },
     {
@@ -2507,8 +2511,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_6_carriageways",
-      "design-code-figure": "figure-3665cd01c3",
-      "figure-alt-text": "Street section with one-way segregated cycle lanes either side of the carriageway, separated by SuDS planting buffers.",
+      "design-code-figure": "pdf-figure-50",
+      "figure-alt-text": "Three street sections with segregated cycle lanes, drainage buffers, on-street parking and narrow carriageways.",
       "figure-note": "The rule's own page (PDF page 48) has no figure, so this is the closest related figure from the same section."
     },
     {
@@ -2562,8 +2566,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_7_methods_of_reducing_speed",
-      "design-code-figure": "figure-061b06060f",
-      "figure-alt-text": "Axonometric drawing of a street with speed reduction features, including build-outs for trees and SuDS, raised tables and open space and landscaping, with circular close-ups."
+      "design-code-figure": "pdf-figure-52",
+      "figure-alt-text": "Drawing of a street with close-ups of ways to slow traffic: narrowing, crossings and changes in direction."
     },
     {
       "reference": "7.7.8-1",
@@ -2622,8 +2626,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_8_parking",
-      "design-code-figure": "figure-4783e4d20a",
-      "figure-alt-text": "Axonometric drawings of non-residential parking bay types with their minimum dimensions: standard bays, electric vehicle bays with charging points, motorcycle bays and on-street bays, with landscaping breaking up the parking."
+      "design-code-figure": "pdf-figure-53",
+      "figure-alt-text": "Drawings of parent and child, electric vehicle, motorcycle and on-street parking bays, with their sizes."
     },
     {
       "reference": "7.7.8-2",
@@ -2676,8 +2680,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_8_parking",
-      "design-code-figure": "figure-11d2406a7b",
-      "figure-alt-text": "Photo of Sheffield cycle stands with bicycles locked to them under a tree, beside a planted bed in Goole town centre."
+      "design-code-figure": "pdf-figure-54",
+      "figure-alt-text": "Photo of bicycles locked to cycle stands under a tree in Goole."
     },
     {
       "reference": "7.7.8-3",
@@ -2729,8 +2733,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_8_parking",
-      "design-code-figure": "figure-4783e4d20a",
-      "figure-alt-text": "Axonometric drawings of non-residential parking bay types with their minimum dimensions: standard bays, electric vehicle bays with charging points, motorcycle bays and on-street bays, with landscaping breaking up the parking."
+      "design-code-figure": "pdf-figure-53",
+      "figure-alt-text": "Drawings of parent and child, electric vehicle, motorcycle and on-street parking bays, with their sizes."
     },
     {
       "reference": "7.7.8-4",
@@ -2778,8 +2782,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_8_parking",
-      "design-code-figure": "figure-4783e4d20a",
-      "figure-alt-text": "Axonometric drawings of non-residential parking bay types with their minimum dimensions: standard bays, electric vehicle bays with charging points, motorcycle bays and on-street bays, with landscaping breaking up the parking."
+      "design-code-figure": "pdf-figure-53",
+      "figure-alt-text": "Drawings of parent and child, electric vehicle, motorcycle and on-street parking bays, with their sizes."
     },
     {
       "reference": "7.7.8-5",
@@ -2829,8 +2833,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_8_parking",
-      "design-code-figure": "figure-4783e4d20a",
-      "figure-alt-text": "Axonometric drawings of non-residential parking bay types with their minimum dimensions: standard bays, electric vehicle bays with charging points, motorcycle bays and on-street bays, with landscaping breaking up the parking."
+      "design-code-figure": "pdf-figure-53",
+      "figure-alt-text": "Drawings of parent and child, electric vehicle, motorcycle and on-street parking bays, with their sizes."
     },
     {
       "reference": "7.7.8-6",
@@ -2883,8 +2887,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_8_parking",
-      "design-code-figure": "figure-4783e4d20a",
-      "figure-alt-text": "Axonometric drawings of non-residential parking bay types with their minimum dimensions: standard bays, electric vehicle bays with charging points, motorcycle bays and on-street bays, with landscaping breaking up the parking."
+      "design-code-figure": "pdf-figure-53",
+      "figure-alt-text": "Drawings of parent and child, electric vehicle, motorcycle and on-street parking bays, with their sizes."
     },
     {
       "reference": "7.7.8-7",
@@ -2934,8 +2938,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_8_parking",
-      "design-code-figure": "figure-11d2406a7b",
-      "figure-alt-text": "Photo of Sheffield cycle stands with bicycles locked to them under a tree, beside a planted bed in Goole town centre."
+      "design-code-figure": "pdf-figure-54",
+      "figure-alt-text": "Photo of bicycles locked to cycle stands under a tree in Goole."
     },
     {
       "reference": "7.7.8-8",
@@ -2985,8 +2989,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_8_parking",
-      "design-code-figure": "figure-11d2406a7b",
-      "figure-alt-text": "Photo of Sheffield cycle stands with bicycles locked to them under a tree, beside a planted bed in Goole town centre."
+      "design-code-figure": "pdf-figure-54",
+      "figure-alt-text": "Photo of bicycles locked to cycle stands under a tree in Goole."
     },
     {
       "reference": "7.7.8-9",
@@ -3037,8 +3041,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_8_parking",
-      "design-code-figure": "figure-11d2406a7b",
-      "figure-alt-text": "Photo of Sheffield cycle stands with bicycles locked to them under a tree, beside a planted bed in Goole town centre."
+      "design-code-figure": "pdf-figure-54",
+      "figure-alt-text": "Photo of bicycles locked to cycle stands under a tree in Goole."
     },
     {
       "reference": "7.7.9-1",
@@ -3089,8 +3093,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_9_residential_parking_solutions",
-      "design-code-figure": "figure-923e579fde",
-      "figure-alt-text": "Axonometric drawings of residential parking options: detached and integral garages, parking to the side of or in front of the house, and rear parking courts, labelled with driveway widths and landscaping between bays."
+      "design-code-figure": "pdf-figure-55",
+      "figure-alt-text": "Drawings of ways to park at home: garages beside houses, parking at the rear and parking in front of houses."
     },
     {
       "reference": "7.7.9-2",
@@ -3141,8 +3145,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_9_residential_parking_solutions",
-      "design-code-figure": "figure-923e579fde",
-      "figure-alt-text": "Axonometric drawings of residential parking options: detached and integral garages, parking to the side of or in front of the house, and rear parking courts, labelled with driveway widths and landscaping between bays."
+      "design-code-figure": "pdf-figure-55",
+      "figure-alt-text": "Drawings of ways to park at home: garages beside houses, parking at the rear and parking in front of houses."
     },
     {
       "reference": "7.7.9-3",
@@ -3194,8 +3198,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_9_residential_parking_solutions",
-      "design-code-figure": "figure-923e579fde",
-      "figure-alt-text": "Axonometric drawings of residential parking options: detached and integral garages, parking to the side of or in front of the house, and rear parking courts, labelled with driveway widths and landscaping between bays."
+      "design-code-figure": "pdf-figure-55",
+      "figure-alt-text": "Drawings of ways to park at home: garages beside houses, parking at the rear and parking in front of houses."
     },
     {
       "reference": "7.7.9-4",
@@ -3246,8 +3250,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=7_9_residential_parking_solutions",
-      "design-code-figure": "figure-923e579fde",
-      "figure-alt-text": "Axonometric drawings of residential parking options: detached and integral garages, parking to the side of or in front of the house, and rear parking courts, labelled with driveway widths and landscaping between bays."
+      "design-code-figure": "pdf-figure-55",
+      "figure-alt-text": "Drawings of ways to park at home: garages beside houses, parking at the rear and parking in front of houses."
     },
     {
       "reference": "8.8.1-1",
@@ -3288,8 +3292,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_1_plot_measurements",
-      "design-code-figure": "figure-cdaed5af81",
-      "figure-alt-text": "Axonometric drawing of a single-storey side extension shaded orange on a terraced house, marked with a maximum height of 4 metres, a maximum depth of 3.5 metres and the distance to the boundary."
+      "design-code-figure": "pdf-figure-57",
+      "figure-alt-text": "Drawing of a single-storey rear extension with limits on its height and depth."
     },
     {
       "reference": "8.8.1-2",
@@ -3336,8 +3340,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_1_plot_measurements",
-      "design-code-figure": "figure-cdaed5af81",
-      "figure-alt-text": "Axonometric drawing of a single-storey side extension shaded orange on a terraced house, marked with a maximum height of 4 metres, a maximum depth of 3.5 metres and the distance to the boundary."
+      "design-code-figure": "pdf-figure-57",
+      "figure-alt-text": "Drawing of a single-storey rear extension with limits on its height and depth."
     },
     {
       "reference": "8.8.1-3",
@@ -3376,8 +3380,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_1_plot_measurements",
-      "design-code-figure": "figure-cdaed5af81",
-      "figure-alt-text": "Axonometric drawing of a single-storey side extension shaded orange on a terraced house, marked with a maximum height of 4 metres, a maximum depth of 3.5 metres and the distance to the boundary."
+      "design-code-figure": "pdf-figure-57",
+      "figure-alt-text": "Drawing of a single-storey rear extension with limits on its height and depth."
     },
     {
       "reference": "8.8.1-4",
@@ -3419,8 +3423,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_1_plot_measurements",
       "extraction-notes": "Guidance only – no separate rule statement.",
-      "design-code-figure": "figure-db1cea924e",
-      "figure-alt-text": "Four small axonometric drawings of house plots of different sizes, showing lines of sight, low fencing, back-to-back distances, and increased distances where ground levels change."
+      "design-code-figure": "pdf-figure-56",
+      "figure-alt-text": "Drawings of plot layouts showing the distances between the backs of homes and ways to protect privacy."
     },
     {
       "reference": "8.8.1-5",
@@ -3460,8 +3464,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_1_plot_measurements",
       "extraction-notes": "Guidance only.",
-      "design-code-figure": "figure-db1cea924e",
-      "figure-alt-text": "Four small axonometric drawings of house plots of different sizes, showing lines of sight, low fencing, back-to-back distances, and increased distances where ground levels change."
+      "design-code-figure": "pdf-figure-56",
+      "figure-alt-text": "Drawings of plot layouts showing the distances between the backs of homes and ways to protect privacy."
     },
     {
       "reference": "8.8.1-6",
@@ -3502,8 +3506,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_1_plot_measurements",
       "extraction-notes": "Guidance only.",
-      "design-code-figure": "figure-db1cea924e",
-      "figure-alt-text": "Four small axonometric drawings of house plots of different sizes, showing lines of sight, low fencing, back-to-back distances, and increased distances where ground levels change."
+      "design-code-figure": "pdf-figure-56",
+      "figure-alt-text": "Drawings of plot layouts showing the distances between the backs of homes and ways to protect privacy."
     },
     {
       "reference": "8.8.2-1",
@@ -3540,8 +3544,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_2_scale_of_extensions",
-      "design-code-figure": "figure-176399f939",
-      "figure-alt-text": "Circular drawings of single-storey rear, two-storey rear and garage extensions, each with orange notes on ridge and eaves heights, matching materials and space to the side boundary."
+      "design-code-figure": "pdf-figure-58",
+      "figure-alt-text": "Drawings of single-storey, two-storey, flat roof, side, garage and wraparound extensions, with what each should do."
     },
     {
       "reference": "8.8.2-2",
@@ -3578,8 +3582,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_2_scale_of_extensions",
-      "design-code-figure": "figure-58b97afcea",
-      "figure-alt-text": "Circular drawings of flat-roof rear, side and wraparound extensions, each with orange notes on parapets, keeping below the original ridge and eaves, and keeping 0.9 metres of space for access."
+      "design-code-figure": "pdf-figure-58",
+      "figure-alt-text": "Drawings of single-storey, two-storey, flat roof, side, garage and wraparound extensions, with what each should do."
     },
     {
       "reference": "8.8.3-1",
@@ -3620,8 +3624,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_3_boundary_treatments",
-      "design-code-figure": "figure-179295150b",
-      "figure-alt-text": "Cut-away drawing of a house front with a low brick and metal railing boundary, shaded orange, between the front garden and the footway."
+      "design-code-figure": "pdf-figure-59",
+      "figure-alt-text": "Drawings of front boundaries, such as low fences, low brick walls, railings and planting."
     },
     {
       "reference": "8.8.3-2",
@@ -3661,8 +3665,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_3_boundary_treatments",
       "extraction-notes": "Guidance shown as an image.",
-      "design-code-figure": "figure-179295150b",
-      "figure-alt-text": "Cut-away drawing of a house front with a low brick and metal railing boundary, shaded orange, between the front garden and the footway."
+      "design-code-figure": "pdf-figure-59",
+      "figure-alt-text": "Drawings of front boundaries, such as low fences, low brick walls, railings and planting."
     },
     {
       "reference": "8.8.3-3",
@@ -3702,8 +3706,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_3_boundary_treatments",
       "extraction-notes": "Guidance shown as an image.",
-      "design-code-figure": "figure-26a83ad29f",
-      "figure-alt-text": "Cut-away drawing of a three-storey town house with stacked balconies above a raised front deck and a boundary, shaded orange."
+      "design-code-figure": "pdf-figure-59",
+      "figure-alt-text": "Drawings of front boundaries, such as low fences, low brick walls, railings and planting."
     },
     {
       "reference": "8.8.4-1",
@@ -3741,8 +3745,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_4_private_gardens",
-      "design-code-figure": "figure-5fda1ab939",
-      "figure-alt-text": "Cut-away axonometric drawing of a house and back garden labelled with space sufficient for multiple uses, a vegetable garden and a permeable surface, with solar panels on the roof."
+      "design-code-figure": "pdf-figure-60",
+      "figure-alt-text": "Drawing of a back garden with space for several uses, a vegetable patch and a permeable surface."
     },
     {
       "reference": "8.8.4-2",
@@ -3777,8 +3781,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_4_private_gardens",
-      "design-code-figure": "figure-5fda1ab939",
-      "figure-alt-text": "Cut-away axonometric drawing of a house and back garden labelled with space sufficient for multiple uses, a vegetable garden and a permeable surface, with solar panels on the roof."
+      "design-code-figure": "pdf-figure-60",
+      "figure-alt-text": "Drawing of a back garden with space for several uses, a vegetable patch and a permeable surface."
     },
     {
       "reference": "8.8.4-3",
@@ -3818,8 +3822,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_4_private_gardens",
-      "design-code-figure": "figure-5fda1ab939",
-      "figure-alt-text": "Cut-away axonometric drawing of a house and back garden labelled with space sufficient for multiple uses, a vegetable garden and a permeable surface, with solar panels on the roof."
+      "design-code-figure": "pdf-figure-60",
+      "figure-alt-text": "Drawing of a back garden with space for several uses, a vegetable patch and a permeable surface."
     },
     {
       "reference": "8.8.5-1",
@@ -3888,8 +3892,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=8_5_bin_storage",
-      "design-code-figure": "figure-1dcd1dc612",
-      "figure-alt-text": "Axonometric drawing of a housing layout labelled with communal bins, collection points and households with individual bins."
+      "design-code-figure": "pdf-figure-62",
+      "figure-alt-text": "Drawing of a housing layout with communal bins, collection points and bins stored at each home."
     },
     {
       "reference": "9.9.1-1",
@@ -3932,8 +3936,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_1_materials",
       "extraction-notes": "Non-compliance needs justification in the application.",
-      "design-code-figure": "figure-cd19044cdb",
-      "figure-alt-text": "Circular line drawing of a brick wall pattern showing a traditional brick bond."
+      "design-code-figure": "pdf-figure-63",
+      "figure-alt-text": "Drawings of nine patterns of brickwork, such as English bond and herringbone."
     },
     {
       "reference": "9.9.1-2",
@@ -3978,8 +3982,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_1_materials",
-      "design-code-figure": "figure-cd19044cdb",
-      "figure-alt-text": "Circular line drawing of a brick wall pattern showing a traditional brick bond."
+      "design-code-figure": "pdf-figure-63",
+      "figure-alt-text": "Drawings of nine patterns of brickwork, such as English bond and herringbone."
     },
     {
       "reference": "9.9.2",
@@ -4017,8 +4021,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
-      "design-code-figure": "figure-bed825f1f7",
-      "figure-alt-text": "Three circular photos of traditional East Riding houses: brick fronts with vertically aligned sash windows, central doors and pitched tiled roofs."
+      "design-code-figure": "pdf-figure-64",
+      "figure-alt-text": "Three photos of traditional brick houses in the East Riding, showing their windows, doors and roofs."
     },
     {
       "reference": "9.2.2-1",
@@ -4056,8 +4060,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
-      "design-code-figure": "figure-bed825f1f7",
-      "figure-alt-text": "Three circular photos of traditional East Riding houses: brick fronts with vertically aligned sash windows, central doors and pitched tiled roofs."
+      "design-code-figure": "pdf-figure-64",
+      "figure-alt-text": "Three photos of traditional brick houses in the East Riding, showing their windows, doors and roofs."
     },
     {
       "reference": "9.2.2-2",
@@ -4096,8 +4100,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
-      "design-code-figure": "figure-bed825f1f7",
-      "figure-alt-text": "Three circular photos of traditional East Riding houses: brick fronts with vertically aligned sash windows, central doors and pitched tiled roofs."
+      "design-code-figure": "pdf-figure-64",
+      "figure-alt-text": "Three photos of traditional brick houses in the East Riding, showing their windows, doors and roofs."
     },
     {
       "reference": "9.2.2-3",
@@ -4136,8 +4140,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
-      "design-code-figure": "figure-bed825f1f7",
-      "figure-alt-text": "Three circular photos of traditional East Riding houses: brick fronts with vertically aligned sash windows, central doors and pitched tiled roofs."
+      "design-code-figure": "pdf-figure-64",
+      "figure-alt-text": "Three photos of traditional brick houses in the East Riding, showing their windows, doors and roofs."
     },
     {
       "reference": "9.2.3-1",
@@ -4172,8 +4176,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
-      "design-code-figure": "figure-46c3e0535b",
-      "figure-alt-text": "Four circular photos of porches and front extensions on brick and rendered houses, including pitched-roof canopies over front doors."
+      "design-code-figure": "pdf-figure-65",
+      "figure-alt-text": "Four photos of houses with porches and small front extensions."
     },
     {
       "reference": "9.2.4-1",
@@ -4212,8 +4216,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
-      "design-code-figure": "figure-8e06c03217",
-      "figure-alt-text": "Two circular photos of 'shed roof' dormers with sloping roofs set into red pantile roofs on brick houses."
+      "design-code-figure": "pdf-figure-68",
+      "figure-alt-text": "Two photos of houses with shed roof dormers."
     },
     {
       "reference": "9.2.4-2",
@@ -4253,8 +4257,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
       "extraction-notes": "C60 appears on the 9.2 web page but is missing from the Appendix D code/policy table.",
-      "design-code-figure": "figure-4c2b5e2102",
-      "figure-alt-text": "Three circular photos of dormer windows: gabled dormers on traditional brick houses and a contemporary dormer on an older roof."
+      "design-code-figure": "pdf-figure-67",
+      "figure-alt-text": "Three photos of dormer windows in traditional roofs, one of them modern."
     },
     {
       "reference": "9.2.4-3",
@@ -4293,8 +4297,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
-      "design-code-figure": "figure-8e06c03217",
-      "figure-alt-text": "Two circular photos of 'shed roof' dormers with sloping roofs set into red pantile roofs on brick houses."
+      "design-code-figure": "pdf-figure-68",
+      "figure-alt-text": "Two photos of houses with shed roof dormers."
     },
     {
       "reference": "9.2.4-4",
@@ -4333,8 +4337,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
-      "design-code-figure": "figure-4c2b5e2102",
-      "figure-alt-text": "Three circular photos of dormer windows: gabled dormers on traditional brick houses and a contemporary dormer on an older roof."
+      "design-code-figure": "pdf-figure-67",
+      "figure-alt-text": "Three photos of dormer windows in traditional roofs, one of them modern."
     },
     {
       "reference": "9.2.4-5",
@@ -4373,8 +4377,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
-      "design-code-figure": "figure-4c2b5e2102",
-      "figure-alt-text": "Three circular photos of dormer windows: gabled dormers on traditional brick houses and a contemporary dormer on an older roof."
+      "design-code-figure": "pdf-figure-67",
+      "figure-alt-text": "Three photos of dormer windows in traditional roofs, one of them modern."
     },
     {
       "reference": "9.2.1-1",
@@ -4418,8 +4422,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
       "extraction-notes": "Guidance only.",
-      "design-code-figure": "figure-bed825f1f7",
-      "figure-alt-text": "Three circular photos of traditional East Riding houses: brick fronts with vertically aligned sash windows, central doors and pitched tiled roofs."
+      "design-code-figure": "pdf-figure-64",
+      "figure-alt-text": "Three photos of traditional brick houses in the East Riding, showing their windows, doors and roofs."
     },
     {
       "reference": "9.2.1-2",
@@ -4459,8 +4463,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
       "extraction-notes": "Guidance only.",
-      "design-code-figure": "figure-bed825f1f7",
-      "figure-alt-text": "Three circular photos of traditional East Riding houses: brick fronts with vertically aligned sash windows, central doors and pitched tiled roofs."
+      "design-code-figure": "pdf-figure-64",
+      "figure-alt-text": "Three photos of traditional brick houses in the East Riding, showing their windows, doors and roofs."
     },
     {
       "reference": "9.2.1-3",
@@ -4503,8 +4507,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
       "extraction-notes": "Guidance only.",
-      "design-code-figure": "figure-bed825f1f7",
-      "figure-alt-text": "Three circular photos of traditional East Riding houses: brick fronts with vertically aligned sash windows, central doors and pitched tiled roofs."
+      "design-code-figure": "pdf-figure-64",
+      "figure-alt-text": "Three photos of traditional brick houses in the East Riding, showing their windows, doors and roofs."
     },
     {
       "reference": "9.2.2-4",
@@ -4540,8 +4544,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
       "extraction-notes": "Guidance only.",
-      "design-code-figure": "figure-bed825f1f7",
-      "figure-alt-text": "Three circular photos of traditional East Riding houses: brick fronts with vertically aligned sash windows, central doors and pitched tiled roofs."
+      "design-code-figure": "pdf-figure-64",
+      "figure-alt-text": "Three photos of traditional brick houses in the East Riding, showing their windows, doors and roofs."
     },
     {
       "reference": "9.2.3-2",
@@ -4574,8 +4578,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
       "extraction-notes": "Guidance only.",
-      "design-code-figure": "figure-46c3e0535b",
-      "figure-alt-text": "Four circular photos of porches and front extensions on brick and rendered houses, including pitched-roof canopies over front doors."
+      "design-code-figure": "pdf-figure-65",
+      "figure-alt-text": "Four photos of houses with porches and small front extensions."
     },
     {
       "reference": "9.2.4-6",
@@ -4615,8 +4619,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
       "extraction-notes": "Guidance only.",
-      "design-code-figure": "figure-4c2b5e2102",
-      "figure-alt-text": "Three circular photos of dormer windows: gabled dormers on traditional brick houses and a contemporary dormer on an older roof."
+      "design-code-figure": "pdf-figure-67",
+      "figure-alt-text": "Three photos of dormer windows in traditional roofs, one of them modern."
     },
     {
       "reference": "9.2.4-7",
@@ -4656,8 +4660,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_2_elevational_features_and_proportions",
       "extraction-notes": "Guidance only.",
-      "design-code-figure": "figure-4c2b5e2102",
-      "figure-alt-text": "Three circular photos of dormer windows: gabled dormers on traditional brick houses and a contemporary dormer on an older roof."
+      "design-code-figure": "pdf-figure-67",
+      "figure-alt-text": "Three photos of dormer windows in traditional roofs, one of them modern."
     },
     {
       "reference": "9.9.3-1",
@@ -4692,8 +4696,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_3_frontages_shops_bars_and_eateries",
-      "design-code-figure": "figure-d01b9f5495",
-      "figure-alt-text": "Line drawing of a traditional shopfront with yellow glazing, labelling its parts: entablature, fascia, console brackets, projecting cornice, pilasters, capitals, transom and fan lights, sill, panelled stall riser and plinth."
+      "design-code-figure": "pdf-figure-70",
+      "figure-alt-text": "Drawing of a traditional shop front with its parts labelled, such as the fascia, pilasters and stall riser."
     },
     {
       "reference": "9.9.3-2",
@@ -4728,8 +4732,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_3_frontages_shops_bars_and_eateries",
-      "design-code-figure": "figure-d01b9f5495",
-      "figure-alt-text": "Line drawing of a traditional shopfront with yellow glazing, labelling its parts: entablature, fascia, console brackets, projecting cornice, pilasters, capitals, transom and fan lights, sill, panelled stall riser and plinth."
+      "design-code-figure": "pdf-figure-70",
+      "figure-alt-text": "Drawing of a traditional shop front with its parts labelled, such as the fascia, pilasters and stall riser."
     },
     {
       "reference": "9.9.3-3",
@@ -4764,8 +4768,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_3_frontages_shops_bars_and_eateries",
-      "design-code-figure": "figure-308c88fcbf",
-      "figure-alt-text": "Axonometric drawing of a shop with an activated frontage, labelled with active uses at first-floor level, a yellow fascia and awning, outdoor seating and intervisibility between inside and outside."
+      "design-code-figure": "pdf-figure-69",
+      "figure-alt-text": "Drawing of a shop front with a sign on the fascia, upright windows and outdoor seating that keeps the footway clear."
     },
     {
       "reference": "9.9.3-4",
@@ -4800,8 +4804,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_3_frontages_shops_bars_and_eateries",
-      "design-code-figure": "figure-d01b9f5495",
-      "figure-alt-text": "Line drawing of a traditional shopfront with yellow glazing, labelling its parts: entablature, fascia, console brackets, projecting cornice, pilasters, capitals, transom and fan lights, sill, panelled stall riser and plinth."
+      "design-code-figure": "pdf-figure-70",
+      "figure-alt-text": "Drawing of a traditional shop front with its parts labelled, such as the fascia, pilasters and stall riser."
     },
     {
       "reference": "9.9.3-5",
@@ -4836,8 +4840,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_3_frontages_shops_bars_and_eateries",
-      "design-code-figure": "figure-d01b9f5495",
-      "figure-alt-text": "Line drawing of a traditional shopfront with yellow glazing, labelling its parts: entablature, fascia, console brackets, projecting cornice, pilasters, capitals, transom and fan lights, sill, panelled stall riser and plinth."
+      "design-code-figure": "pdf-figure-70",
+      "figure-alt-text": "Drawing of a traditional shop front with its parts labelled, such as the fascia, pilasters and stall riser."
     },
     {
       "reference": "9.9.3-6",
@@ -4872,8 +4876,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_3_frontages_shops_bars_and_eateries",
-      "design-code-figure": "figure-d01b9f5495",
-      "figure-alt-text": "Line drawing of a traditional shopfront with yellow glazing, labelling its parts: entablature, fascia, console brackets, projecting cornice, pilasters, capitals, transom and fan lights, sill, panelled stall riser and plinth."
+      "design-code-figure": "pdf-figure-70",
+      "figure-alt-text": "Drawing of a traditional shop front with its parts labelled, such as the fascia, pilasters and stall riser."
     },
     {
       "reference": "9.9.3-7",
@@ -4908,8 +4912,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_3_frontages_shops_bars_and_eateries",
-      "design-code-figure": "figure-d01b9f5495",
-      "figure-alt-text": "Line drawing of a traditional shopfront with yellow glazing, labelling its parts: entablature, fascia, console brackets, projecting cornice, pilasters, capitals, transom and fan lights, sill, panelled stall riser and plinth."
+      "design-code-figure": "pdf-figure-70",
+      "figure-alt-text": "Drawing of a traditional shop front with its parts labelled, such as the fascia, pilasters and stall riser."
     },
     {
       "reference": "9.9.4-1",
@@ -4949,8 +4953,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_4_building_conversions",
-      "design-code-figure": "figure-d579f98b6c",
-      "figure-alt-text": "Cut-away drawings of a chapel converted to new use, labelled with new floor plates that do not compromise the original openings, and original openings retained."
+      "design-code-figure": "pdf-figure-71",
+      "figure-alt-text": "Drawings of a chapel and a farm building converted while keeping their original openings and features."
     },
     {
       "reference": "9.9.4-2",
@@ -4991,8 +4995,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_4_building_conversions",
-      "design-code-figure": "figure-d579f98b6c",
-      "figure-alt-text": "Cut-away drawings of a chapel converted to new use, labelled with new floor plates that do not compromise the original openings, and original openings retained."
+      "design-code-figure": "pdf-figure-71",
+      "figure-alt-text": "Drawings of a chapel and a farm building converted while keeping their original openings and features."
     },
     {
       "reference": "9.9.4-3",
@@ -5033,8 +5037,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_4_building_conversions",
-      "design-code-figure": "figure-f64a904347",
-      "figure-alt-text": "Axonometric drawing of a converted building with extensions, labelled with new boundary features that reflect the original and extensions using matching materials."
+      "design-code-figure": "pdf-figure-71",
+      "figure-alt-text": "Drawings of a chapel and a farm building converted while keeping their original openings and features."
     },
     {
       "reference": "9.9.4-4",
@@ -5075,8 +5079,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_4_building_conversions",
-      "design-code-figure": "figure-d579f98b6c",
-      "figure-alt-text": "Cut-away drawings of a chapel converted to new use, labelled with new floor plates that do not compromise the original openings, and original openings retained."
+      "design-code-figure": "pdf-figure-71",
+      "figure-alt-text": "Drawings of a chapel and a farm building converted while keeping their original openings and features."
     },
     {
       "reference": "9.9.4-5",
@@ -5117,8 +5121,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_4_building_conversions",
-      "design-code-figure": "figure-f64a904347",
-      "figure-alt-text": "Axonometric drawing of a converted building with extensions, labelled with new boundary features that reflect the original and extensions using matching materials."
+      "design-code-figure": "pdf-figure-71",
+      "figure-alt-text": "Drawings of a chapel and a farm building converted while keeping their original openings and features."
     },
     {
       "reference": "9.9.5-1",
@@ -5161,8 +5165,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_5_new_agricultural_buildings",
-      "design-code-figure": "figure-8298b91a28",
-      "figure-alt-text": "Axonometric drawing of new agricultural buildings arranged as a farmyard among fields, labelled with low-lying rooflines, landscape buffers and considered development around the original buildings."
+      "design-code-figure": "pdf-figure-72",
+      "figure-alt-text": "Drawing of new farm buildings grouped round a farmyard, with low roofs and planting round the edge."
     },
     {
       "reference": "9.9.5-2",
@@ -5198,8 +5202,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_5_new_agricultural_buildings",
-      "design-code-figure": "figure-8298b91a28",
-      "figure-alt-text": "Axonometric drawing of new agricultural buildings arranged as a farmyard among fields, labelled with low-lying rooflines, landscape buffers and considered development around the original buildings."
+      "design-code-figure": "pdf-figure-72",
+      "figure-alt-text": "Drawing of new farm buildings grouped round a farmyard, with low roofs and planting round the edge."
     },
     {
       "reference": "9.9.5-3",
@@ -5237,8 +5241,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_5_new_agricultural_buildings",
-      "design-code-figure": "figure-8298b91a28",
-      "figure-alt-text": "Axonometric drawing of new agricultural buildings arranged as a farmyard among fields, labelled with low-lying rooflines, landscape buffers and considered development around the original buildings."
+      "design-code-figure": "pdf-figure-72",
+      "figure-alt-text": "Drawing of new farm buildings grouped round a farmyard, with low roofs and planting round the edge."
     },
     {
       "reference": "9.9.5-4",
@@ -5275,8 +5279,8 @@
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_5_new_agricultural_buildings",
       "extraction-notes": "Section page links 'ENV1' to the ENV3 (heritage) URL – likely a link error.",
-      "design-code-figure": "figure-8298b91a28",
-      "figure-alt-text": "Axonometric drawing of new agricultural buildings arranged as a farmyard among fields, labelled with low-lying rooflines, landscape buffers and considered development around the original buildings."
+      "design-code-figure": "pdf-figure-72",
+      "figure-alt-text": "Drawing of new farm buildings grouped round a farmyard, with low roofs and planting round the edge."
     },
     {
       "reference": "9.9.6-1",
@@ -5323,8 +5327,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_6_new_isdc_buildings",
-      "design-code-figure": "figure-2f55120db7",
-      "figure-alt-text": "Illustrated aerial view of a new industrial and commercial site set among fields and trees, labelled with clearly defined plot groupings, landscape buffers and renewable energy."
+      "design-code-figure": "pdf-figure-73",
+      "figure-alt-text": "Drawing of industrial and commercial buildings grouped together, with planting round the edge and renewable energy."
     },
     {
       "reference": "9.9.6-2",
@@ -5364,8 +5368,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_6_new_isdc_buildings",
-      "design-code-figure": "figure-2f55120db7",
-      "figure-alt-text": "Illustrated aerial view of a new industrial and commercial site set among fields and trees, labelled with clearly defined plot groupings, landscape buffers and renewable energy."
+      "design-code-figure": "pdf-figure-73",
+      "figure-alt-text": "Drawing of industrial and commercial buildings grouped together, with planting round the edge and renewable energy."
     },
     {
       "reference": "9.9.6-3",
@@ -5407,8 +5411,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_6_new_isdc_buildings",
-      "design-code-figure": "figure-2f55120db7",
-      "figure-alt-text": "Illustrated aerial view of a new industrial and commercial site set among fields and trees, labelled with clearly defined plot groupings, landscape buffers and renewable energy."
+      "design-code-figure": "pdf-figure-73",
+      "figure-alt-text": "Drawing of industrial and commercial buildings grouped together, with planting round the edge and renewable energy."
     },
     {
       "reference": "9.9.6-4",
@@ -5448,8 +5452,8 @@
         }
       ],
       "document-url": "https://www.eastriding.gov.uk/url-directory/local-plan-design-code-item/?entry=9_6_new_isdc_buildings",
-      "design-code-figure": "figure-2f55120db7",
-      "figure-alt-text": "Illustrated aerial view of a new industrial and commercial site set among fields and trees, labelled with clearly defined plot groupings, landscape buffers and renewable energy."
+      "design-code-figure": "pdf-figure-73",
+      "figure-alt-text": "Drawing of industrial and commercial buildings grouped together, with planting round the edge and renewable energy."
     }
   ],
   "design-code-figures": [
@@ -5611,318 +5615,10 @@
       "extraction-notes": "Two photographs (a heat pump and roof solar panels) with no labels."
     },
     {
-      "reference": "figure-91c6e3ad74",
-      "number": "21",
-      "image": "/public/images/design-codes/east-riding/figure-91c6e3ad74.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 23, Figure 21",
-      "page-number": 23
-    },
-    {
-      "reference": "figure-fac2d75814",
-      "number": "29",
-      "image": "/public/images/design-codes/east-riding/figure-fac2d75814.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 30, Figure 29",
-      "page-number": 30
-    },
-    {
-      "reference": "figure-367bc0e380",
-      "number": "31",
-      "image": "/public/images/design-codes/east-riding/figure-367bc0e380.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 32, Figure 31",
-      "page-number": 32
-    },
-    {
-      "reference": "figure-2eee4c9cc8",
-      "number": "32",
-      "image": "/public/images/design-codes/east-riding/figure-2eee4c9cc8.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 33, Figure 32",
-      "page-number": 33
-    },
-    {
-      "reference": "figure-84f79fb933",
-      "image": "/public/images/design-codes/east-riding/figure-84f79fb933.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 36",
-      "page-number": 36
-    },
-    {
-      "reference": "figure-37b5ef7d1c",
-      "number": "37",
-      "image": "/public/images/design-codes/east-riding/figure-37b5ef7d1c.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 38, Figure 37",
-      "page-number": 38
-    },
-    {
-      "reference": "figure-3efd18b68b",
-      "number": "38",
-      "image": "/public/images/design-codes/east-riding/figure-3efd18b68b.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 40, Figure 38",
-      "page-number": 40
-    },
-    {
-      "reference": "figure-5b9d044282",
-      "number": "40",
-      "image": "/public/images/design-codes/east-riding/figure-5b9d044282.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 41, Figure 40",
-      "page-number": 41
-    },
-    {
-      "reference": "figure-8d7ce5233a",
-      "number": "41",
-      "image": "/public/images/design-codes/east-riding/figure-8d7ce5233a.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 43, Figure 41",
-      "page-number": 43
-    },
-    {
-      "reference": "figure-36e0a888cd",
-      "number": "43",
-      "image": "/public/images/design-codes/east-riding/figure-36e0a888cd.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 44, Figure 43",
-      "page-number": 44
-    },
-    {
-      "reference": "figure-26c4c8da02",
-      "number": "46",
-      "image": "/public/images/design-codes/east-riding/figure-26c4c8da02.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 45, Figure 46",
-      "page-number": 45
-    },
-    {
-      "reference": "figure-ebee3329cb",
-      "number": "45",
-      "image": "/public/images/design-codes/east-riding/figure-ebee3329cb.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 45, Figure 45",
-      "page-number": 45
-    },
-    {
-      "reference": "figure-af5f6e0d49",
-      "image": "/public/images/design-codes/east-riding/figure-af5f6e0d49.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 47",
-      "page-number": 47
-    },
-    {
-      "reference": "figure-b2af42dff4",
-      "number": "50",
-      "image": "/public/images/design-codes/east-riding/figure-b2af42dff4.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 49, Figure 50",
-      "page-number": 49
-    },
-    {
-      "reference": "figure-3665cd01c3",
-      "image": "/public/images/design-codes/east-riding/figure-3665cd01c3.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 49",
-      "page-number": 49
-    },
-    {
-      "reference": "figure-061b06060f",
-      "number": "52",
-      "image": "/public/images/design-codes/east-riding/figure-061b06060f.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 50, Figure 52",
-      "page-number": 50
-    },
-    {
-      "reference": "figure-4783e4d20a",
-      "number": "53",
-      "image": "/public/images/design-codes/east-riding/figure-4783e4d20a.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 52, Figure 53",
-      "page-number": 52
-    },
-    {
-      "reference": "figure-11d2406a7b",
-      "number": "54",
-      "image": "/public/images/design-codes/east-riding/figure-11d2406a7b.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 53, Figure 54",
-      "page-number": 53
-    },
-    {
-      "reference": "figure-923e579fde",
-      "number": "55",
-      "image": "/public/images/design-codes/east-riding/figure-923e579fde.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 54, Figure 55",
-      "page-number": 54
-    },
-    {
-      "reference": "figure-cdaed5af81",
-      "number": "57",
-      "image": "/public/images/design-codes/east-riding/figure-cdaed5af81.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 57, Figure 57",
-      "page-number": 57
-    },
-    {
-      "reference": "figure-179295150b",
-      "image": "/public/images/design-codes/east-riding/figure-179295150b.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 59",
-      "page-number": 59
-    },
-    {
-      "reference": "figure-5fda1ab939",
-      "number": "60",
-      "image": "/public/images/design-codes/east-riding/figure-5fda1ab939.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 60, Figure 60",
-      "page-number": 60
-    },
-    {
       "reference": "figure-51845c385b",
       "image": "/public/images/design-codes/east-riding/figure-51845c385b.jpg",
       "source": "East Riding Design Code (April 2025), PDF page 61",
       "page-number": 61
-    },
-    {
-      "reference": "figure-1dcd1dc612",
-      "number": "62",
-      "image": "/public/images/design-codes/east-riding/figure-1dcd1dc612.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 61, Figure 62",
-      "page-number": 61
-    },
-    {
-      "reference": "figure-cd19044cdb",
-      "image": "/public/images/design-codes/east-riding/figure-cd19044cdb.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 63",
-      "page-number": 63
-    },
-    {
-      "reference": "figure-bed825f1f7",
-      "number": "64",
-      "image": "/public/images/design-codes/east-riding/figure-bed825f1f7.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 64, Figure 64",
-      "page-number": 64
-    },
-    {
-      "reference": "figure-46c3e0535b",
-      "number": "65",
-      "image": "/public/images/design-codes/east-riding/figure-46c3e0535b.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 65, Figure 65",
-      "page-number": 65
-    },
-    {
-      "reference": "figure-8e06c03217",
-      "number": "68",
-      "image": "/public/images/design-codes/east-riding/figure-8e06c03217.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 66, Figure 68",
-      "page-number": 66
-    },
-    {
-      "reference": "figure-c2bfa2e59d",
-      "number": "23",
-      "image": "/public/images/design-codes/east-riding/figure-c2bfa2e59d.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 26, Figure 23",
-      "page-number": 26
-    },
-    {
-      "reference": "figure-4c2b5e2102",
-      "number": "67",
-      "image": "/public/images/design-codes/east-riding/figure-4c2b5e2102.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 66, Figure 67",
-      "page-number": 66
-    },
-    {
-      "reference": "figure-d01b9f5495",
-      "number": "70",
-      "image": "/public/images/design-codes/east-riding/figure-d01b9f5495.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 67, Figure 70",
-      "page-number": 67
-    },
-    {
-      "reference": "figure-308c88fcbf",
-      "number": "69",
-      "image": "/public/images/design-codes/east-riding/figure-308c88fcbf.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 67, Figure 69",
-      "page-number": 67
-    },
-    {
-      "reference": "figure-85edbcbc20",
-      "number": "26",
-      "image": "/public/images/design-codes/east-riding/figure-85edbcbc20.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 28, Figure 26",
-      "page-number": 28
-    },
-    {
-      "reference": "figure-d579f98b6c",
-      "image": "/public/images/design-codes/east-riding/figure-d579f98b6c.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 68",
-      "page-number": 68
-    },
-    {
-      "reference": "figure-f64a904347",
-      "number": "71",
-      "image": "/public/images/design-codes/east-riding/figure-f64a904347.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 68, Figure 71",
-      "page-number": 68
-    },
-    {
-      "reference": "figure-cb6212ed6b",
-      "number": "28",
-      "image": "/public/images/design-codes/east-riding/figure-cb6212ed6b.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 29, Figure 28",
-      "page-number": 29
-    },
-    {
-      "reference": "figure-7203afa6f7",
-      "number": "19",
-      "image": "/public/images/design-codes/east-riding/figure-7203afa6f7.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 21, Figure 19",
-      "page-number": 21
-    },
-    {
-      "reference": "figure-a9e9adc80b",
-      "number": "36",
-      "image": "/public/images/design-codes/east-riding/figure-a9e9adc80b.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 38, Figure 36",
-      "page-number": 38
-    },
-    {
-      "reference": "figure-06b2a8276a",
-      "number": "47",
-      "image": "/public/images/design-codes/east-riding/figure-06b2a8276a.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 46, Figure 47",
-      "page-number": 46
-    },
-    {
-      "reference": "figure-db1cea924e",
-      "number": "56",
-      "image": "/public/images/design-codes/east-riding/figure-db1cea924e.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 56, Figure 56",
-      "page-number": 56
-    },
-    {
-      "reference": "figure-176399f939",
-      "number": "58",
-      "image": "/public/images/design-codes/east-riding/figure-176399f939.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 58, Figure 58",
-      "page-number": 58
-    },
-    {
-      "reference": "figure-58b97afcea",
-      "image": "/public/images/design-codes/east-riding/figure-58b97afcea.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 58",
-      "page-number": 58
-    },
-    {
-      "reference": "figure-26a83ad29f",
-      "number": "59",
-      "image": "/public/images/design-codes/east-riding/figure-26a83ad29f.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 59, Figure 59",
-      "page-number": 59
-    },
-    {
-      "reference": "figure-8298b91a28",
-      "number": "72",
-      "image": "/public/images/design-codes/east-riding/figure-8298b91a28.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 69, Figure 72",
-      "page-number": 69
-    },
-    {
-      "reference": "figure-2f55120db7",
-      "number": "73",
-      "image": "/public/images/design-codes/east-riding/figure-2f55120db7.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 70, Figure 73",
-      "page-number": 70
-    },
-    {
-      "reference": "figure-fdb2c4271a",
-      "number": "25",
-      "image": "/public/images/design-codes/east-riding/figure-fdb2c4271a.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 28, Figure 25",
-      "page-number": 28
     },
     {
       "reference": "figure-50f5d89b2f",
@@ -5932,18 +5628,409 @@
       "page-number": 29
     },
     {
-      "reference": "figure-2847274b96",
-      "number": "34",
-      "image": "/public/images/design-codes/east-riding/figure-2847274b96.jpg",
-      "source": "East Riding Design Code (April 2025), PDF page 36, Figure 34",
-      "page-number": 36
+      "reference": "pdf-figure-19",
+      "number": "19",
+      "caption": "Examples of green infrastructure opportunities",
+      "image": "/public/images/design-codes/east-riding/figure-19.png",
+      "source": "East Riding Design Code (April 2025), PDF page 21, Figure 19",
+      "page-number": 21,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-6d3af42c33",
+      "reference": "pdf-figure-20",
+      "number": "20",
+      "caption": "Before and after development highlighting biodiversity enhancements",
+      "image": "/public/images/design-codes/east-riding/figure-20.png",
+      "source": "East Riding Design Code (April 2025), PDF page 22, Figure 20",
+      "page-number": 22,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-21",
+      "number": "21",
+      "caption": "Youth Photography Competition winning entry ‘Reflective Walk’ by Katie Thompson",
+      "image": "/public/images/design-codes/east-riding/figure-21.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 23, Figure 21",
+      "page-number": 23,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-22",
+      "number": "22",
+      "caption": "Potential SuDS methods for new development",
+      "image": "/public/images/design-codes/east-riding/figure-22.png",
+      "source": "East Riding Design Code (April 2025), PDF page 24, Figure 22",
+      "page-number": 24,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-23",
+      "number": "23",
+      "caption": "Potential on-site renewable energy options",
+      "image": "/public/images/design-codes/east-riding/figure-23.png",
+      "source": "East Riding Design Code (April 2025), PDF page 26, Figure 23",
+      "page-number": 26,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-26",
+      "number": "26",
+      "caption": "Preserving and enhancing views to and from identified landmarks",
+      "image": "/public/images/design-codes/east-riding/figure-26.png",
+      "source": "East Riding Design Code (April 2025), PDF page 28, Figure 26",
+      "page-number": 28,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-25",
+      "number": "25",
+      "caption": "Example settlement layout highlighting important elements of local context to consider and protect",
+      "image": "/public/images/design-codes/east-riding/figure-25.png",
+      "source": "East Riding Design Code (April 2025), PDF page 28, Figure 25",
+      "page-number": 28,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-28",
+      "number": "28",
+      "caption": "Potential options to activate and articulate building and/or plot corners",
+      "image": "/public/images/design-codes/east-riding/figure-28.png",
+      "source": "East Riding Design Code (April 2025), PDF page 29, Figure 28",
+      "page-number": 29,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-29",
+      "number": "29",
+      "caption": "Interconnecting street hierarchy",
+      "image": "/public/images/design-codes/east-riding/figure-29.png",
+      "source": "East Riding Design Code (April 2025), PDF page 30, Figure 29",
+      "page-number": 30,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-31",
+      "number": "31",
+      "caption": "Example settlement layout highlighting good practice to optimise connectivity",
+      "image": "/public/images/design-codes/east-riding/figure-31.png",
+      "source": "East Riding Design Code (April 2025), PDF page 32, Figure 31",
+      "page-number": 32,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-32",
+      "number": "32",
+      "caption": "Ways of creating a successful development mix",
+      "image": "/public/images/design-codes/east-riding/figure-32.png",
+      "source": "East Riding Design Code (April 2025), PDF page 33, Figure 32",
+      "page-number": 33,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-34",
+      "number": "34",
+      "caption": "Public spaces with different character in the East Riding",
+      "image": "/public/images/design-codes/east-riding/figure-34.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 36, Figure 34",
+      "page-number": 36,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-35",
+      "number": "35",
+      "caption": "Public open space character in different places",
+      "image": "/public/images/design-codes/east-riding/figure-35.png",
+      "source": "East Riding Design Code (April 2025), PDF page 36, Figure 35",
+      "page-number": 36,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-37",
+      "number": "37",
+      "caption": "Surrounding uses providing passive surveillance of public open spaces",
+      "image": "/public/images/design-codes/east-riding/figure-37.png",
+      "source": "East Riding Design Code (April 2025), PDF page 38, Figure 37",
+      "page-number": 38,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-33",
       "number": "33",
-      "image": "/public/images/design-codes/east-riding/figure-6d3af42c33.jpg",
+      "caption": "Important features to incorporate within public open space",
+      "image": "/public/images/design-codes/east-riding/figure-33.png",
       "source": "East Riding Design Code (April 2025), PDF page 35, Figure 33",
-      "page-number": 35
+      "page-number": 35,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-36",
+      "number": "36",
+      "caption": "Images of play facilities in the East Riding",
+      "image": "/public/images/design-codes/east-riding/figure-36.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 38, Figure 36",
+      "page-number": 38,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-38",
+      "number": "38",
+      "caption": "Example illustrations of supported block types in the East Riding",
+      "image": "/public/images/design-codes/east-riding/figure-38.png",
+      "source": "East Riding Design Code (April 2025), PDF page 40, Figure 38",
+      "page-number": 40,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-40",
+      "number": "40",
+      "caption": "Incorporating passive surveillance into breaks in a block",
+      "image": "/public/images/design-codes/east-riding/figure-40.png",
+      "source": "East Riding Design Code (April 2025), PDF page 41, Figure 40",
+      "page-number": 41,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-41",
+      "number": "41",
+      "caption": "Successful active frontages across the East Riding",
+      "image": "/public/images/design-codes/east-riding/figure-41.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 43, Figure 41",
+      "page-number": 43,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-43",
+      "number": "43",
+      "caption": "Footways and crossing that pioritise pedestrians and pedestrian flow",
+      "image": "/public/images/design-codes/east-riding/figure-43.png",
+      "source": "East Riding Design Code (April 2025), PDF page 44, Figure 43",
+      "page-number": 44,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-46",
+      "number": "46",
+      "caption": "Opportunities to include resting points and street furniture in new development",
+      "image": "/public/images/design-codes/east-riding/figure-46.png",
+      "source": "East Riding Design Code (April 2025), PDF page 45, Figure 46",
+      "page-number": 45,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-45",
+      "number": "45",
+      "caption": "Examples of resting points and street furniture",
+      "image": "/public/images/design-codes/east-riding/figure-45.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 45, Figure 45",
+      "page-number": 45,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-47",
+      "number": "47",
+      "caption": "Examples of historic enclosure",
+      "image": "/public/images/design-codes/east-riding/figure-47.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 46, Figure 47",
+      "page-number": 46,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-49",
+      "number": "49",
+      "caption": "Example of a ‘universal’ building line (top) and a varied building line (bottom)",
+      "image": "/public/images/design-codes/east-riding/figure-49.png",
+      "source": "East Riding Design Code (April 2025), PDF page 47, Figure 49",
+      "page-number": 47,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-50",
+      "number": "50",
+      "caption": "Example carriageways and features encouraged for incorporation",
+      "image": "/public/images/design-codes/east-riding/figure-50.png",
+      "source": "East Riding Design Code (April 2025), PDF page 49, Figure 50",
+      "page-number": 49,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-52",
+      "number": "52",
+      "caption": "Options to incorporate speed reduction features on new or upgraded streets",
+      "image": "/public/images/design-codes/east-riding/figure-52.png",
+      "source": "East Riding Design Code (April 2025), PDF page 50, Figure 52",
+      "page-number": 50,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-53",
+      "number": "53",
+      "caption": "Examples of non-residential parking bay types and incorporation of permeable landscaping wherever possible",
+      "image": "/public/images/design-codes/east-riding/figure-53.png",
+      "source": "East Riding Design Code (April 2025), PDF page 52, Figure 53",
+      "page-number": 52,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-54",
+      "number": "54",
+      "caption": "Cycle parking in Goole",
+      "image": "/public/images/design-codes/east-riding/figure-54.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 53, Figure 54",
+      "page-number": 53,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-55",
+      "number": "55",
+      "caption": "Methods to incorporate on-plot and off-street residential parking",
+      "image": "/public/images/design-codes/east-riding/figure-55.png",
+      "source": "East Riding Design Code (April 2025), PDF page 54, Figure 55",
+      "page-number": 54,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-57",
+      "number": "57",
+      "caption": "Extension dimensions guidelines",
+      "image": "/public/images/design-codes/east-riding/figure-57.png",
+      "source": "East Riding Design Code (April 2025), PDF page 57, Figure 57",
+      "page-number": 57,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-56",
+      "number": "56",
+      "caption": "Different plot sizes and back to back distances",
+      "image": "/public/images/design-codes/east-riding/figure-56.png",
+      "source": "East Riding Design Code (April 2025), PDF page 56, Figure 56",
+      "page-number": 56,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-58",
+      "number": "58",
+      "caption": "Extension examples and criteria for appearance, scale and access",
+      "image": "/public/images/design-codes/east-riding/figure-58.png",
+      "source": "East Riding Design Code (April 2025), PDF page 58, Figure 58",
+      "page-number": 58,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-59",
+      "number": "59",
+      "caption": "Suitable front boundaries",
+      "image": "/public/images/design-codes/east-riding/figure-59.png",
+      "source": "East Riding Design Code (April 2025), PDF page 59, Figure 59",
+      "page-number": 59,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-60",
+      "number": "60",
+      "caption": "Private gardens with sufficient amenity space with various forms of soft landscaping",
+      "image": "/public/images/design-codes/east-riding/figure-60.png",
+      "source": "East Riding Design Code (April 2025), PDF page 60, Figure 60",
+      "page-number": 60,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-62",
+      "number": "62",
+      "caption": "Optimal bin storage, travel distances, and bin collection methods",
+      "image": "/public/images/design-codes/east-riding/figure-62.png",
+      "source": "East Riding Design Code (April 2025), PDF page 61, Figure 62",
+      "page-number": 61,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-63",
+      "number": "63",
+      "caption": "Examples of brick coursing (suitability subject to location and local context)",
+      "image": "/public/images/design-codes/east-riding/figure-63.png",
+      "source": "East Riding Design Code (April 2025), PDF page 63, Figure 63",
+      "page-number": 63,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-64",
+      "number": "64",
+      "caption": "Appropriate elevation features and roof forms within the East Riding",
+      "image": "/public/images/design-codes/east-riding/figure-64.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 64, Figure 64",
+      "page-number": 64,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-65",
+      "number": "65",
+      "caption": "Examples of porches and front extensions",
+      "image": "/public/images/design-codes/east-riding/figure-65.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 65, Figure 65",
+      "page-number": 65,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-68",
+      "number": "68",
+      "caption": "Examples of ‘shed roof’ dormers",
+      "image": "/public/images/design-codes/east-riding/figure-68.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 66, Figure 68",
+      "page-number": 66,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-67",
+      "number": "67",
+      "caption": "Examples of gable dormers, and a contemporary dormer in a traditional setting",
+      "image": "/public/images/design-codes/east-riding/figure-67.webp",
+      "source": "East Riding Design Code (April 2025), PDF page 66, Figure 67",
+      "page-number": 66,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-70",
+      "number": "70",
+      "caption": "Supported frontage features",
+      "image": "/public/images/design-codes/east-riding/figure-70.png",
+      "source": "East Riding Design Code (April 2025), PDF page 67, Figure 70",
+      "page-number": 67,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-69",
+      "number": "69",
+      "caption": "Example activated frontage with appropriate proportions",
+      "image": "/public/images/design-codes/east-riding/figure-69.png",
+      "source": "East Riding Design Code (April 2025), PDF page 67, Figure 69",
+      "page-number": 67,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-71",
+      "number": "71",
+      "caption": "Example building conversion approaches",
+      "image": "/public/images/design-codes/east-riding/figure-71.png",
+      "source": "East Riding Design Code (April 2025), PDF page 68, Figure 71",
+      "page-number": 68,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-72",
+      "number": "72",
+      "caption": "Appropriate layout of new agricultural buildings",
+      "image": "/public/images/design-codes/east-riding/figure-72.png",
+      "source": "East Riding Design Code (April 2025), PDF page 69, Figure 72",
+      "page-number": 69,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-73",
+      "number": "73",
+      "caption": "Appropriate layout of new industrial, storage and distribution, and commercial buildings",
+      "image": "/public/images/design-codes/east-riding/figure-73.png",
+      "source": "East Riding Design Code (April 2025), PDF page 70, Figure 73",
+      "page-number": 70,
+      "image-source": "extracted from PDF"
     }
   ],
   "place-types": [

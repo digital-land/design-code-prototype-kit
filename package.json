@@ -7,7 +7,8 @@
     "dev": "govuk-prototype-kit dev",
     "serve": "govuk-prototype-kit serve",
     "start": "govuk-prototype-kit start",
-    "data": "node scripts/csv-to-json.js"
+    "data": "node scripts/csv-to-json.js",
+    "images": "node scripts/extract-images.js"
   },
   "dependencies": {
     "@defra/interactive-map": "^0.0.64-alpha",

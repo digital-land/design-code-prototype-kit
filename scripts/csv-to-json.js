@@ -14,6 +14,9 @@
 //   - the picture in each rule's "Image" cell (Excel only) is saved in
 //     app/assets/images/design-codes/<design code>/, with the rule's "Image alt text" and
 //     "Image source", as the figure on the rule's page
+//   - except where a figure mapping (app/data/Sources/<design code>-figures.csv) marks the rule
+//     "extracted from PDF": then its figure is the one extracted from the design code's PDF, with
+//     the mapping's caption and alt text
 //
 // Where two CSVs hold the same design code (such as an older and a newer Chatham), the newer
 // file is used.
@@ -52,6 +55,10 @@ const IMAGES_URL = '/public/images/design-codes'
 //     design issue
 //   chapters: 'volume' takes chapters from the volume in "Supporting information"; otherwise
 //     a chapter is the first number of its sections
+//   pdfFigures: the figures extracted from the design code's PDF by scripts/extract-images.js
+//     (npm run images). mapping names app/data/Sources/<mapping>-figures.csv, which matches rules
+//     to figures, and app/assets/images/design-codes/<mapping>/, where the figures are. source
+//     starts each figure's "source", before its page number.
 const DESIGN_CODES = {
   'Chatham Centre Design Code': {
     file: 'medway.json',
@@ -66,7 +73,8 @@ const DESIGN_CODES = {
     'document-url': 'https://www.medway.gov.uk/download/downloads/id/8769/chatham_centre_design_code_spd_-_volume_2.pdf',
     sections: 'reference',
     sectionNames: 'area',
-    chapters: 'volume'
+    chapters: 'volume',
+    pdfFigures: { mapping: 'chatham-centre', source: 'Chatham Centre Design Code SPD (Medway Council), page' }
   },
   'East Riding Design Code': {
     file: 'east-riding.json',
@@ -78,6 +86,7 @@ const DESIGN_CODES = {
     base: require('./design-codes/east-riding.json'),
     sections: 'link',
     sectionNames: 'issue',
+    pdfFigures: { mapping: 'east-riding', source: 'East Riding Design Code (April 2025), PDF page' },
     // Rules are in no particular order in the spreadsheet
     sort: true,
     // The spreadsheet's development type names, as the design code's development types
@@ -703,8 +712,9 @@ function buildDesignCode (name, rows, sourceFiles, nationalTypes) {
   // ---- Figures: the picture in each rule's "Image" cell (from the Excel workbook) ----
   //
   // Each picture is saved once, named after its contents, in app/assets/images/design-codes/<design
-  // code>/ (emptied first, so pictures no longer used go). Rules that share a picture share its
-  // figure, but each keeps its own alt text, and the note on where the figure comes from.
+  // code>/ (its old pictures are removed first, so pictures no longer used go). Rules that share a
+  // picture share its figure, but each keeps its own alt text, and the note on where the figure
+  // comes from.
 
   // Sections with a figure in the hand-extracted file (East Riding's figures 20 and 22) keep it:
   // their rules don't take the spreadsheet's picture
@@ -715,8 +725,12 @@ function buildDesignCode (name, rows, sourceFiles, nationalTypes) {
   const imagesDir = path.join(IMAGES_DIR, imagesFolder)
   const figures = new Map()
   if (rows.some(row => row._image)) {
-    fs.rmSync(imagesDir, { recursive: true, force: true })
+    // Only the spreadsheet's pictures (figure-<10 characters>.jpg): East Riding's folder also has
+    // the figures extracted from its PDF (figure-20.png)
     fs.mkdirSync(imagesDir, { recursive: true })
+    fs.readdirSync(imagesDir)
+      .filter(file => /^figure-[0-9a-f]{10}\.\w+$/.test(file))
+      .forEach(file => fs.rmSync(path.join(imagesDir, file)))
   }
   const figureFor = row => {
     if (!row._image) return {}
@@ -743,6 +757,56 @@ function buildDesignCode (name, rows, sourceFiles, nationalTypes) {
       ...(row['Image alt text'] ? { 'figure-alt-text': row['Image alt text'] } : {}),
       // Such as "The rule's own page (PDF page 85) has no figure, so this is the closest related
       // figure from the same section."
+      ...(/\.\s/.test(source) ? { 'figure-note': source.split(/\.\s/).slice(1).join('. ') } : {})
+    }
+  }
+
+  // ---- Figures extracted from the design code's PDF ----
+  //
+  // The figure mapping gives each rule a figure, with its page, caption and alt text. Rules it
+  // marks "extracted from PDF" show that figure (figure-20.png in the mapping's images folder);
+  // rules marked "existing (unverified)" keep the spreadsheet's picture.
+  const pdfFigures = new Map()
+  const pdfMapping = new Map()
+  if (config.pdfFigures) {
+    const { mapping, source } = config.pdfFigures
+    const file = path.join(SOURCE_DIR, '..', `${mapping}-figures.csv`)
+    const dir = path.join(IMAGES_DIR, mapping)
+    const [header, ...lines] = readCsv(file).filter(line => line.some(cell => cell))
+    const images = fs.existsSync(dir) ? fs.readdirSync(dir) : []
+    for (const line of lines) {
+      const entry = Object.fromEntries(header.map((name, index) => [name, line[index] || '']))
+      if (entry['image-source'] !== 'extracted from PDF') continue
+      const number = entry['figure-number']
+      const image = images.find(name => new RegExp(`^figure-${number}\\.(webp|png|svg)$`).test(name))
+      if (!image) {
+        console.warn(`${name}: no image for figure ${number} in ${path.relative(ROOT, dir)}, so rule ${entry['rule-reference']} keeps the spreadsheet's picture. Run npm run images to extract it.`)
+        continue
+      }
+      pdfMapping.set(entry['rule-reference'], entry)
+      const reference = `pdf-figure-${number}`
+      if (!pdfFigures.has(reference)) {
+        pdfFigures.set(reference, {
+          reference,
+          number,
+          caption: entry.caption,
+          image: `${IMAGES_URL}/${mapping}/${image}`,
+          source: `${source} ${entry.page}, Figure ${number}`,
+          'page-number': Number(entry.page),
+          // Not in the schema yet: where the figure's image comes from
+          'image-source': 'extracted from PDF'
+        })
+      }
+    }
+    console.log(`${name}: ${pdfMapping.size} rules use ${pdfFigures.size} figures extracted from the PDF (${path.relative(ROOT, file)})`)
+  }
+  const pdfFigureFor = (reference, row) => {
+    const entry = pdfMapping.get(reference)
+    if (!entry) return null
+    const source = row['Image source'] || ''
+    return {
+      'design-code-figure': `pdf-figure-${entry['figure-number']}`,
+      ...(entry['alt-text'] ? { 'figure-alt-text': entry['alt-text'] } : {}),
       ...(/\.\s/.test(source) ? { 'figure-note': source.split(/\.\s/).slice(1).join('. ') } : {})
     }
   }
@@ -802,7 +866,7 @@ function buildDesignCode (name, rows, sourceFiles, nationalTypes) {
       ...(row['Design code link'] ? { 'document-url': row['Design code link'] } : {}),
       ...(pages ? { 'page-number': pages[0], ...(pages[1] !== pages[0] ? { 'end-page-number': pages[1] } : {}) } : {}),
       ...(supporting.notes.length ? { 'extraction-notes': supporting.notes.join(' ') } : {}),
-      ...(keptSections.has(sectionOfRow(row, index)) ? {} : figureFor(row))
+      ...(pdfFigureFor(reference, row) || (keptSections.has(sectionOfRow(row, index)) ? {} : figureFor(row)))
     }
   })
   if (config.sort) {
@@ -832,6 +896,7 @@ function buildDesignCode (name, rows, sourceFiles, nationalTypes) {
         (references.some((reference, index) => reference !== rows[index]['Design code requirement reference'])
           ? 'The spreadsheet gives some rules the same reference, so those have -1, -2… added; printed-reference keeps the spreadsheet\'s. '
           : '') +
+        (pdfFigures.size ? `Rules marked "extracted from PDF" in app/data/Sources/${config.pdfFigures.mapping}-figures.csv show the figure extracted from the design code's PDF by scripts/extract-images.js, with that file's caption and alt text; other rules keep the spreadsheet's picture. ` : '') +
         (base['place-types'] ? 'Place types and development types are kept from the hand-extracted file (scripts/design-codes/east-riding.json) and matched to the spreadsheet\'s text. ' : '') +
         (rows.some(row => /^recommendation$/i.test(row.Type)) ? '"Recommendation" rules are key guidance, with type-name "Recommendation". ' : '')
     },
@@ -852,9 +917,10 @@ function buildDesignCode (name, rows, sourceFiles, nationalTypes) {
     'design-code-chapters': chapters,
     'design-code-sections': sections,
     'design-code-rules': rules,
-    // Any figures in the hand-extracted file, then the rules' pictures from the spreadsheet
-    ...(base['design-code-figures'] || figures.size
-      ? { 'design-code-figures': [...(base['design-code-figures'] || []), ...figures.values()] }
+    // Any figures in the hand-extracted file, the rules' pictures from the spreadsheet, then the
+    // figures extracted from the PDF
+    ...(base['design-code-figures'] || figures.size || pdfFigures.size
+      ? { 'design-code-figures': [...(base['design-code-figures'] || []), ...figures.values(), ...pdfFigures.values()] }
       : {}),
     'place-types': placeTypes,
     'development-types': developmentTypes,

@@ -1,0 +1,77 @@
+{#
+  /review/figure-check: the six rules whose figure was matched by looking, each checked again
+  against the PDF's caption and the figures either side of it. See app/routes/review.js.
+#}
+
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% set pageName = "Figure check" %}
+
+{% block pageTitle %}Figure check – Design Codes prototype{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Review</span>
+    <h1 class="govuk-heading-xl">Figures matched by looking</h1>
+    <p class="govuk-body">For these {{ checks | length }} figures, the spreadsheet gave a page with no figure number, or a page with more than one figure. So the figure extracted from the PDF was first matched to the spreadsheet's image by looking at the two side by side.</p>
+    <p class="govuk-body">Each one was then checked a second way: the page was rendered, the caption under the figure was read from the PDF's text, and its number was checked against the figures before and after it.</p>
+    <p class="govuk-body">All {{ checks | length }} matches held up.</p>
+  </div>
+</div>
+
+{% for check in checks %}
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+<h2 class="govuk-heading-l" id="figure-{{ check.mapping }}-{{ check.number }}">{{ check.designCode }}: Figure {{ check.number }}</h2>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-half">
+    {% if check.src %}
+      <img src="{{ check.src }}" alt="{{ check.alt }}" style="display: block; max-width: 100%; height: auto; border: 1px solid #b1b4b6;">
+      <p class="govuk-body-s govuk-!-margin-top-2"><a class="govuk-link" href="{{ check.src }}" target="_blank" rel="noopener noreferrer">Open figure in new tab to see in full size</a></p>
+    {% else %}
+      <p class="govuk-body">The image hasn't been extracted. Run <code>npm run images</code>.</p>
+    {% endif %}
+  </div>
+  <div class="govuk-grid-column-one-half">
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Figure number</dt>
+        <dd class="govuk-summary-list__value">{{ check.number }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Caption in the PDF</dt>
+        <dd class="govuk-summary-list__value">{{ check.pdfCaption }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Where</dt>
+        <dd class="govuk-summary-list__value">{{ check.where }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Figure before</dt>
+        <dd class="govuk-summary-list__value">{{ check.before }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Figure after</dt>
+        <dd class="govuk-summary-list__value">{{ check.after }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Mapped to</dt>
+        <dd class="govuk-summary-list__value">
+          <ul class="govuk-list">
+            {% for rule in check.rules %}
+              <li><a class="govuk-link" href="{{ rule.href }}">Rule {{ rule.reference }}</a>{% if not rule.mapped %} <strong class="govuk-tag govuk-tag--red">Not in the mapping file</strong>{% endif %}</li>
+            {% endfor %}
+          </ul>
+          {% if check.others | length %}
+            <p class="govuk-body-s govuk-!-margin-bottom-0">Also mapped to this figure, as the spreadsheet cites it by number: {{ check.others | join(", ") }}</p>
+          {% endif %}
+        </dd>
+      </div>
+    </dl>
+    <h3 class="govuk-heading-s">Why this figure</h3>
+    <p class="govuk-body">{{ check.why }}</p>
+    <p class="govuk-body-s">Caption in the mapping file: {{ check.caption }}</p>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}
