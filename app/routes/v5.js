@@ -182,7 +182,29 @@ router.get('/search', (req, res) => {
 // not in the extracted data yet, such as illustrations.
 const designCodeData = require('../data/v2/design-codes.json')
 const extractedDesignCodes = require('../data')
-const filterOptions = require('../data/filters')
+const sharedFilterOptions = require('../data/filters')
+
+// v5 leaves out four of the filter groups that v2 to v4 share (app/data/filters.js): Design code
+// type, Design code status, Planning document type and Design code rule type. They aren't shown,
+// and their values in a URL are ignored.
+const REMOVED_FILTERS = {
+  designCodeTypes: 'design-code-type',
+  statuses: 'status',
+  documentTypes: 'document-type',
+  ruleTypes: 'rule-type'
+}
+const filterOptions = {
+  ...sharedFilterOptions,
+  readFilters (query, options) {
+    const filters = sharedFilterOptions.readFilters(query, options)
+    Object.keys(REMOVED_FILTERS).forEach(key => { filters[key] = [] })
+    return filters
+  },
+  filterGroups (filters, extracted) {
+    return sharedFilterOptions.filterGroups(filters, extracted)
+      .filter(group => !Object.values(REMOVED_FILTERS).includes(group.name))
+  }
+}
 
 function extractedFor (slug) {
   return extractedDesignCodes.get(`${slug}-design-code`)
