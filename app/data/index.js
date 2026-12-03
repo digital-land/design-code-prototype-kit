@@ -133,7 +133,9 @@ function toViewModel (data) {
     if (own && own.image) {
       return {
         number: own.number,
-        caption: own.number ? `Figure ${own.number}` : '',
+        // "Figure 35", or with the caption from the PDF where the figure was extracted from it:
+        // "Figure 35: Public open space character in different places"
+        caption: own.number ? `Figure ${own.number}${own.caption ? `: ${own.caption}` : ''}` : '',
         src: own.image,
         alt: rule['figure-alt-text'] || '',
         // "Chatham Centre Design Code SPD (Medway Council), PDF page 84, Figure 84" -> where it is,
