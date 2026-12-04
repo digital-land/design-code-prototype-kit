@@ -1707,7 +1707,7 @@ summary.app-dc-applied__summary {
   }
 
   &:focus {
-    outline: $govuk-focus-width solid $govuk-focus-colour;
+    outline: $govuk-focus-width solid govuk-functional-colour("focus");
   }
 
   .app-dc-data-table {
@@ -1788,7 +1788,7 @@ summary.app-dc-applied__summary {
   background-color: govuk-colour("white");
 
   &:focus {
-    outline: $govuk-focus-width solid $govuk-focus-colour;
+    outline: $govuk-focus-width solid govuk-functional-colour("focus");
     outline-offset: -$govuk-focus-width;
   }
 }
@@ -1997,7 +1997,7 @@ summary.app-dc-applied__summary {
 
   &:focus {
     outline: $govuk-focus-width solid transparent;
-    background-color: $govuk-focus-colour;
+    background-color: govuk-functional-colour("focus");
     box-shadow: inset 0 -4px 0 govuk-functional-colour("text");
   }
 
@@ -2185,7 +2185,7 @@ summary.app-dc-applied__summary {
   &:focus,
   &:focus-visible {
     outline: none;
-    stroke: $govuk-focus-colour;
+    stroke: govuk-functional-colour("focus");
     stroke-width: 6px;
     filter: drop-shadow(0 0 1px govuk-functional-colour("text")) drop-shadow(0 0 1px govuk-functional-colour("text"));
   }
@@ -2680,7 +2680,7 @@ summary.app-dc-applied__summary {
   }
 
   &:focus {
-    outline: $govuk-focus-width solid $govuk-focus-colour;
+    outline: $govuk-focus-width solid govuk-functional-colour("focus");
   }
 }
 
@@ -2950,50 +2950,276 @@ summary.app-dc-applied__summary {
   }
 }
 
-// ---- v5: a rule on its own page (Figma node 1519:52053) ----
+// ---- v5: a rule on its own page (Figma node 1615:59970) ----
 //
-// v4's layout, with the text and summary list filling the left (30px from the figure), and 50px
-// down to the tabs
+// The title, rule text and summary list on the left, and the diagram (546px wide) 50px to its
+// right, then 50px down to the tabs. On small screens they stack, with the diagram last.
 
-.app-v4-rule__top.app-v5-rule__top {
+.app-v5-rule__top {
   margin-bottom: 50px;
 
   @include govuk-media-query($from: desktop) {
-    gap: 30px;
-  }
-
-  .app-v4-rule__summary {
-    @include govuk-media-query($from: desktop) {
-      flex: 1 1 0;
-    }
-  }
-
-  .app-v4-rule__details {
-    max-width: none;
-  }
-
-  // No bigger than the Figma design's figure (403 by 261px): tall figures are shortened to fit,
-  // keeping their shape, and small ones aren't enlarged. "Open figure in new tab" shows them in full.
-  .app-v4-rule__figure-image {
-    width: auto;
-    max-width: 100%;
-    max-height: 261px;
+    display: flex;
+    gap: 50px;
+    align-items: stretch;
   }
 }
 
-// The design code's name, in the heading above the title
-.app-v5-rule__title .app-v4-rule__caption {
+// On desktop the summary list sits at the bottom of the column, level with the diagram's caption
+.app-v5-rule__summary {
+  @include govuk-media-query($from: desktop) {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+    min-width: 0;
+  }
+}
+
+// The design code's name (16px, grey), 10px down to the title (24px bold)
+.app-v5-rule__title {
+  @include govuk-font($size: 24, $weight: bold);
+  margin: 0 0 10px;
+  color: govuk-functional-colour("text");
+}
+
+.app-v5-rule__caption {
+  @include govuk-font($size: 16);
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  color: govuk-functional-colour("secondary-text");
+}
+
+// The rule's text, as the page's lead paragraph
+.app-v5-rule__text {
+  margin-bottom: 30px;
+
+  @include govuk-media-query($from: desktop) {
+    margin-bottom: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Status, Design feature, Design issue and Type: 16px rows, with a grey rule under each
+.app-v5-rule__details {
+  margin: 0;
+}
+
+.app-v5-rule__row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid #cecece;
+}
+
+.app-v5-rule__key {
+  @include govuk-font($size: 16, $weight: bold);
+  flex: 0 0 117px;
+}
+
+.app-v5-rule__value {
+  @include govuk-font($size: 16);
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
 }
 
 // "Adopted", in green
+// 14px, smaller than the type scale, as in the Figma design
 .app-v5-rule__status.govuk-tag {
-  @include govuk-font($size: 19);
+  @include govuk-font($size: false);
   margin: 0;
-  padding: 5px 8px 4px;
+  font-size: 14px;
+  line-height: 18px;
+  padding: 4px 6px 3px;
   color: #09432d;
   background-color: #cfe7de;
+}
+
+// ---- v5: the rule's diagram, which people can zoom and move around ----
+//
+// A white box with a grey border and rounded corners, the shape of the Figma design's (546 by
+// 339px), with the zoom and move controls under it and the description under them.
+// app/assets/javascripts/v5-diagram-zoom.js adds the controls and the --enhanced modifier.
+
+.app-v5-diagram {
+  margin: 40px 0 0;
+
+  @include govuk-media-query($from: desktop) {
+    flex: 0 0 546px;
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+.app-v5-diagram__viewport {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 546 / 339;
+  border: 1px solid #cecece;
+  border-radius: 8px;
+  background-color: govuk-colour("white");
+}
+
+// Without JavaScript, the whole diagram fits the box (small images aren't enlarged)
+.app-v5-diagram__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
+}
+
+.app-v5-diagram__full-size {
+  margin: 15px 0 0;
+}
+
+.app-v5-diagram__caption {
+  @include govuk-font($size: 16);
+  margin-top: 20px;
+  color: govuk-functional-colour("secondary-text");
+}
+
+// With JavaScript, the image is sized and placed by the script, so it can be zoomed and moved
+.app-v5-diagram--enhanced {
+  .app-v5-diagram__full-size {
+    display: none;
+  }
+
+  .app-v5-diagram__viewport {
+    // Vertical and sideways swipes scroll the page, and two fingers zoom the diagram
+    touch-action: pan-x pan-y;
+    user-select: none;
+  }
+
+  // The image is drawn by the layer instead (see v5-diagram-zoom.js)
+  .app-v5-diagram__image {
+    display: none;
+  }
+
+  .app-v5-diagram__layer {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+  }
+
+  // Once zoomed in, dragging moves around the diagram
+  .app-v5-diagram__viewport--zoomed {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .app-v5-diagram__viewport--dragging {
+    cursor: grabbing;
+  }
+
+  // GOV.UK's focus style: yellow, with black inside it
+  .app-v5-diagram__viewport:focus {
+    outline: 3px solid transparent;
+  }
+
+  .app-v5-diagram__viewport:focus-visible {
+    outline: 3px solid govuk-functional-colour("focus");
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px govuk-functional-colour("text");
+  }
+}
+
+// Zooming with the buttons or keys is animated, unless people have asked for less motion
+@media (prefers-reduced-motion: no-preference) {
+  .app-v5-diagram--animating .app-v5-diagram__layer {
+    transition: background-size .15s ease-out, background-position .15s ease-out;
+  }
+}
+
+// Zoom in, out and reset on the left, and the move buttons on the right, under the diagram so
+// they never cover it
+.app-v5-diagram__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+// The Defra Interactive Map's buttons (@defra/interactive-map, .im-c-map-button): white, 40px
+// square with a 24px icon, a soft shadow round the group, and its focus ring
+.app-v5-diagram__group {
+  display: flex;
+  box-shadow: 0 -2px 20px rgba(0, 0, 0, .1), 0 0 12px rgba(0, 0, 0, .1);
+}
+
+.app-v5-diagram__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  color: govuk-functional-colour("text");
+  background-color: govuk-colour("white");
+  font: inherit;
+  cursor: pointer;
+
+  + .app-v5-diagram__button {
+    border-left: 1px solid #f3f2f1;
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+  }
+
+  // The focus ring: a 4px black border and a 3px yellow outline, as the map's
+  &::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    bottom: -1px;
+    left: -1px;
+    z-index: 1;
+    border: 4px solid govuk-functional-colour("text");
+    box-shadow: 0 0 0 3px govuk-functional-colour("focus");
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:focus {
+    outline: 3px solid transparent;
+  }
+
+  &:focus-visible {
+    z-index: 1;
+  }
+
+  &:focus-visible::after {
+    opacity: 1;
+  }
+
+  &[aria-disabled="true"] {
+    cursor: default;
+
+    svg {
+      opacity: .4;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:not([aria-disabled="true"]):hover {
+      background-color: #f3f2f1;
+    }
+  }
 }
 
 // ---- v4: the rules as a list ----

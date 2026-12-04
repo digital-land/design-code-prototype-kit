@@ -2,7 +2,8 @@
 
 {#
   One code or piece of key guidance in full, linked from the list of design requirements.
-  Styling and spacing from the Figma frame 1519:52053. Layout from the Figma frames:
+  The top of the page (title, rule text, summary list and diagram) from the Figma frame
+  1615:59970. The tabs below it from the Figma frames:
     Where the rule applies tab - node 1270:39842
     Guidance tab               - node 1270:40253
     Source tab                 - node 1270:39985
@@ -21,48 +22,58 @@
 {% endblock %}
 
 {% block content %}
-<div class="app-v4-rule__top app-v5-rule__top{% if not rule.figure %} app-v4-rule__top--no-figure{% endif %}">
-  <div class="app-v4-rule__summary">
-    {# The design code's name is part of the page heading, so it's read with the title #}
-    <h1 class="govuk-heading-l app-v4-rule__title app-v5-rule__title">
-      <span class="govuk-caption-m app-v4-rule__caption">{{ designCode.name }}</span>
-      {{ rule.title }}
-    </h1>
-    {# Key guidance's text is guidance, so it's shown here as well as the rule's #}
-    <div class="app-v4-rule__text">{{ rule.requirementText | designCodeText }}</div>
+{# The title, rule text and summary list on the left, and the rule's diagram on the right
+   (Figma node 1615:59970). On small screens they stack in that order, with the diagram last. #}
+<div class="app-v5-rule__top{% if not rule.figure %} app-v5-rule__top--no-figure{% endif %}">
+  <div class="app-v5-rule__summary">
+    <div class="app-v5-rule__intro">
+      {# The design code's name is part of the page heading, so it's read with the title #}
+      <h1 class="app-v5-rule__title">
+        <span class="app-v5-rule__caption">{{ designCode.name }}</span>
+        {{ rule.title }}
+      </h1>
+      {# Key guidance's text is guidance, so it's shown here as well as the rule's #}
+      <div class="app-v5-rule__text">{{ rule.requirementText | designCodeText }}</div>
+    </div>
 
-    <dl class="app-dc-details app-dc-details--summary app-v4-rule__details">
-      <div class="app-dc-details__row">
-        <dt class="app-dc-details__key">Status</dt>
-        <dd class="app-dc-details__value">{{ govukTag({ text: designCode.status.text, classes: "govuk-tag--green app-v5-rule__status" }) }}</dd>
+    <dl class="app-v5-rule__details">
+      <div class="app-v5-rule__row">
+        <dt class="app-v5-rule__key">Status</dt>
+        <dd class="app-v5-rule__value">{{ govukTag({ text: designCode.status.text, classes: "govuk-tag--green app-v5-rule__status" }) }}</dd>
       </div>
       {% if features %}
-        <div class="app-dc-details__row">
-          <dt class="app-dc-details__key">Design feature</dt>
-          <dd class="app-dc-details__value">{{ features }}</dd>
+        <div class="app-v5-rule__row">
+          <dt class="app-v5-rule__key">Design feature</dt>
+          <dd class="app-v5-rule__value">{{ features }}</dd>
         </div>
       {% endif %}
       {% if rule.nationalDesignIssue %}
-        <div class="app-dc-details__row">
-          <dt class="app-dc-details__key">Design issue</dt>
-          <dd class="app-dc-details__value">{{ rule.nationalDesignIssue }}</dd>
+        <div class="app-v5-rule__row">
+          <dt class="app-v5-rule__key">Design issue</dt>
+          <dd class="app-v5-rule__value">{{ rule.nationalDesignIssue }}</dd>
         </div>
       {% endif %}
-      <div class="app-dc-details__row">
-        <dt class="app-dc-details__key">Type</dt>
-        <dd class="app-dc-details__value">{{ typeText }}</dd>
+      <div class="app-v5-rule__row">
+        <dt class="app-v5-rule__key">Type</dt>
+        <dd class="app-v5-rule__value">{{ typeText }}</dd>
       </div>
     </dl>
   </div>
 
   {% if rule.figure %}
-    <figure class="app-v4-rule__figure">
-      {# The spreadsheet gives each rule its own alt text for its figure #}
-      <img class="app-v4-rule__figure-image" src="{{ rule.figure.src }}" alt="{{ rule.figure.alt if rule.figure.alt else 'Figure ' + rule.figure.number + ': ' + rule.figure.caption }}">
-      {# The figures are small on the page, so they can be opened at full size #}
-      <p class="govuk-body-s app-v4-rule__figure-link">
-        <a class="govuk-link" href="{{ rule.figure.src }}" target="_blank" rel="noopener noreferrer">Open figure in new tab to see in full size</a>
+    {# The diagram, which people can zoom and move around in its box (app/assets/javascripts/
+       v5-diagram-zoom.js adds the controls). Its description is the caption under it, so the
+       image has alt="" and the description isn't read twice. #}
+    {% set figureDescription = rule.figure.alt if rule.figure.alt else 'Figure ' + rule.figure.number + ': ' + rule.figure.caption %}
+    <figure class="app-v5-diagram" data-module="app-diagram-zoom">
+      <div class="app-v5-diagram__viewport">
+        <img class="app-v5-diagram__image" src="{{ rule.figure.src }}" alt="">
+      </div>
+      {# Without JavaScript there are no zoom controls, so the diagram can be opened at full size #}
+      <p class="govuk-body-s app-v5-diagram__full-size">
+        <a class="govuk-link" href="{{ rule.figure.src }}" target="_blank" rel="noopener noreferrer">Open the diagram at full size (opens in new tab)</a>
       </p>
+      <figcaption class="app-v5-diagram__caption">{{ figureDescription }}</figcaption>
     </figure>
   {% endif %}
 </div>
@@ -262,4 +273,9 @@
   classes: "app-design-code__tabs app-v4-rule__tabs",
   items: tabs
 }) }}
+{% endblock %}
+
+{% block pageScripts %}
+  {{ super() }}
+  <script src="/public/javascripts/v5-diagram-zoom.js"></script>
 {% endblock %}
