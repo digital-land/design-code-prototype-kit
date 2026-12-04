@@ -1,7 +1,7 @@
 //
 // A rule's diagram that people can zoom and move around in its box (v5 rule page).
 //
-// For each <figure data-module="app-diagram-zoom">, adds under the diagram:
+// For each <figure data-module="app-diagram-zoom">, adds a strip inside the diagram's border, under the image:
 //   - Zoom in, Zoom out and Reset buttons, and buttons to move up, down, left and right, styled
 //     as the Defra Interactive Map's controls (see .app-v5-diagram__button in application.scss)
 //   - a polite live region that says the zoom level after each change ("Diagram zoomed to 200%")
@@ -92,8 +92,13 @@
     layer.className = 'app-v5-diagram__layer'
     layer.style.backgroundImage = 'url("' + (image.currentSrc || image.src).replace(/"/g, '%22') + '")'
 
+    // One bordered box holds the image and, under it, the controls
+    var frame = document.createElement('div')
+    frame.className = 'app-v5-diagram__frame'
+    viewport.insertAdjacentElement('beforebegin', frame)
+    frame.appendChild(viewport)
+    frame.appendChild(controls)
     viewport.appendChild(layer)
-    viewport.insertAdjacentElement('afterend', controls)
     controls.appendChild(hint)
     controls.appendChild(status)
     figure.classList.add('app-v5-diagram--enhanced')

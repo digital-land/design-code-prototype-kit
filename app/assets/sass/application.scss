@@ -2961,18 +2961,14 @@ summary.app-dc-applied__summary {
   @include govuk-media-query($from: desktop) {
     display: flex;
     gap: 50px;
-    align-items: stretch;
+    align-items: flex-start;
   }
 }
 
-// On desktop the summary list sits at the bottom of the column, level with the diagram's caption
+// The summary list sits 20px under the rule text
 .app-v5-rule__summary {
   @include govuk-media-query($from: desktop) {
-    display: flex;
     flex: 1 1 0;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 30px;
     min-width: 0;
   }
 }
@@ -2993,11 +2989,7 @@ summary.app-dc-applied__summary {
 
 // The rule's text, as the page's lead paragraph
 .app-v5-rule__text {
-  margin-bottom: 30px;
-
-  @include govuk-media-query($from: desktop) {
-    margin-bottom: 0;
-  }
+  margin-bottom: 20px;
 
   > :last-child {
     margin-bottom: 0;
@@ -3044,7 +3036,8 @@ summary.app-dc-applied__summary {
 // ---- v5: the rule's diagram, which people can zoom and move around ----
 //
 // A white box with a grey border and rounded corners, the shape of the Figma design's (546 by
-// 339px), with the zoom and move controls under it and the description under them.
+// 339px), with the description under it. With JavaScript, the box also holds a strip of zoom and
+// move controls under the image, so they're part of the diagram but never cover it.
 // app/assets/javascripts/v5-diagram-zoom.js adds the controls and the --enhanced modifier.
 
 .app-v5-diagram {
@@ -3101,6 +3094,18 @@ summary.app-dc-applied__summary {
     display: none;
   }
 
+  // The border goes round the image and its controls together
+  .app-v5-diagram__frame {
+    border: 1px solid #cecece;
+    border-radius: 8px;
+    background-color: govuk-colour("white");
+  }
+
+  .app-v5-diagram__frame .app-v5-diagram__viewport {
+    border: 0;
+    border-radius: 7px 7px 0 0;
+  }
+
   .app-v5-diagram__layer {
     position: absolute;
     inset: 0;
@@ -3122,10 +3127,17 @@ summary.app-dc-applied__summary {
     outline: 3px solid transparent;
   }
 
-  .app-v5-diagram__viewport:focus-visible {
-    outline: 3px solid govuk-functional-colour("focus");
-    outline-offset: 4px;
-    box-shadow: 0 0 0 4px govuk-functional-colour("text");
+  // Drawn inside the image's edge, over it, so it doesn't run into the controls below
+  .app-v5-diagram__viewport::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .app-v5-diagram__viewport:focus-visible::after {
+    box-shadow: inset 0 0 0 3px govuk-functional-colour("focus"), inset 0 0 0 7px govuk-functional-colour("text");
   }
 }
 
@@ -3136,14 +3148,15 @@ summary.app-dc-applied__summary {
   }
 }
 
-// Zoom in, out and reset on the left, and the move buttons on the right, under the diagram so
-// they never cover it
+// Zoom in, out and reset on the left, and the move buttons on the right, in a strip inside the
+// box under the image, so they never cover it
 .app-v5-diagram__controls {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 15px;
-  margin-top: 15px;
+  padding: 10px;
+  border-top: 1px solid #cecece;
 }
 
 // The Defra Interactive Map's buttons (@defra/interactive-map, .im-c-map-button): white, 40px
