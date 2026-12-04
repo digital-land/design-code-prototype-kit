@@ -52,7 +52,7 @@
 
     {% if location %}
       <div class="app-v5-location">
-        <p class="govuk-body app-v5-location__label">Your location</p>
+        <h2 class="govuk-heading-m">Location</h2>
         {# The Defra interactive map (v5-location-map.js): the area's outline, and the boundary or the
            place searched for. The label is what screen readers call the map. #}
         <div class="app-v5-location__map" id="v5-location-map" data-map-label="Map of {{ area.council }}{{ ' with your location boundary' if location.boundary else (' with the place you searched for' if location.pin else '') }}"></div>
@@ -133,13 +133,11 @@
 
     <div class="app-v5-results__bar">
       <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="v5-results-count" aria-live="polite">{{ resultCount }} {{ "result" if resultCount == 1 else "results" }}</p>
-      {# Only by name for now. Part of the filters' form, so the filters stay. #}
-      <div class="app-v5-results__sort">
-        <label class="govuk-label" for="v5-sort">Sorted by</label>
-        <select class="govuk-select" id="v5-sort" name="sort" form="v5-filters">
-          <option value="name" selected>Name</option>
-        </select>
-      </div>
+        <p class="govuk-body govuk-!-text-align-right">
+          Sorted by:
+          <span class="govuk-!-font-weight-bold">Name</span>
+      </p>
+   
     </div>
 
     {% if results.length %}
