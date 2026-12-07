@@ -135,12 +135,13 @@ function toViewModel (data) {
         number: own.number,
         // "Figure 35", or with the caption from the PDF where the figure was extracted from it:
         // "Figure 35: Public open space character in different places"
-        caption: own.number ? `Figure ${own.number}${own.caption ? `: ${own.caption}` : ''}` : '',
+        // "Figures 37 and 38" for two side by side
+        caption: own.number ? `${/ and /.test(own.number) ? 'Figures' : 'Figure'} ${own.number}${own.caption ? `: ${own.caption}` : ''}` : '',
         src: own.image,
         alt: rule['figure-alt-text'] || '',
         // "Chatham Centre Design Code SPD (Medway Council), PDF page 84, Figure 84" -> where it is,
         // without the figure number, which is the caption
-        description: String(own.source || '').replace(/,?\s*Figure\s+[\w.]+$/i, '').replace(/\bPDF page\b/g, 'page'),
+        description: String(own.source || '').replace(/,?\s*Figures?\s+[\w.]+(\s+and\s+[\w.]+)?$/i, '').replace(/\bPDF page\b/g, 'page'),
         // Such as "The rule's own page (PDF page 85) has no figure, so this is the closest related
         // figure from the same section."
         note: String(rule['figure-note'] || '').replace(/\bPDF page\b/g, 'page')
