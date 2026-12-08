@@ -3,7 +3,9 @@
 {#
   v5's Design code page (Figma node 1424:45054), at /v5/design-code: search for the area to find
   design requirements for. It replaced the landing page, so it has no back link, and links to the
-  guidance under Related content. Councils are suggested as they're typed (v5-council-autocomplete.js).
+  guidance under Related content. Councils and places are suggested as they're typed, each with what
+  and where it is so places that share a name can be told apart (v5-area-autocomplete.js, from the
+  Figma frame 1878:868).
   One match goes straight to "Add a location boundary" (boundary.html); several are listed to choose
   from. See the /design-code route in app/routes/v5.js.
 #}
@@ -55,14 +57,16 @@
       </div>
     </form>
 
-    {# Several areas match: choose one #}
+    {# Several areas or places match: choose one. Each says what and where it is, as the suggestions
+       do, such as "Town in Medway Council", so places that share a name can be told apart. The
+       link's text includes it too, so it makes sense read out on its own. #}
     {% if choices %}
       <h2 class="govuk-heading-m">Choose an area</h2>
       <ul class="govuk-list app-v4-search__choices">
         {% for choice in choices %}
           <li>
-            <a class="govuk-link" href="{{ choice.href }}">{{ choice.text }}</a>
-            {% if choice.hint %}<span class="app-v4-search__choice-hint">{{ choice.hint }}</span>{% endif %}
+            <a class="govuk-link" href="{{ choice.href }}"><span aria-hidden="true">{{ choice.text }}</span><span class="govuk-visually-hidden">{{ choice.text }}, {{ choice.hint }}</span></a>
+            <span class="app-v4-search__choice-hint" aria-hidden="true">{{ choice.hint }}</span>
           </li>
         {% endfor %}
       </ul>
@@ -83,8 +87,8 @@
 {% endblock %}
 
 {% block pageScripts %}
-  {# The councils to suggest: data, not code, so the setup stays in its own file #}
-  <script type="application/json" id="v5-councils-data">{{ councils | dump | safe }}</script>
+  {# The councils and places to suggest: data, not code, so the setup stays in its own file #}
+  <script type="application/json" id="v5-area-suggestions">{{ suggestions | dump | safe }}</script>
   <script src="{{ baseUrl }}/accessible-autocomplete/accessible-autocomplete.min.js"></script>
-  <script src="/public/javascripts/v5-council-autocomplete.js"></script>
+  <script src="/public/javascripts/v5-area-autocomplete.js"></script>
 {% endblock %}
