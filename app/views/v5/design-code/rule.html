@@ -78,49 +78,56 @@
   {% endif %}
 </div>
 
-{# A key, and its value beside it, as in the Figma design's nested rows #}
-{% macro subRow(key, values) %}
-  <div class="app-v4-rule__sub-row">
-    <dt class="app-v4-rule__sub-key">{{ key }}</dt>
-    <dd class="app-v4-rule__sub-value">
-      {% if values.length > 1 %}
-        <ul class="govuk-list govuk-list--bullet app-v4-rule__bullets">
-          {% for value in values %}<li>{{ value }}</li>{% endfor %}
-        </ul>
-      {% elif values.length %}
-        {{ values[0] }}
-      {% endif %}
-    </dd>
+{# Every tab is made of the same rows, as in the Figma frames: a bold 19px key (180px wide)
+   with its value 56px to the right, and a grey rule between rows. On small screens the value
+   goes under its key. #}
+{% macro row(key, hint = "") %}
+  <div class="app-v5-tab__row">
+    <dt class="app-v5-tab__key">
+      {{ key }}
+      {% if hint %}<span class="app-v5-tab__hint">{{ hint }}</span>{% endif %}
+    </dt>
+    <dd class="app-v5-tab__value">{{ caller() }}</dd>
   </div>
+{% endmacro %}
+
+{# One value, or a bulleted list where there's more than one #}
+{% macro values(items) %}
+  {% if items.length > 1 %}
+    <ul class="govuk-list govuk-list--bullet app-v5-tab__list">
+      {% for item in items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  {% elif items.length %}
+    {{ items[0] }}
+  {% endif %}
 {% endmacro %}
 
 {% set appliesHtml %}
   <h2 class="govuk-visually-hidden">Where the rule applies</h2>
   {# The rows say what they are ("Chatham Cross", "Major development"), so "Area" and "Development
      type" are only there for screen readers #}
-  <div class="app-v4-rule__rows">
-    <h3 class="govuk-visually-hidden">Area</h3>
-    <dl class="app-v4-rule__value">
-      {% for row in areas %}{{ subRow(row.key, row.values) }}{% endfor %}
+  <h3 class="govuk-visually-hidden">Area</h3>
+  <dl class="app-v5-tab__rows">
+    {% for item in areas %}{% call row(item.key) %}{{ values(item.values) }}{% endcall %}{% endfor %}
+  </dl>
+  {% if developmentTypes.length %}
+    <h3 class="govuk-visually-hidden">Development type</h3>
+    <dl class="app-v5-tab__rows">
+      {% for group in developmentTypes %}{% call row(group.key) %}{{ values(group.values) }}{% endcall %}{% endfor %}
     </dl>
-    {% if developmentTypes.length %}
-      <h3 class="govuk-visually-hidden">Development type</h3>
-      <dl class="app-v4-rule__value">
-        {% for group in developmentTypes %}{{ subRow(group.key, group.values) }}{% endfor %}
-      </dl>
-    {% endif %}
-  </div>
+  {% endif %}
 {% endset %}
 
 {% set guidanceHtml %}
   <h2 class="govuk-visually-hidden">Guidance</h2>
   {% if guidanceSections.length %}
-    {% for section in guidanceSections %}
-      <h3 class="app-v4-rule__guidance-heading">{{ section.heading }}</h3>
-      <p class="govuk-body app-v4-rule__guidance-text">{{ section.text }}</p>
-    {% endfor %}
+    <dl class="app-v5-tab__rows">
+      {% for section in guidanceSections %}
+        {% call row(section.heading) %}{{ section.text }}{% endcall %}
+      {% endfor %}
+    </dl>
   {% else %}
-    <div class="app-dc-rule__guidance">{{ guidanceText | designCodeText }}</div>
+    <div class="app-dc-rule__guidance app-v5-tab__text">{{ guidanceText | designCodeText }}</div>
   {% endif %}
 {% endset %}
 
@@ -182,79 +189,74 @@
 
 {% set sourceHtml %}
   <h2 class="govuk-visually-hidden">Source</h2>
-  <dl class="app-v4-rule__source">
-    <div class="app-v4-rule__sub-row">
-      <dt class="app-v4-rule__sub-key">Design code</dt>
-      <dd class="app-v4-rule__sub-value">
-        {% if designCode.url %}
-          <a class="govuk-link" href="{{ designCode.url }}" rel="noreferrer noopener" target="_blank">{{ designCode.name }} (opens in a new tab)</a>
-        {% else %}
-          {{ designCode.name }}
-        {% endif %}
-      </dd>
-    </div>
-    <div class="app-v4-rule__sub-row">
-      <dt class="app-v4-rule__sub-key">
-        Design code rule reference
-        <span class="app-v4-rule__secondary">The chapter, section and paragraph where you can find the rule</span>
-      </dt>
-      <dd class="app-v4-rule__sub-value">
-        {{ rule.printedReference }}
-        {% if location %}<span class="app-v4-rule__secondary">{{ location }}</span>{% endif %}
-      </dd>
-    </div>
+  {# 16px values here, as in the Figma frame for this tab #}
+  <dl class="app-v5-tab__rows app-v5-tab__rows--small">
+    {% call row("Design code") %}
+      {% if designCode.url %}
+        <a class="govuk-link" href="{{ designCode.url }}" rel="noreferrer noopener" target="_blank">{{ designCode.name }} (opens in a new tab)</a>
+      {% else %}
+        {{ designCode.name }}
+      {% endif %}
+    {% endcall %}
+    {% call row("Design code rule reference", "The chapter, section and paragraph where you can find the rule") %}
+      {{ rule.printedReference }}
+      {% if location %}<span class="app-v5-tab__secondary">{{ location }}</span>{% endif %}
+    {% endcall %}
   </dl>
 {% endset %}
 
 {% set supportingHtml %}
   <h2 class="govuk-visually-hidden">Supporting information</h2>
-  {% if documents.length %}
-    <h3 class="app-v4-rule__heading">Supporting information</h3>
-    <ul class="govuk-list app-v4-rule__documents">
-      {% for document in documents %}
-        <li>
-          {% if document.url %}
-            <a class="govuk-link" href="{{ document.url }}" rel="noreferrer noopener" target="_blank">{{ document.title }} (opens in new tab)</a>
-          {% else %}
-            {{ document.title }}
-          {% endif %}
-          {% if document.details %}<span class="app-v4-rule__secondary">{{ document.details }}</span>{% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-  {# Other supporting information, such as a materials palette or where the compliance checklist is #}
-  {% for note in rule.supportingNotes %}
-    {% if note.label %}<h3 class="app-v4-rule__heading">{{ note.label }}</h3>{% endif %}
-    <p class="govuk-body app-v4-rule__note">{{ note.text }}</p>
-  {% endfor %}
-  {% if designCode.localDevelopmentDocument %}
-    <h3 class="app-v4-rule__heading">Local development document</h3>
-    <p class="govuk-body">{{ designCode.localDevelopmentDocument }}</p>
-  {% endif %}
-  {% if rule.localPlanPolicyDetails.length or rule.localPlanDocuments.length %}
-    <h3 class="app-v4-rule__heading">Local plan policy</h3>
-    <ul class="govuk-list app-v4-rule__policies">
-      {% for policy in rule.localPlanPolicyDetails %}
-        {% set policyText = policy.reference + (", " + policy.name if policy.name) + (" (" + policy.plan + ")" if policy.plan) %}
-        <li>
-          {% if policy.url %}
-            <a class="govuk-link" href="{{ policy.url }}" rel="noreferrer noopener" target="_blank">{{ policyText }} (opens in new tab)</a>
-          {% else %}
-            {{ policyText }}
-          {% endif %}
-        </li>
-      {% endfor %}
-      {# Whole plans, where the data links to them rather than to single policies #}
-      {% for plan in rule.localPlanDocuments %}
-        <li><a class="govuk-link" href="{{ plan.url }}" rel="noreferrer noopener" target="_blank">{{ plan.name }} (opens in new tab)</a></li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-  {% if rule.section.introText %}
-    <h3 class="app-v4-rule__heading">Additional information</h3>
-    <div class="app-dc-rule__guidance">{{ rule.section.introText | designCodeText }}</div>
-  {% endif %}
+  <dl class="app-v5-tab__rows">
+    {% if documents.length %}
+      {% call row("Supporting information") %}
+        <ul class="govuk-list app-v5-tab__links">
+          {% for document in documents %}
+            <li>
+              {% if document.url %}
+                <a class="govuk-link" href="{{ document.url }}" rel="noreferrer noopener" target="_blank">{{ document.title }} (opens in new tab)</a>
+              {% else %}
+                {{ document.title }}
+              {% endif %}
+              {% if document.details %}<span class="app-v5-tab__secondary">{{ document.details }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endcall %}
+    {% endif %}
+    {# Other supporting information, such as a materials palette or where the compliance checklist is #}
+    {% for note in rule.supportingNotes %}
+      {% call row(note.label or "Supporting information") %}{{ note.text }}{% endcall %}
+    {% endfor %}
+    {% if designCode.localDevelopmentDocument %}
+      {% call row("Local development document") %}{{ designCode.localDevelopmentDocument }}{% endcall %}
+    {% endif %}
+    {% if rule.localPlanPolicyDetails.length or rule.localPlanDocuments.length %}
+      {% call row("Local plan policy") %}
+        <ul class="govuk-list app-v5-tab__links">
+          {% for policy in rule.localPlanPolicyDetails %}
+            {% set policyText = policy.reference + (", " + policy.name if policy.name) + (" (" + policy.plan + ")" if policy.plan) %}
+            <li>
+              {% if policy.url %}
+                <a class="govuk-link" href="{{ policy.url }}" rel="noreferrer noopener" target="_blank">{{ policyText }} (opens in new tab)</a>
+              {% else %}
+                {{ policyText }}
+              {% endif %}
+            </li>
+          {% endfor %}
+          {# Whole plans, where the data links to them rather than to single policies #}
+          {% for plan in rule.localPlanDocuments %}
+            <li><a class="govuk-link" href="{{ plan.url }}" rel="noreferrer noopener" target="_blank">{{ plan.name }} (opens in new tab)</a></li>
+          {% endfor %}
+        </ul>
+      {% endcall %}
+    {% endif %}
+    {% if rule.section.introText %}
+      {% call row("Additional information") %}
+        <div class="app-dc-rule__guidance app-v5-tab__text">{{ rule.section.introText | designCodeText }}</div>
+      {% endcall %}
+    {% endif %}
+  </dl>
 {% endset %}
 
 {% set tabs = [{ label: "Where the rule applies", id: "where-the-rule-applies", panel: { html: appliesHtml } }] %}
@@ -270,7 +272,7 @@
 {% endif %}
 
 {{ govukTabs({
-  classes: "app-design-code__tabs app-v4-rule__tabs",
+  classes: "app-design-code__tabs app-v5-tabs",
   items: tabs
 }) }}
 {% endblock %}
