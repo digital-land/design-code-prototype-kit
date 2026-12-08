@@ -13,7 +13,8 @@
 //   3. render   - anything else (photos with labels, several photos together, drawings over
 //      photos): the area drawn at 300 dpi (pdftoppm), as PNG if it has text in it, or else WebP
 //      at quality 85
-// Where the area found isn't right, FIGURE_OVERRIDES below sets it by hand.
+// Where the area found isn't right, FIGURE_OVERRIDES below sets it by hand. FIGURE_AREAS saves
+// areas that aren't one captioned figure, such as two figures side by side.
 //
 // It also writes app/data/Sources/<design code>-extracted-figures.json: each figure's number,
 // page, caption, file and how it was made, and the resolution of any photo in it, which the
@@ -67,6 +68,21 @@ const DESIGN_CODES = {
       if (words[0] === 'Fig.' && /^\d+$/.test(words[1])) return { number: String(Number(words[1])), skip: 2 }
       return null
     }
+  },
+  becontree: {
+    pdfs: ['Becontree Estate SPD and Design Code - May 2026.pdf'],
+    // Its drawings are stored as pictures with see-through masks, which come out on black when
+    // saved as they're stored, so they're drawn from the page
+    drawMasked: true,
+    // "Fig. 19 Example of …", and now and then "fig. 24", "Fig 4." or "Fig.48". "(see Fig. 24)." in
+    // the text doesn't start a line.
+    caption: words => {
+      const label = /^[Ff]ig\.?(\d+)?$/.exec(words[0])
+      if (!label) return null
+      if (label[1]) return { number: label[1], skip: 1 }
+      const number = /^(\d+)[.:]?$/.exec(words[1] || '')
+      return number ? { number: number[1], skip: 2 } : null
+    }
   }
 }
 
@@ -110,6 +126,31 @@ const FIGURE_OVERRIDES = {
     141: { box: [29, 74, 512, 216] }, // without the column of text beside it
     142: { box: [55.5, 48, 742, 492] }, // without the tab at the edge of the page
     146: { box: [322, 229, 463, 295] } // without the text above it
+  },
+  becontree: {
+    23: { box: [1225, 630, 262, 272] }, // the corner, which was taken for Fig. 22 (its caption is beside it)
+    55: { box: [828, 185, 757, 465] } // both non-compliant plots, without Fig. 54's rear plot
+  }
+}
+
+// Areas of a page to save that aren't one captioned figure: two figures side by side, or part of
+// a page with figures, photos and text together. The Becontree spreadsheet shows these for its
+// rules, so they're saved as figure-<name> for the mapping file to use.
+//   page: the PDF page, box: [left, top, width, height] in points, caption: what's in it
+const FIGURE_AREAS = {
+  becontree: {
+    '31-32': { page: 41, box: [450, 250, 1130, 506], caption: 'Single entrance front garden, and shared entrance front garden' },
+    '37-38': { page: 46, box: [440, 262, 1142, 482], caption: 'Roof alteration and solar array on semi-detached homes, and on corner homes' },
+    '41-42': { page: 50, box: [455, 230, 1126, 495], caption: 'One storey and two storey rear extension alteration zoning' },
+    '50-51': { page: 59, box: [455, 280, 1130, 345], caption: 'Corner green outside the curtilage of your property with front-facing entrances, and inside it with side-facing entrances' },
+    '52-53': { page: 60, box: [55, 130, 795, 395], caption: 'Corner green with front-facing entrances, and with side-facing entrances' },
+    'page-31': { page: 31, box: [30, 100, 1555, 810], caption: 'Illustrative eaves detail, precedents and suggested materials palette' },
+    'page-35': { page: 35, box: [455, 135, 1127, 765], caption: 'Single entrance porch detail, precedents and suggested material palette' },
+    'page-42': { page: 42, box: [30, 95, 1555, 815], caption: 'Example front garden layouts, permeable surface detail, permeable surfacing materials and precedents' },
+    'page-43': { page: 43, box: [980, 105, 600, 795], caption: 'Example routing of EV charging cables, and precedents' },
+    'page-47-precedents': { page: 47, box: [1015, 132, 568, 395], caption: 'Dormer precedents' },
+    'page-47-materials': { page: 47, box: [672, 715, 230, 140], caption: 'Zinc and integrated solar panels, from the suggested material palette' },
+    'page-65': { page: 65, box: [595, 530, 370, 295], caption: 'Site development checklist: access to an infill site' }
   }
 }
 
@@ -486,10 +527,15 @@ function saveWebp (input, output) {
 }
 
 // The figure as the image stored in the PDF. Returns false if that can't be done.
-function saveEmbedded (pdf, page, image, output, workDir) {
-  const stored = storedImages(pdf, page.number).filter(item => item.type === 'image' &&
+function saveEmbedded (pdf, page, image, output, workDir, drawMasked) {
+  const all = storedImages(pdf, page.number)
+  const stored = all.filter(item => item.type === 'image' &&
     item.width === image.width && item.height === image.height)
   if (stored.length !== 1 || !['rgb', 'icc', 'gray'].includes(stored[0].color)) return false
+  // A picture with a see-through mask (listed straight after it) loses it, so where a design
+  // code's masks hide part of the picture, it's drawn from the page instead
+  const next = all[all.indexOf(stored[0]) + 1]
+  if (drawMasked && next && next.type === 'smask') return false
   const prefix = path.join(workDir, `embedded-${page.number}`)
   run('pdfimages', ['-all', '-f', String(page.number), '-l', String(page.number), pdf, prefix])
   const file = fs.readdirSync(workDir).find(name => name.startsWith(path.basename(prefix) + '-') &&
@@ -533,6 +579,9 @@ function saveRender (pdf, page, box, output, asPng, workDir) {
 // Riding's PDF pages is two printed pages, numbered in their outer corners), which the design
 // codes' rules cite
 function printedPage (page, box) {
+  // Becontree's pages say "Page 34" in a tab at the foot
+  const labelled = page.words.findIndex((word, index) => word.text === 'Page' && /^\d{1,3}$/.test((page.words[index + 1] || {}).text) && word.y0 > page.height - 45)
+  if (labelled >= 0) return Number(page.words[labelled + 1].text)
   const numbers = page.words.filter(word => /^\d{1,3}$/.test(word.text) && word.y0 > page.height - 45)
   if (!numbers.length) return null
   const middle = (box.x0 + box.x1) / 2
@@ -549,7 +598,7 @@ function extract (code, config) {
   fs.mkdirSync(outputDir, { recursive: true })
   // Only this script's files: the images from the spreadsheet (figure-<hash>) stay where they are
   for (const name of fs.readdirSync(outputDir)) {
-    if (/^figure-\d+\.(webp|png|svg)$/.test(name)) fs.rmSync(path.join(outputDir, name))
+    if (/^figure-(\d+(-\d+)?|page-\d+(-[a-z]+)?)\.(webp|png|svg)$/.test(name)) fs.rmSync(path.join(outputDir, name))
   }
   const figures = []
   const notFound = []
@@ -574,6 +623,39 @@ function extract (code, config) {
         }
         return photos.get(page.number)
       }
+      // Saves the figure in this box, the best way for what's in it
+      const save = (figurePage, box, caption, name, forced) => {
+        const textInside = hasText(figurePage, box, caption)
+        const chosen = chooseMethod(box, photosOn(figurePage), textInside)
+        let method = forced || chosen.method
+        const base = path.join(outputDir, `figure-${name}`)
+        let output
+        if (method === 'embedded') {
+          output = base + '.webp'
+          if (!chosen.inside.length || !saveEmbedded(pdf, figurePage, chosen.inside[0], output, workDir, config.drawMasked)) method = 'render'
+        }
+        if (method === 'vector') {
+          output = base + '.svg'
+          if (!saveVector(pdf, figurePage, box, output, workDir)) method = 'render'
+        }
+        if (method === 'render') {
+          output = base + (textInside ? '.png' : '.webp')
+          saveRender(pdf, figurePage, box, output, textInside, workDir)
+        }
+        const lowest = chosen.inside.length ? Math.round(Math.min(...chosen.inside.map(image => image.ppi))) : null
+        return {
+          number: name,
+          pdf: file,
+          'pdf-page': figurePage.number,
+          page: printedPage(figurePage, box),
+          caption: caption.text,
+          method,
+          box: [box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0].map(value => Math.round(value * 10) / 10),
+          image: path.relative(path.join(ROOT, 'app', 'assets'), output).replace(/^images/, '/public/images'),
+          bytes: fs.statSync(output).size,
+          ...(lowest !== null ? { 'lowest-photo-ppi': lowest, 'low-resolution': lowest < LOW_PPI } : {})
+        }
+      }
       for (const page of pages) {
         const captions = findCaptions(page, config.caption)
         if (!captions.length) continue
@@ -596,47 +678,26 @@ function extract (code, config) {
           if (existing && (caption.paragraph || !existing.paragraph)) continue
           if (existing) figures.splice(figures.indexOf(existing), 1)
 
-          const textInside = hasText(figurePage, box, caption)
-          const chosen = chooseMethod(box, photosOn(figurePage), textInside)
-          let method = (override && override.method) || chosen.method
-          const base = path.join(outputDir, `figure-${caption.number}`)
-          let output
-          if (method === 'embedded') {
-            output = base + '.webp'
-            if (!chosen.inside.length || !saveEmbedded(pdf, figurePage, chosen.inside[0], output, workDir)) method = 'render'
-          }
-          if (method === 'vector') {
-            output = base + '.svg'
-            if (!saveVector(pdf, figurePage, box, output, workDir)) method = 'render'
-          }
-          if (method === 'render') {
-            output = base + (textInside ? '.png' : '.webp')
-            saveRender(pdf, figurePage, box, output, textInside, workDir)
-          }
-          const lowest = chosen.inside.length ? Math.round(Math.min(...chosen.inside.map(image => image.ppi))) : null
-          figures.push({
-            number: caption.number,
-            pdf: file,
-            'pdf-page': figurePage.number,
-            page: printedPage(figurePage, box),
-            caption: caption.text,
-            paragraph: caption.paragraph,
-            method,
-            ...(override ? { override: true } : {}),
-            box: [box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0].map(value => Math.round(value * 10) / 10),
-            image: path.relative(path.join(ROOT, 'app', 'assets'), output).replace(/^images/, '/public/images'),
-            bytes: fs.statSync(output).size,
-            ...(lowest !== null ? { 'lowest-photo-ppi': lowest, 'low-resolution': lowest < LOW_PPI } : {})
-          })
+          figures.push({ ...save(figurePage, box, caption, caption.number, override && override.method), paragraph: caption.paragraph, ...(override ? { override: true } : {}) })
         }
+      }
+      // The areas set by hand that aren't one captioned figure
+      for (const [name, area] of Object.entries(FIGURE_AREAS[code] || {})) {
+        const page = pages[area.page - 1]
+        const box = { x0: area.box[0], y0: area.box[1], x1: area.box[0] + area.box[2], y1: area.box[1] + area.box[3] }
+        // No caption of its own: an empty one, off the page, so none of its text is left out
+        const caption = { text: area.caption, box: { x0: -10, y0: -10, x1: -9, y1: -9 } }
+        figures.push({ ...save(page, box, caption, name), area: true })
       }
     } finally {
       fs.rmSync(workDir, { recursive: true, force: true })
     }
   }
-  figures.sort((a, b) => Number(a.number) - Number(b.number))
+  figures.sort((a, b) => (parseInt(a.number) || 9999) - (parseInt(b.number) || 9999) || a.number.localeCompare(b.number))
   figures.forEach(figure => delete figure.paragraph)
-  const missed = notFound.filter(item => !figures.some(figure => figure.number === item.number))
+  // Figures in an area of two figures ('37-38') count as found
+  const inAreas = Object.keys(FIGURE_AREAS[code] || {}).flatMap(name => name.split('-'))
+  const missed = notFound.filter(item => !figures.some(figure => figure.number === item.number) && !inAreas.includes(item.number))
     .filter((item, index, all) => all.findIndex(other => other.number === item.number) === index)
   fs.writeFileSync(path.join(SOURCES_DIR, `${code}-extracted-figures.json`), JSON.stringify(figures, null, 2) + '\n')
   fs.writeFileSync(path.join(SOURCES_DIR, `${code}-figures-not-found.json`), JSON.stringify(missed, null, 2) + '\n')

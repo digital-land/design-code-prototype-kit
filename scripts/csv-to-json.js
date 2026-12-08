@@ -58,7 +58,9 @@ const IMAGES_URL = '/public/images/design-codes'
 //   pdfFigures: the figures extracted from the design code's PDF by scripts/extract-images.js
 //     (npm run images). mapping names app/data/Sources/<mapping>-figures.csv, which matches rules
 //     to figures, and app/assets/images/design-codes/<mapping>/, where the figures are. source
-//     starts each figure's "source", before its page number.
+//     starts each figure's "source", before its page number. A mapping's figure-number is a
+//     figure's number ("20"), two figures side by side ("37-38"), or an area of a page with no
+//     number of its own ("page-47-precedents"), as scripts/extract-images.js names them.
 const DESIGN_CODES = {
   'Chatham Centre Design Code': {
     file: 'medway.json',
@@ -112,7 +114,8 @@ const DESIGN_CODES = {
     coverage: 'The Becontree Estate',
     'local-plan': 'Barking and Dagenham Local Plan 2037',
     sections: 'reference',
-    sectionNames: 'issue'
+    sectionNames: 'issue',
+    pdfFigures: { mapping: 'becontree', source: 'Becontree Estate SPD and Design Code (LB Barking and Dagenham), page' }
   },
   'A23 Great Street Design Code': {
     file: 'a23.json',
@@ -786,12 +789,15 @@ function buildDesignCode (name, rows, sourceFiles, nationalTypes) {
       pdfMapping.set(entry['rule-reference'], entry)
       const reference = `pdf-figure-${number}`
       if (!pdfFigures.has(reference)) {
+        // "20", "37 and 38", or none for an area of a page
+        const pair = /^(\d+)-(\d+)$/.exec(number)
+        const shown = /^\d+$/.test(number) ? number : pair ? `${pair[1]} and ${pair[2]}` : null
         pdfFigures.set(reference, {
           reference,
-          number,
+          ...(shown ? { number: shown } : {}),
           caption: entry.caption,
           image: `${IMAGES_URL}/${mapping}/${image}`,
-          source: `${source} ${entry.page}, Figure ${number}`,
+          source: `${source} ${entry.page}${shown ? `, ${pair ? 'Figures' : 'Figure'} ${shown}` : ''}`,
           'page-number': Number(entry.page),
           // Not in the schema yet: where the figure's image comes from
           'image-source': 'extracted from PDF'

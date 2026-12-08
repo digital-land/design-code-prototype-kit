@@ -1,8 +1,8 @@
 {
   "extraction": {
     "source": "app/data/Sources/Design codes/East riding.xlsx (Becontree sheet)",
-    "extracted-date": "2026-11-18",
-    "method": "Converted from the spreadsheet export by scripts/csv-to-json.js. Sections come from the rule references (4.2.1 is in section 4.2), named after their national design issue. Chapters are the first number of the reference, named after their rules' most common national design feature, as the spreadsheet does not name them. "
+    "extracted-date": "2026-12-07",
+    "method": "Converted from the spreadsheet export by scripts/csv-to-json.js. Sections come from the rule references (4.2.1 is in section 4.2), named after their national design issue. Chapters are the first number of the reference, named after their rules' most common national design feature, as the spreadsheet does not name them. Rules marked \"extracted from PDF\" in app/data/Sources/becontree-figures.csv show the figure extracted from the design code's PDF by scripts/extract-images.js, with that file's caption and alt text; other rules keep the spreadsheet's picture. "
   },
   "design-code": {
     "reference": "becontree-design-code",
@@ -167,7 +167,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-458adc6e6e",
+      "design-code-figure": "pdf-figure-20",
       "figure-alt-text": "Street view and axonometric drawing of a Becontree terrace where neighbouring homes use a mix of brick and render, with a note that the altered front façade can be brick or render."
     },
     {
@@ -230,7 +230,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-458adc6e6e",
+      "design-code-figure": "pdf-figure-20",
       "figure-alt-text": "Street view and axonometric drawing of a Becontree terrace where neighbouring homes use a mix of brick and render, with a note that the altered front façade can be brick or render."
     },
     {
@@ -293,7 +293,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-0a8859cadd",
+      "design-code-figure": "pdf-figure-19",
       "figure-alt-text": "Street view and axonometric drawing of a Becontree terrace where neighbouring homes are all brick, with a note that the altered front façade should match the prevailing brick."
     },
     {
@@ -356,7 +356,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-92c17eb217",
+      "design-code-figure": "pdf-figure-23",
       "figure-alt-text": "Plan diagram of a crossroads with numbered homes from 1 to 12, showing which nearby dwellings to count when judging the prevailing material for a corner house."
     },
     {
@@ -419,7 +419,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-0a8859cadd",
+      "design-code-figure": "pdf-figure-19",
       "figure-alt-text": "Street view and axonometric drawing of a Becontree terrace where neighbouring homes are all brick, with a note that the altered front façade should match the prevailing brick."
     },
     {
@@ -482,7 +482,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-e820a115df",
+      "design-code-figure": "pdf-figure-24",
       "figure-alt-text": "Line drawing of a mid-terrace Becontree house with the front façade shaded as the primary elevation, with a 300mm dimension marked at the party wall."
     },
     {
@@ -545,7 +545,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-e820a115df",
+      "design-code-figure": "pdf-figure-24",
       "figure-alt-text": "Line drawing of a mid-terrace Becontree house with the front façade shaded as the primary elevation, with a 300mm dimension marked at the party wall."
     },
     {
@@ -608,7 +608,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-e820a115df",
+      "design-code-figure": "pdf-figure-24",
       "figure-alt-text": "Line drawing of a mid-terrace Becontree house with the front façade shaded as the primary elevation, with a 300mm dimension marked at the party wall."
     },
     {
@@ -671,7 +671,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-e820a115df",
+      "design-code-figure": "pdf-figure-24",
       "figure-alt-text": "Line drawing of a mid-terrace Becontree house with the front façade shaded as the primary elevation, with a 300mm dimension marked at the party wall."
     },
     {
@@ -734,7 +734,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-d731e481d1",
+      "design-code-figure": "pdf-figure-25",
       "figure-alt-text": "Line drawing of an end-of-terrace or semi-detached Becontree house with the front façade shaded, showing that the primary elevation wraps 300mm around the corner onto the side wall."
     },
     {
@@ -797,7 +797,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-e72c4bd6c6",
+      "design-code-figure": "pdf-figure-page-31",
       "figure-alt-text": "Code page extract with an illustrative eaves and external wall insulation detail, four photos of precedent houses with insulated, rendered or brick-slip fronts, and a suggested materials palette."
     },
     {
@@ -860,7 +860,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-e72c4bd6c6",
+      "design-code-figure": "pdf-figure-page-31",
       "figure-alt-text": "Code page extract with an illustrative eaves and external wall insulation detail, four photos of precedent houses with insulated, rendered or brick-slip fronts, and a suggested materials palette."
     },
     {
@@ -923,7 +923,7 @@
       "page-number": 27,
       "end-page-number": 31,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-e72c4bd6c6",
+      "design-code-figure": "pdf-figure-page-31",
       "figure-alt-text": "Code page extract with an illustrative eaves and external wall insulation detail, four photos of precedent houses with insulated, rendered or brick-slip fronts, and a suggested materials palette."
     },
     {
@@ -986,8 +986,8 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-868b0d50dc",
-      "figure-alt-text": "Axonometric line drawing of a Becontree house with a street-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep."
+      "design-code-figure": "pdf-figure-28",
+      "figure-alt-text": "Axonometric line drawing of a Becontree house on a corner with a side-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep, and set back 2000mm."
     },
     {
       "reference": "5.2.3 (b)",
@@ -1049,8 +1049,8 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-868b0d50dc",
-      "figure-alt-text": "Axonometric line drawing of a Becontree house with a street-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep."
+      "design-code-figure": "pdf-figure-28",
+      "figure-alt-text": "Axonometric line drawing of a Becontree house on a corner with a side-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep, and set back 2000mm."
     },
     {
       "reference": "5.2.3 (c)",
@@ -1112,8 +1112,8 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-868b0d50dc",
-      "figure-alt-text": "Axonometric line drawing of a Becontree house with a street-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep."
+      "design-code-figure": "pdf-figure-28",
+      "figure-alt-text": "Axonometric line drawing of a Becontree house on a corner with a side-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep, and set back 2000mm."
     },
     {
       "reference": "5.2.3 (d)",
@@ -1175,8 +1175,8 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-a248838e5e",
-      "figure-alt-text": "Axonometric line drawing of a Becontree house with a side-facing porch shown in red, with its maximum height, width and depth marked in millimetres."
+      "design-code-figure": "pdf-figure-27",
+      "figure-alt-text": "Axonometric line drawing of a Becontree house with a street-facing porch shown in red, with its eaves up to 3000mm and ridge up to 3500mm high, up to 2500mm wide and 1500mm deep, and set back 2000mm from the front boundary."
     },
     {
       "reference": "5.2.3 (e)",
@@ -1238,8 +1238,8 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-868b0d50dc",
-      "figure-alt-text": "Axonometric line drawing of a Becontree house with a street-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep."
+      "design-code-figure": "pdf-figure-28",
+      "figure-alt-text": "Axonometric line drawing of a Becontree house on a corner with a side-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep, and set back 2000mm."
     },
     {
       "reference": "5.2.3 (f)",
@@ -1301,8 +1301,8 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-868b0d50dc",
-      "figure-alt-text": "Axonometric line drawing of a Becontree house with a street-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep."
+      "design-code-figure": "pdf-figure-28",
+      "figure-alt-text": "Axonometric line drawing of a Becontree house on a corner with a side-facing porch shown in red, marked at up to 3000mm high, 2500mm wide and 1500mm deep, and set back 2000mm."
     },
     {
       "reference": "5.2.3 (g)",
@@ -1364,7 +1364,7 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-94ff37e8e6",
+      "design-code-figure": "pdf-figure-page-35",
       "figure-alt-text": "Single entrance porch detail with dimensions and zones for the door, windows and drainage, four photos of precedent porches, and a suggested materials palette."
     },
     {
@@ -1427,7 +1427,7 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-94ff37e8e6",
+      "design-code-figure": "pdf-figure-page-35",
       "figure-alt-text": "Single entrance porch detail with dimensions and zones for the door, windows and drainage, four photos of precedent porches, and a suggested materials palette."
     },
     {
@@ -1490,7 +1490,7 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-94ff37e8e6",
+      "design-code-figure": "pdf-figure-page-35",
       "figure-alt-text": "Single entrance porch detail with dimensions and zones for the door, windows and drainage, four photos of precedent porches, and a suggested materials palette."
     },
     {
@@ -1553,7 +1553,7 @@
       "page-number": 32,
       "end-page-number": 35,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-94ff37e8e6",
+      "design-code-figure": "pdf-figure-page-35",
       "figure-alt-text": "Single entrance porch detail with dimensions and zones for the door, windows and drainage, four photos of precedent porches, and a suggested materials palette."
     },
     {
@@ -1616,7 +1616,7 @@
       "page-number": 36,
       "end-page-number": 38,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-fb25e23bcc",
+      "design-code-figure": "pdf-figure-30",
       "figure-alt-text": "Axonometric line drawing of a semi-detached Becontree house with a two-storey side extension shown in red, set back from the front wall and below the main roof ridge, with dimensions."
     },
     {
@@ -1679,7 +1679,7 @@
       "page-number": 36,
       "end-page-number": 38,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-fb25e23bcc",
+      "design-code-figure": "pdf-figure-30",
       "figure-alt-text": "Axonometric line drawing of a semi-detached Becontree house with a two-storey side extension shown in red, set back from the front wall and below the main roof ridge, with dimensions."
     },
     {
@@ -1742,7 +1742,7 @@
       "page-number": 36,
       "end-page-number": 38,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-fb25e23bcc",
+      "design-code-figure": "pdf-figure-30",
       "figure-alt-text": "Axonometric line drawing of a semi-detached Becontree house with a two-storey side extension shown in red, set back from the front wall and below the main roof ridge, with dimensions."
     },
     {
@@ -1805,7 +1805,7 @@
       "page-number": 36,
       "end-page-number": 38,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-fb25e23bcc",
+      "design-code-figure": "pdf-figure-30",
       "figure-alt-text": "Axonometric line drawing of a semi-detached Becontree house with a two-storey side extension shown in red, set back from the front wall and below the main roof ridge, with dimensions."
     },
     {
@@ -1868,7 +1868,7 @@
       "page-number": 36,
       "end-page-number": 38,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-fb25e23bcc",
+      "design-code-figure": "pdf-figure-30",
       "figure-alt-text": "Axonometric line drawing of a semi-detached Becontree house with a two-storey side extension shown in red, set back from the front wall and below the main roof ridge, with dimensions."
     },
     {
@@ -1931,7 +1931,7 @@
       "page-number": 36,
       "end-page-number": 38,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-fb25e23bcc",
+      "design-code-figure": "pdf-figure-30",
       "figure-alt-text": "Axonometric line drawing of a semi-detached Becontree house with a two-storey side extension shown in red, set back from the front wall and below the main roof ridge, with dimensions."
     },
     {
@@ -1994,7 +1994,7 @@
       "page-number": 36,
       "end-page-number": 38,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-fb25e23bcc",
+      "design-code-figure": "pdf-figure-30",
       "figure-alt-text": "Axonometric line drawing of a semi-detached Becontree house with a two-storey side extension shown in red, set back from the front wall and below the main roof ridge, with dimensions."
     },
     {
@@ -2057,7 +2057,7 @@
       "page-number": 36,
       "end-page-number": 38,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-fb25e23bcc",
+      "design-code-figure": "pdf-figure-30",
       "figure-alt-text": "Axonometric line drawing of a semi-detached Becontree house with a two-storey side extension shown in red, set back from the front wall and below the main roof ridge, with dimensions."
     },
     {
@@ -2120,7 +2120,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b53588daba",
+      "design-code-figure": "pdf-figure-31-32",
       "figure-alt-text": "Two axonometric line drawings of Becontree front gardens with green-shaded planting and paved paths, showing suggested zones for bins, bikes, an EV charger and a heat pump, with dimensions."
     },
     {
@@ -2183,7 +2183,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b53588daba",
+      "design-code-figure": "pdf-figure-31-32",
       "figure-alt-text": "Two axonometric line drawings of Becontree front gardens with green-shaded planting and paved paths, showing suggested zones for bins, bikes, an EV charger and a heat pump, with dimensions."
     },
     {
@@ -2246,7 +2246,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b53588daba",
+      "design-code-figure": "pdf-figure-31-32",
       "figure-alt-text": "Two axonometric line drawings of Becontree front gardens with green-shaded planting and paved paths, showing suggested zones for bins, bikes, an EV charger and a heat pump, with dimensions."
     },
     {
@@ -2309,7 +2309,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b53588daba",
+      "design-code-figure": "pdf-figure-31-32",
       "figure-alt-text": "Two axonometric line drawings of Becontree front gardens with green-shaded planting and paved paths, showing suggested zones for bins, bikes, an EV charger and a heat pump, with dimensions."
     },
     {
@@ -2372,7 +2372,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b53588daba",
+      "design-code-figure": "pdf-figure-31-32",
       "figure-alt-text": "Two axonometric line drawings of Becontree front gardens with green-shaded planting and paved paths, showing suggested zones for bins, bikes, an EV charger and a heat pump, with dimensions."
     },
     {
@@ -2435,7 +2435,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-21cdcd6af2",
+      "design-code-figure": "pdf-figure-page-42",
       "figure-alt-text": "Code page extract with example front garden layouts in plan, a permeable surface detail, photos of precedent front gardens, and a palette of permeable surfacing materials."
     },
     {
@@ -2498,7 +2498,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-21cdcd6af2",
+      "design-code-figure": "pdf-figure-page-42",
       "figure-alt-text": "Code page extract with example front garden layouts in plan, a permeable surface detail, photos of precedent front gardens, and a palette of permeable surfacing materials."
     },
     {
@@ -2561,7 +2561,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-21cdcd6af2",
+      "design-code-figure": "pdf-figure-page-42",
       "figure-alt-text": "Code page extract with example front garden layouts in plan, a permeable surface detail, photos of precedent front gardens, and a palette of permeable surfacing materials."
     },
     {
@@ -2624,7 +2624,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-21cdcd6af2",
+      "design-code-figure": "pdf-figure-page-42",
       "figure-alt-text": "Code page extract with example front garden layouts in plan, a permeable surface detail, photos of precedent front gardens, and a palette of permeable surfacing materials."
     },
     {
@@ -2687,7 +2687,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-c26d96b358",
+      "design-code-figure": "pdf-figure-page-43",
       "figure-alt-text": "Plan of a front garden showing an EV charging cable routed along the boundary to a parked car, with two photos of wall-mounted chargers fixed low on the side of a house."
     },
     {
@@ -2750,7 +2750,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-c26d96b358",
+      "design-code-figure": "pdf-figure-page-43",
       "figure-alt-text": "Plan of a front garden showing an EV charging cable routed along the boundary to a parked car, with two photos of wall-mounted chargers fixed low on the side of a house."
     },
     {
@@ -2813,7 +2813,7 @@
       "page-number": 39,
       "end-page-number": 43,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-21cdcd6af2",
+      "design-code-figure": "pdf-figure-page-42",
       "figure-alt-text": "Code page extract with example front garden layouts in plan, a permeable surface detail, photos of precedent front gardens, and a palette of permeable surfacing materials."
     },
     {
@@ -2876,7 +2876,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -2939,7 +2939,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3002,7 +3002,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3065,7 +3065,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3128,7 +3128,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3191,7 +3191,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3254,7 +3254,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3317,7 +3317,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3380,7 +3380,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3443,7 +3443,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3506,7 +3506,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3569,7 +3569,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-994284433f",
+      "design-code-figure": "pdf-figure-page-47-precedents",
       "figure-alt-text": "Two photos of precedent dormers, one contemporary dormer set back from the eaves and one clad to match the existing roof tiles, each with a green tick and notes."
     },
     {
@@ -3632,7 +3632,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-994284433f",
+      "design-code-figure": "pdf-figure-page-47-precedents",
       "figure-alt-text": "Two photos of precedent dormers, one contemporary dormer set back from the eaves and one clad to match the existing roof tiles, each with a green tick and notes."
     },
     {
@@ -3695,7 +3695,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-994284433f",
+      "design-code-figure": "pdf-figure-page-47-precedents",
       "figure-alt-text": "Two photos of precedent dormers, one contemporary dormer set back from the eaves and one clad to match the existing roof tiles, each with a green tick and notes."
     },
     {
@@ -3758,7 +3758,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3821,7 +3821,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-994284433f",
+      "design-code-figure": "pdf-figure-page-47-precedents",
       "figure-alt-text": "Two photos of precedent dormers, one contemporary dormer set back from the eaves and one clad to match the existing roof tiles, each with a green tick and notes."
     },
     {
@@ -3884,7 +3884,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-85bdd6f644",
+      "design-code-figure": "pdf-figure-37-38",
       "figure-alt-text": "Axonometric drawings of semi-detached Becontree homes comparing roof alterations and solar panels: hip-to-gable changes and panel layouts marked with red crosses as not acceptable and green ticks as acceptable."
     },
     {
@@ -3947,7 +3947,7 @@
       "page-number": 44,
       "end-page-number": 47,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-39b027fa72",
+      "design-code-figure": "pdf-figure-page-47-materials",
       "figure-alt-text": "Two circular graphics comparing embodied carbon: zinc cladding at 2.9 kg CO2 per kg, and integrated solar roof panels at 1.0 kg CO2 per kg."
     },
     {
@@ -4010,7 +4010,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-1fc4e01954",
+      "design-code-figure": "pdf-figure-41-42",
       "figure-alt-text": "Two axonometric line drawings of Becontree houses with single-storey rear extensions shaded purple, showing the permitted depth and height."
     },
     {
@@ -4073,7 +4073,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-1fc4e01954",
+      "design-code-figure": "pdf-figure-41-42",
       "figure-alt-text": "Two axonometric line drawings of Becontree houses with single-storey rear extensions shaded purple, showing the permitted depth and height."
     },
     {
@@ -4136,7 +4136,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-1fc4e01954",
+      "design-code-figure": "pdf-figure-41-42",
       "figure-alt-text": "Two axonometric line drawings of Becontree houses with single-storey rear extensions shaded purple, showing the permitted depth and height."
     },
     {
@@ -4199,7 +4199,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-1fc4e01954",
+      "design-code-figure": "pdf-figure-41-42",
       "figure-alt-text": "Two axonometric line drawings of Becontree houses with single-storey rear extensions shaded purple, showing the permitted depth and height."
     },
     {
@@ -4262,7 +4262,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-1fc4e01954",
+      "design-code-figure": "pdf-figure-41-42",
       "figure-alt-text": "Two axonometric line drawings of Becontree houses with single-storey rear extensions shaded purple, showing the permitted depth and height."
     },
     {
@@ -4325,7 +4325,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-1fc4e01954",
+      "design-code-figure": "pdf-figure-41-42",
       "figure-alt-text": "Two axonometric line drawings of Becontree houses with single-storey rear extensions shaded purple, showing the permitted depth and height."
     },
     {
@@ -4388,7 +4388,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-de93888160",
+      "design-code-figure": "pdf-figure-45",
       "figure-alt-text": "Axonometric drawing of a Type C Becontree house with two-storey rear extension zones shaded purple, labelled with the flat roof design, the maximum ground floor depth and the potential future dormer position."
     },
     {
@@ -4451,7 +4451,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-de93888160",
+      "design-code-figure": "pdf-figure-45",
       "figure-alt-text": "Axonometric drawing of a Type C Becontree house with two-storey rear extension zones shaded purple, labelled with the flat roof design, the maximum ground floor depth and the potential future dormer position."
     },
     {
@@ -4514,7 +4514,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-de93888160",
+      "design-code-figure": "pdf-figure-45",
       "figure-alt-text": "Axonometric drawing of a Type C Becontree house with two-storey rear extension zones shaded purple, labelled with the flat roof design, the maximum ground floor depth and the potential future dormer position."
     },
     {
@@ -4577,7 +4577,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-de93888160",
+      "design-code-figure": "pdf-figure-45",
       "figure-alt-text": "Axonometric drawing of a Type C Becontree house with two-storey rear extension zones shaded purple, labelled with the flat roof design, the maximum ground floor depth and the potential future dormer position."
     },
     {
@@ -4640,7 +4640,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-de93888160",
+      "design-code-figure": "pdf-figure-45",
       "figure-alt-text": "Axonometric drawing of a Type C Becontree house with two-storey rear extension zones shaded purple, labelled with the flat roof design, the maximum ground floor depth and the potential future dormer position."
     },
     {
@@ -4703,7 +4703,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-78770344c4",
+      "design-code-figure": "pdf-figure-44",
       "figure-alt-text": "Axonometric drawing of a Type A or B Becontree house with two-storey rear extension zones shaded purple, labelled with a pitched roof of up to 2000mm ridge height, the maximum ground floor depth and the potential future dormer."
     },
     {
@@ -4766,7 +4766,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-de93888160",
+      "design-code-figure": "pdf-figure-45",
       "figure-alt-text": "Axonometric drawing of a Type C Becontree house with two-storey rear extension zones shaded purple, labelled with the flat roof design, the maximum ground floor depth and the potential future dormer position."
     },
     {
@@ -4829,7 +4829,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-de93888160",
+      "design-code-figure": "pdf-figure-45",
       "figure-alt-text": "Axonometric drawing of a Type C Becontree house with two-storey rear extension zones shaded purple, labelled with the flat roof design, the maximum ground floor depth and the potential future dormer position."
     },
     {
@@ -4892,7 +4892,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-de93888160",
+      "design-code-figure": "pdf-figure-45",
       "figure-alt-text": "Axonometric drawing of a Type C Becontree house with two-storey rear extension zones shaded purple, labelled with the flat roof design, the maximum ground floor depth and the potential future dormer position."
     },
     {
@@ -4955,7 +4955,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-de93888160",
+      "design-code-figure": "pdf-figure-45",
       "figure-alt-text": "Axonometric drawing of a Type C Becontree house with two-storey rear extension zones shaded purple, labelled with the flat roof design, the maximum ground floor depth and the potential future dormer position."
     },
     {
@@ -5018,7 +5018,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-06a7276334",
+      "design-code-figure": "pdf-figure-46",
       "figure-alt-text": "Axonometric drawing of a Becontree house with a code-compliant wraparound infill extension and rear dormer shaded purple, with dimensions."
     },
     {
@@ -5081,7 +5081,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-06a7276334",
+      "design-code-figure": "pdf-figure-46",
       "figure-alt-text": "Axonometric drawing of a Becontree house with a code-compliant wraparound infill extension and rear dormer shaded purple, with dimensions."
     },
     {
@@ -5144,7 +5144,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "The source refers to \"5.3.4\" for side extensions; the side extension code is at 5.3.3. Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-0dea4350c3",
+      "design-code-figure": "pdf-figure-47",
       "figure-alt-text": "Axonometric drawing, marked with a red cross, of a Becontree house with oversized wraparound and rear extensions shaded purple, showing maxed-out infill development that is not permitted."
     },
     {
@@ -5207,7 +5207,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-06a7276334",
+      "design-code-figure": "pdf-figure-46",
       "figure-alt-text": "Axonometric drawing of a Becontree house with a code-compliant wraparound infill extension and rear dormer shaded purple, with dimensions."
     },
     {
@@ -5270,7 +5270,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-8be418a28a",
+      "design-code-figure": "pdf-figure-48",
       "figure-alt-text": "Axonometric drawing of a Becontree house with a flat-roofed single-storey rear extension shaded purple, with a green sedum roof and a parapet 300mm high, plus a photo of a sedum roof."
     },
     {
@@ -5333,7 +5333,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-8be418a28a",
+      "design-code-figure": "pdf-figure-48",
       "figure-alt-text": "Axonometric drawing of a Becontree house with a flat-roofed single-storey rear extension shaded purple, with a green sedum roof and a parapet 300mm high, plus a photo of a sedum roof."
     },
     {
@@ -5396,7 +5396,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-1fc4e01954",
+      "design-code-figure": "pdf-figure-41-42",
       "figure-alt-text": "Two axonometric line drawings of Becontree houses with single-storey rear extensions shaded purple, showing the permitted depth and height."
     },
     {
@@ -5459,7 +5459,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-8be418a28a",
+      "design-code-figure": "pdf-figure-48",
       "figure-alt-text": "Axonometric drawing of a Becontree house with a flat-roofed single-storey rear extension shaded purple, with a green sedum roof and a parapet 300mm high, plus a photo of a sedum roof."
     },
     {
@@ -5522,7 +5522,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-8be418a28a",
+      "design-code-figure": "pdf-figure-48",
       "figure-alt-text": "Axonometric drawing of a Becontree house with a flat-roofed single-storey rear extension shaded purple, with a green sedum roof and a parapet 300mm high, plus a photo of a sedum roof."
     },
     {
@@ -5585,7 +5585,7 @@
       "page-number": 48,
       "end-page-number": 53,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-8be418a28a",
+      "design-code-figure": "pdf-figure-48",
       "figure-alt-text": "Axonometric drawing of a Becontree house with a flat-roofed single-storey rear extension shaded purple, with a green sedum roof and a parapet 300mm high, plus a photo of a sedum roof."
     },
     {
@@ -5648,7 +5648,7 @@
       "page-number": 54,
       "end-page-number": 56,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-a32c5c734a",
+      "design-code-figure": "pdf-figure-49",
       "figure-alt-text": "Axonometric drawing of a Becontree house with an outbuilding in the rear garden shaded blue-grey, marked up to 2500mm high, with distances from the house and boundaries."
     },
     {
@@ -5711,7 +5711,7 @@
       "page-number": 54,
       "end-page-number": 56,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-a32c5c734a",
+      "design-code-figure": "pdf-figure-49",
       "figure-alt-text": "Axonometric drawing of a Becontree house with an outbuilding in the rear garden shaded blue-grey, marked up to 2500mm high, with distances from the house and boundaries."
     },
     {
@@ -5774,7 +5774,7 @@
       "page-number": 54,
       "end-page-number": 56,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-a32c5c734a",
+      "design-code-figure": "pdf-figure-49",
       "figure-alt-text": "Axonometric drawing of a Becontree house with an outbuilding in the rear garden shaded blue-grey, marked up to 2500mm high, with distances from the house and boundaries."
     },
     {
@@ -5837,7 +5837,7 @@
       "page-number": 54,
       "end-page-number": 56,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-a32c5c734a",
+      "design-code-figure": "pdf-figure-49",
       "figure-alt-text": "Axonometric drawing of a Becontree house with an outbuilding in the rear garden shaded blue-grey, marked up to 2500mm high, with distances from the house and boundaries."
     },
     {
@@ -5900,7 +5900,7 @@
       "page-number": 54,
       "end-page-number": 56,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-a32c5c734a",
+      "design-code-figure": "pdf-figure-49",
       "figure-alt-text": "Axonometric drawing of a Becontree house with an outbuilding in the rear garden shaded blue-grey, marked up to 2500mm high, with distances from the house and boundaries."
     },
     {
@@ -5963,7 +5963,7 @@
       "page-number": 54,
       "end-page-number": 56,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-a32c5c734a",
+      "design-code-figure": "pdf-figure-49",
       "figure-alt-text": "Axonometric drawing of a Becontree house with an outbuilding in the rear garden shaded blue-grey, marked up to 2500mm high, with distances from the house and boundaries."
     },
     {
@@ -6026,7 +6026,7 @@
       "page-number": 54,
       "end-page-number": 56,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-a32c5c734a",
+      "design-code-figure": "pdf-figure-49",
       "figure-alt-text": "Axonometric drawing of a Becontree house with an outbuilding in the rear garden shaded blue-grey, marked up to 2500mm high, with distances from the house and boundaries."
     },
     {
@@ -6089,7 +6089,7 @@
       "page-number": 54,
       "end-page-number": 56,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-a32c5c734a",
+      "design-code-figure": "pdf-figure-49",
       "figure-alt-text": "Axonometric drawing of a Becontree house with an outbuilding in the rear garden shaded blue-grey, marked up to 2500mm high, with distances from the house and boundaries."
     },
     {
@@ -6152,7 +6152,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b63d6a1844",
+      "design-code-figure": "pdf-figure-50-51",
       "figure-alt-text": "Two axonometric drawings of a corner green between Becontree homes, outside the property boundary, with trees and planting, comparing front-facing and side-facing entrances."
     },
     {
@@ -6215,7 +6215,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b63d6a1844",
+      "design-code-figure": "pdf-figure-50-51",
       "figure-alt-text": "Two axonometric drawings of a corner green between Becontree homes, outside the property boundary, with trees and planting, comparing front-facing and side-facing entrances."
     },
     {
@@ -6278,7 +6278,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b63d6a1844",
+      "design-code-figure": "pdf-figure-50-51",
       "figure-alt-text": "Two axonometric drawings of a corner green between Becontree homes, outside the property boundary, with trees and planting, comparing front-facing and side-facing entrances."
     },
     {
@@ -6341,7 +6341,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b63d6a1844",
+      "design-code-figure": "pdf-figure-50-51",
       "figure-alt-text": "Two axonometric drawings of a corner green between Becontree homes, outside the property boundary, with trees and planting, comparing front-facing and side-facing entrances."
     },
     {
@@ -6404,7 +6404,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b63d6a1844",
+      "design-code-figure": "pdf-figure-50-51",
       "figure-alt-text": "Two axonometric drawings of a corner green between Becontree homes, outside the property boundary, with trees and planting, comparing front-facing and side-facing entrances."
     },
     {
@@ -6467,7 +6467,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b63d6a1844",
+      "design-code-figure": "pdf-figure-50-51",
       "figure-alt-text": "Two axonometric drawings of a corner green between Becontree homes, outside the property boundary, with trees and planting, comparing front-facing and side-facing entrances."
     },
     {
@@ -6530,7 +6530,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b63d6a1844",
+      "design-code-figure": "pdf-figure-50-51",
       "figure-alt-text": "Two axonometric drawings of a corner green between Becontree homes, outside the property boundary, with trees and planting, comparing front-facing and side-facing entrances."
     },
     {
@@ -6593,7 +6593,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-e205439abc",
+      "design-code-figure": "pdf-figure-54",
       "figure-alt-text": "Axonometric drawing, marked with a green tick, of a front corner plot Becontree house with a porch and a side addition shaded green, compliant with the code, and a shaded corner garden."
     },
     {
@@ -6656,7 +6656,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b63d6a1844",
+      "design-code-figure": "pdf-figure-50-51",
       "figure-alt-text": "Two axonometric drawings of a corner green between Becontree homes, outside the property boundary, with trees and planting, comparing front-facing and side-facing entrances."
     },
     {
@@ -6719,7 +6719,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b63d6a1844",
+      "design-code-figure": "pdf-figure-50-51",
       "figure-alt-text": "Two axonometric drawings of a corner green between Becontree homes, outside the property boundary, with trees and planting, comparing front-facing and side-facing entrances."
     },
     {
@@ -6782,7 +6782,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b3953ebc82",
+      "design-code-figure": "pdf-figure-55",
       "figure-alt-text": "Axonometric drawings, marked with a red cross, of front and rear Becontree corner plots with non-compliant side and roof extensions shaded green."
     },
     {
@@ -6845,7 +6845,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "The source labels this \"Code 5.5.3\" in one figure; the rear extension code is at 5.6.3. Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-e205439abc",
+      "design-code-figure": "pdf-figure-54",
       "figure-alt-text": "Axonometric drawing, marked with a green tick, of a front corner plot Becontree house with a porch and a side addition shaded green, compliant with the code, and a shaded corner garden."
     },
     {
@@ -6908,7 +6908,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-477aae3b8b",
+      "design-code-figure": "pdf-figure-52-53",
       "figure-alt-text": "Plan drawing of two corner plots on a junction, with green-shaded garden areas, hedges along the boundaries and trees."
     },
     {
@@ -6971,7 +6971,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-477aae3b8b",
+      "design-code-figure": "pdf-figure-52-53",
       "figure-alt-text": "Plan drawing of two corner plots on a junction, with green-shaded garden areas, hedges along the boundaries and trees."
     },
     {
@@ -7034,7 +7034,7 @@
       "page-number": 57,
       "end-page-number": 61,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-477aae3b8b",
+      "design-code-figure": "pdf-figure-52-53",
       "figure-alt-text": "Plan drawing of two corner plots on a junction, with green-shaded garden areas, hedges along the boundaries and trees."
     },
     {
@@ -7104,7 +7104,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-778d12dfd9",
+      "design-code-figure": "pdf-figure-page-65",
       "figure-alt-text": "Axonometric line drawing in gold of an infill plot behind existing homes, with an access route from the street leading to a highlighted building footprint."
     },
     {
@@ -7174,7 +7174,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-778d12dfd9",
+      "design-code-figure": "pdf-figure-page-65",
       "figure-alt-text": "Axonometric line drawing in gold of an infill plot behind existing homes, with an access route from the street leading to a highlighted building footprint."
     },
     {
@@ -7244,7 +7244,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-778d12dfd9",
+      "design-code-figure": "pdf-figure-page-65",
       "figure-alt-text": "Axonometric line drawing in gold of an infill plot behind existing homes, with an access route from the street leading to a highlighted building footprint."
     },
     {
@@ -7314,7 +7314,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-778d12dfd9",
+      "design-code-figure": "pdf-figure-page-65",
       "figure-alt-text": "Axonometric line drawing in gold of an infill plot behind existing homes, with an access route from the street leading to a highlighted building footprint."
     },
     {
@@ -7384,7 +7384,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-778d12dfd9",
+      "design-code-figure": "pdf-figure-page-65",
       "figure-alt-text": "Axonometric line drawing in gold of an infill plot behind existing homes, with an access route from the street leading to a highlighted building footprint."
     },
     {
@@ -7454,7 +7454,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-778d12dfd9",
+      "design-code-figure": "pdf-figure-page-65",
       "figure-alt-text": "Axonometric line drawing in gold of an infill plot behind existing homes, with an access route from the street leading to a highlighted building footprint."
     },
     {
@@ -7524,7 +7524,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -7594,7 +7594,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -7664,7 +7664,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -7734,7 +7734,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -7804,7 +7804,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -7874,7 +7874,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -7944,7 +7944,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -8014,7 +8014,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -8084,7 +8084,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -8154,7 +8154,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -8224,7 +8224,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -8294,7 +8294,7 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     },
     {
@@ -8364,210 +8364,264 @@
       "page-number": 62,
       "end-page-number": 67,
       "extraction-notes": "Rule wording summarised from the source – check for exact wording and diagrams.",
-      "design-code-figure": "figure-b6d2b9aa89",
+      "design-code-figure": "pdf-figure-58",
       "figure-alt-text": "Axonometric line drawing of a short Becontree terrace with a new infill house shaded gold, matching the height, roof form and building line of its neighbours."
     }
   ],
   "design-code-figures": [
     {
-      "reference": "figure-458adc6e6e",
+      "reference": "pdf-figure-20",
       "number": "20",
-      "image": "/public/images/design-codes/becontree/figure-458adc6e6e.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 29, Figure 20",
-      "page-number": 29
+      "caption": "Example of no prevailing material: street & axo view",
+      "image": "/public/images/design-codes/becontree/figure-20.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 29, Figure 20",
+      "page-number": 29,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-0a8859cadd",
+      "reference": "pdf-figure-19",
       "number": "19",
-      "image": "/public/images/design-codes/becontree/figure-0a8859cadd.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 29, Figure 19",
-      "page-number": 29
+      "caption": "Example of single prevailing material: street & axo view",
+      "image": "/public/images/design-codes/becontree/figure-19.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 29, Figure 19",
+      "page-number": 29,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-92c17eb217",
+      "reference": "pdf-figure-23",
       "number": "23",
-      "image": "/public/images/design-codes/becontree/figure-92c17eb217.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 29, Figure 23",
-      "page-number": 29
+      "caption": "Dwellings to consider in corner",
+      "image": "/public/images/design-codes/becontree/figure-23.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 29, Figure 23",
+      "page-number": 29,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-e820a115df",
+      "reference": "pdf-figure-24",
       "number": "24",
-      "image": "/public/images/design-codes/becontree/figure-e820a115df.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 30, Figure 24",
-      "page-number": 30
+      "caption": "Primary elevation in a mid terrace",
+      "image": "/public/images/design-codes/becontree/figure-24.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 30, Figure 24",
+      "page-number": 30,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-d731e481d1",
+      "reference": "pdf-figure-25",
       "number": "25",
-      "image": "/public/images/design-codes/becontree/figure-d731e481d1.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 30, Figure 25",
-      "page-number": 30
+      "caption": "Primary elevation in an end of terrace/semi-detached/detached",
+      "image": "/public/images/design-codes/becontree/figure-25.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 30, Figure 25",
+      "page-number": 30,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-e72c4bd6c6",
-      "number": "26",
-      "image": "/public/images/design-codes/becontree/figure-e72c4bd6c6.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 31, Figure 26",
-      "page-number": 31
+      "reference": "pdf-figure-page-31",
+      "caption": "Illustrative eaves detail, precedents and suggested materials palette",
+      "image": "/public/images/design-codes/becontree/figure-page-31.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 31",
+      "page-number": 31,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-868b0d50dc",
+      "reference": "pdf-figure-28",
+      "number": "28",
+      "caption": "Side-facing porch alteration",
+      "image": "/public/images/design-codes/becontree/figure-28.webp",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 34, Figure 28",
+      "page-number": 34,
+      "image-source": "extracted from PDF"
+    },
+    {
+      "reference": "pdf-figure-27",
       "number": "27",
-      "image": "/public/images/design-codes/becontree/figure-868b0d50dc.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 34, Figure 27",
-      "page-number": 34
+      "caption": "Street-facing porch alteration",
+      "image": "/public/images/design-codes/becontree/figure-27.webp",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 34, Figure 27",
+      "page-number": 34,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-a248838e5e",
-      "number": "27",
-      "image": "/public/images/design-codes/becontree/figure-a248838e5e.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 34, Figure 27",
-      "page-number": 34
+      "reference": "pdf-figure-page-35",
+      "caption": "Single entrance porch detail, precedents and suggested material palette",
+      "image": "/public/images/design-codes/becontree/figure-page-35.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 35",
+      "page-number": 35,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-94ff37e8e6",
-      "number": "29",
-      "image": "/public/images/design-codes/becontree/figure-94ff37e8e6.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 35, Figure 29",
-      "page-number": 35
-    },
-    {
-      "reference": "figure-fb25e23bcc",
+      "reference": "pdf-figure-30",
       "number": "30",
-      "image": "/public/images/design-codes/becontree/figure-fb25e23bcc.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 38, Figure 30",
-      "page-number": 38
+      "caption": "Side extension zoning",
+      "image": "/public/images/design-codes/becontree/figure-30.webp",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 38, Figure 30",
+      "page-number": 38,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-b53588daba",
-      "number": "31",
-      "image": "/public/images/design-codes/becontree/figure-b53588daba.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 41, Figure 31",
-      "page-number": 41
+      "reference": "pdf-figure-31-32",
+      "number": "31 and 32",
+      "caption": "Single entrance front garden, and shared entrance front garden",
+      "image": "/public/images/design-codes/becontree/figure-31-32.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 41, Figures 31 and 32",
+      "page-number": 41,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-21cdcd6af2",
-      "number": "34",
-      "image": "/public/images/design-codes/becontree/figure-21cdcd6af2.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 42, Figure 34",
-      "page-number": 42
+      "reference": "pdf-figure-page-42",
+      "caption": "Example front garden layouts, permeable surface detail, permeable surfacing materials and precedents",
+      "image": "/public/images/design-codes/becontree/figure-page-42.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 42",
+      "page-number": 42,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-c26d96b358",
-      "number": "35",
-      "image": "/public/images/design-codes/becontree/figure-c26d96b358.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 43, Figure 35",
-      "page-number": 43
+      "reference": "pdf-figure-page-43",
+      "caption": "Example routing of EV charging cables, and precedents",
+      "image": "/public/images/design-codes/becontree/figure-page-43.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 43",
+      "page-number": 43,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-85bdd6f644",
-      "number": "37",
-      "image": "/public/images/design-codes/becontree/figure-85bdd6f644.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 46, Figure 37",
-      "page-number": 46
+      "reference": "pdf-figure-37-38",
+      "number": "37 and 38",
+      "caption": "Roof alteration and solar array on semi-detached homes, and on corner homes",
+      "image": "/public/images/design-codes/becontree/figure-37-38.webp",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 46, Figures 37 and 38",
+      "page-number": 46,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-994284433f",
-      "image": "/public/images/design-codes/becontree/figure-994284433f.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 47",
-      "page-number": 47
+      "reference": "pdf-figure-page-47-precedents",
+      "caption": "Dormer precedents",
+      "image": "/public/images/design-codes/becontree/figure-page-47-precedents.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 47",
+      "page-number": 47,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-39b027fa72",
-      "image": "/public/images/design-codes/becontree/figure-39b027fa72.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 47",
-      "page-number": 47
+      "reference": "pdf-figure-page-47-materials",
+      "caption": "Zinc and integrated solar panels, from the suggested material palette",
+      "image": "/public/images/design-codes/becontree/figure-page-47-materials.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 47",
+      "page-number": 47,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-1fc4e01954",
-      "number": "41",
-      "image": "/public/images/design-codes/becontree/figure-1fc4e01954.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 50, Figure 41",
-      "page-number": 50
+      "reference": "pdf-figure-41-42",
+      "number": "41 and 42",
+      "caption": "One storey and two storey rear extension alteration zoning",
+      "image": "/public/images/design-codes/becontree/figure-41-42.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 50, Figures 41 and 42",
+      "page-number": 50,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-de93888160",
+      "reference": "pdf-figure-45",
       "number": "45",
-      "image": "/public/images/design-codes/becontree/figure-de93888160.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 51, Figure 45",
-      "page-number": 51
+      "caption": "Two storey extension zoning on Type C homes",
+      "image": "/public/images/design-codes/becontree/figure-45.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 51, Figure 45",
+      "page-number": 51,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-78770344c4",
+      "reference": "pdf-figure-44",
       "number": "44",
-      "image": "/public/images/design-codes/becontree/figure-78770344c4.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 51, Figure 44",
-      "page-number": 51
+      "caption": "Two storey extension zoning on Type A/B homes",
+      "image": "/public/images/design-codes/becontree/figure-44.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 51, Figure 44",
+      "page-number": 51,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-06a7276334",
+      "reference": "pdf-figure-46",
       "number": "46",
-      "image": "/public/images/design-codes/becontree/figure-06a7276334.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 52, Figure 46",
-      "page-number": 52
+      "caption": "Wraparound infill permitted - code compliant alterations",
+      "image": "/public/images/design-codes/becontree/figure-46.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 52, Figure 46",
+      "page-number": 52,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-0dea4350c3",
+      "reference": "pdf-figure-47",
       "number": "47",
-      "image": "/public/images/design-codes/becontree/figure-0dea4350c3.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 52, Figure 47",
-      "page-number": 52
+      "caption": "Wraparound infill not permitted - maxed out development",
+      "image": "/public/images/design-codes/becontree/figure-47.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 52, Figure 47",
+      "page-number": 52,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-8be418a28a",
+      "reference": "pdf-figure-48",
       "number": "48",
-      "image": "/public/images/design-codes/becontree/figure-8be418a28a.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 53, Figure 48",
-      "page-number": 53
+      "caption": "Flat roof single storey rear extension with green roof",
+      "image": "/public/images/design-codes/becontree/figure-48.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 53, Figure 48",
+      "page-number": 53,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-a32c5c734a",
+      "reference": "pdf-figure-49",
       "number": "49",
-      "image": "/public/images/design-codes/becontree/figure-a32c5c734a.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 56, Figure 49",
-      "page-number": 56
+      "caption": "Outbuilding zoning",
+      "image": "/public/images/design-codes/becontree/figure-49.webp",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 56, Figure 49",
+      "page-number": 56,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-b63d6a1844",
-      "number": "50",
-      "image": "/public/images/design-codes/becontree/figure-b63d6a1844.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 59, Figure 50",
-      "page-number": 59
+      "reference": "pdf-figure-50-51",
+      "number": "50 and 51",
+      "caption": "Corner green outside the curtilage of your property with front-facing entrances, and inside it with side-facing entrances",
+      "image": "/public/images/design-codes/becontree/figure-50-51.webp",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 59, Figures 50 and 51",
+      "page-number": 59,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-e205439abc",
+      "reference": "pdf-figure-54",
       "number": "54",
-      "image": "/public/images/design-codes/becontree/figure-e205439abc.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 61, Figure 54",
-      "page-number": 61
+      "caption": "Corner Plot highlighting a compliant proposal",
+      "image": "/public/images/design-codes/becontree/figure-54.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 61, Figure 54",
+      "page-number": 61,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-b3953ebc82",
+      "reference": "pdf-figure-55",
       "number": "55",
-      "image": "/public/images/design-codes/becontree/figure-b3953ebc82.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 61, Figure 55",
-      "page-number": 61
+      "caption": "Corner plot highlighting a non - compliant proposal",
+      "image": "/public/images/design-codes/becontree/figure-55.png",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 61, Figure 55",
+      "page-number": 61,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-477aae3b8b",
-      "number": "52",
-      "image": "/public/images/design-codes/becontree/figure-477aae3b8b.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 60, Figure 52",
-      "page-number": 60
+      "reference": "pdf-figure-52-53",
+      "number": "52 and 53",
+      "caption": "Corner green with front-facing entrances, and with side-facing entrances",
+      "image": "/public/images/design-codes/becontree/figure-52-53.webp",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 60, Figures 52 and 53",
+      "page-number": 60,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-778d12dfd9",
-      "image": "/public/images/design-codes/becontree/figure-778d12dfd9.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 65",
-      "page-number": 65
+      "reference": "pdf-figure-page-65",
+      "caption": "Site development checklist: access to an infill site",
+      "image": "/public/images/design-codes/becontree/figure-page-65.webp",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 65",
+      "page-number": 65,
+      "image-source": "extracted from PDF"
     },
     {
-      "reference": "figure-b6d2b9aa89",
+      "reference": "pdf-figure-58",
       "number": "58",
-      "image": "/public/images/design-codes/becontree/figure-b6d2b9aa89.jpg",
-      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), PDF page 67, Figure 58",
-      "page-number": 67
+      "caption": "Applicable Infill development",
+      "image": "/public/images/design-codes/becontree/figure-58.webp",
+      "source": "Becontree Estate SPD and Design Code (LB Barking and Dagenham), page 67, Figure 58",
+      "page-number": 67,
+      "image-source": "extracted from PDF"
     }
   ],
   "place-types": [
