@@ -321,15 +321,17 @@ function matchesSearch (rule, search) {
 // "Medway Council" -> "medwaycouncil", for comparing what people type with names and postcodes
 const squash = text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '')
 
-// What a search matches, grouped by area: each area that matches, with a place to pin if the
-// search was a postcode or a town
+// What a search matches, grouped by area: each area that matches (byName when its own name does),
+// with the places to pin if the search was a postcode or a town. Each place says what and where it
+// is, such as "Town in Medway Council", so places that share a name can be told apart.
 function searchAreas (query) {
   const typed = squash(query)
   if (!typed) return []
   const results = new Map()
   const add = (area, pin) => {
-    if (!results.has(area.id)) results.set(area.id, { area, pins: [] })
+    if (!results.has(area.id)) results.set(area.id, { area, byName: false, pins: [] })
     if (pin) results.get(area.id).pins.push(pin)
+    else results.get(area.id).byName = true
   }
 
   for (const area of designCodeData.areas) {
@@ -343,10 +345,44 @@ function searchAreas (query) {
     const isPostcode = typed.length >= 2 && squash(postcode.postcode).startsWith(typed)
     const isPlace = typed.length >= 3 && squash(postcode.place).includes(typed)
     if (isPostcode || isPlace) {
-      add(area, { lat: postcode.lat, lng: postcode.lng, label: isPostcode ? postcode.postcode : postcode.place })
+      add(area, {
+        lat: postcode.lat,
+        lng: postcode.lng,
+        label: isPostcode ? postcode.postcode : postcode.place,
+        description: `${isPostcode ? 'Postcode' : postcode.type} in ${area.council}`
+      })
     }
   }
   return [...results.values()]
+}
+
+// What's suggested as people type in the search box (Figma node 1878:868): the councils with design
+// code rules in this prototype, and the sample places in them. Each has its name, a second line
+// saying what and where it is ("Town in Medway Council", or "Local authority" for a council), and
+// what the box reads once it's chosen ("Chatham, Medway Council"). Choosing one goes straight to
+// its area, with the place pinned.
+function areaSuggestions () {
+  const suggestions = []
+  for (const area of designCodeData.areas.filter(item => extractedFor(item.designCode))) {
+    suggestions.push({
+      id: area.id,
+      name: area.council,
+      description: 'Local authority',
+      inputValue: area.council,
+      area
+    })
+    for (const postcode of samplePostcodes.filter(item => item.area === area.id)) {
+      suggestions.push({
+        id: `${area.id}/${squash(postcode.place)}`,
+        name: postcode.place,
+        description: `${postcode.type} in ${area.council}`,
+        inputValue: `${postcode.place}, ${area.council}`,
+        area,
+        pin: { lat: postcode.lat, lng: postcode.lng, label: postcode.place }
+      })
+    }
+  }
+  return suggestions
 }
 
 // The "Add a location boundary" page for an area, with the place that was searched for
@@ -364,10 +400,18 @@ function boundaryUrl (areaId, pin) {
 // local authority, postcode or area. One match goes straight to "Add a location boundary"; several
 // are listed to choose from. "Learn more about design codes" is under Related content.
 router.get('/design-code', (req, res) => {
-  // Suggested as they're typed (up to 5): the councils with design code rules in this prototype
-  res.locals.councils = designCodeData.areas.filter(area => extractedFor(area.designCode)).map(area => area.council)
+  const suggestions = areaSuggestions()
+  // Suggested as they're typed (up to 5), as data for v5-area-autocomplete.js
+  res.locals.suggestions = suggestions.map(({ id, name, description, inputValue }) => ({ id, name, description, inputValue }))
   const search = String(req.query.q || '').trim()
   if (!('q' in req.query)) return res.render(`${VIEWS}/design-code/find`, { search })
+
+  // A suggestion was chosen (its id is in the hidden "choice" field), or what's typed is exactly what
+  // one fills the box with: go straight to that area. The box must still read what was chosen, so
+  // a choice that was then typed over isn't used.
+  const chosen = suggestions.find(item => item.id === req.query.choice && item.inputValue === search) ||
+    suggestions.find(item => squash(item.inputValue) === squash(search))
+  if (chosen) return res.redirect(boundaryUrl(chosen.area.id, chosen.pin))
 
   const render = (error, choices) => res.render(`${VIEWS}/design-code/find`, { search, error, choices })
   if (!search) return render('Enter a local authority, postcode or area')
@@ -380,15 +424,17 @@ router.get('/design-code', (req, res) => {
   if (!withRules.length) {
     return render(`There are no design code rules for ${matches.map(match => match.area.council).join(' or ')} in this prototype yet. Try ‘Medway Council’ or ‘East Riding’.`)
   }
-  if (withRules.length === 1) {
+  // One area, and no more than one place in it: go straight there
+  if (withRules.length === 1 && withRules[0].pins.length <= 1) {
     const { area, pins } = withRules[0]
-    return res.redirect(boundaryUrl(area.id, pins.length === 1 ? pins[0] : null))
+    return res.redirect(boundaryUrl(area.id, pins[0]))
   }
-  render(null, withRules.map(match => ({
-    text: match.area.council,
-    hint: match.pins.map(pin => pin.label).join(', '),
-    href: boundaryUrl(match.area.id, match.pins.length === 1 ? match.pins[0] : null)
-  })))
+  // Otherwise choose from the councils and places that match, each with what and where it is, as
+  // the suggestions have
+  render(null, withRules.flatMap(match => [
+    ...(match.byName ? [{ text: match.area.council, hint: 'Local authority', href: boundaryUrl(match.area.id) }] : []),
+    ...match.pins.map(pin => ({ text: pin.label, hint: pin.description, href: boundaryUrl(match.area.id, pin) }))
+  ]))
 })
 
 // ---- Add a location boundary ----

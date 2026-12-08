@@ -4048,8 +4048,36 @@ summary.app-dc-applied__summary {
   margin: 0;
 }
 
-// GOV.UK's accessible autocomplete on v5's Design code page (v5-council-autocomplete.js): the
-// suggested councils in GOV.UK's font
+// GOV.UK's accessible autocomplete on v5's Design code page (v5-area-autocomplete.js), from the
+// Figma frame 1878:868. The autocomplete's own styles give the menu its 2px black border, joined to
+// the box, a height of 342px before it scrolls, and the blue focused option. Each option has 2
+// lines: the name, with what's typed in bold, then what and where it is in 16px grey (white on the
+// focused option).
 .app-autocomplete .autocomplete__menu {
   @include govuk-font($size: 19);
+}
+
+// Every option is white, as in the design, rather than every other one grey
+.app-autocomplete .autocomplete__option--odd:not(.autocomplete__option--focused):not(:hover) {
+  background-color: govuk-colour("white");
+}
+
+.app-autocomplete__option,
+.app-autocomplete__name,
+.app-autocomplete__description {
+  display: block;
+}
+
+.app-autocomplete__match {
+  font-weight: $govuk-font-weight-bold;
+}
+
+.app-autocomplete__description {
+  @include govuk-font($size: 16);
+  color: govuk-functional-colour("secondary-text");
+
+  .autocomplete__option--focused &,
+  .autocomplete__option:hover & {
+    color: govuk-colour("white");
+  }
 }
