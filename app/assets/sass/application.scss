@@ -3033,6 +3033,106 @@ summary.app-dc-applied__summary {
   background-color: #cfe7de;
 }
 
+// ---- v5: the tabs under a rule (Figma nodes 1847:61572, 1847:61711, 1847:62464, 1847:61849) ----
+//
+// Every tab is made of the same rows: a bold 19px key, 180px wide, with its value 56px to the
+// right and a grey rule between rows. The panel has 30px of space above and below, and 20px at
+// the sides. On small screens the value goes under its key.
+
+.app-v5-tabs {
+  margin-bottom: 0;
+
+  .govuk-tabs__panel {
+    @include govuk-media-query($from: tablet) {
+      padding: 30px 20px;
+    }
+  }
+}
+
+.app-v5-tab__rows {
+  margin: 0;
+}
+
+// A grey rule above every row but the first in the panel, including where Where the rule applies
+// goes from its list of areas to its list of development types
+.app-v5-tab__row {
+  @include govuk-font($size: 19);
+  padding: 20px 0;
+  border-top: 1px solid #cecece;
+
+  @include govuk-media-query($from: tablet) {
+    display: flex;
+    gap: 56px;
+    align-items: flex-start;
+  }
+}
+
+.app-v5-tab__rows:first-of-type > .app-v5-tab__row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.app-v5-tab__rows:last-of-type > .app-v5-tab__row:last-child {
+  padding-bottom: 0;
+}
+
+.app-v5-tab__key {
+  font-weight: $govuk-font-weight-bold;
+  margin-bottom: 5px;
+
+  @include govuk-media-query($from: tablet) {
+    flex: 0 0 180px;
+    margin-bottom: 0;
+  }
+}
+
+// A note under the key about what it means, in 16px grey
+.app-v5-tab__hint {
+  @include govuk-font($size: 16);
+  display: block;
+  color: govuk-functional-colour("secondary-text");
+}
+
+.app-v5-tab__value {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+// Source has 16px values
+.app-v5-tab__rows--small .app-v5-tab__value {
+  @include govuk-font($size: 16);
+}
+
+// Details under a value, such as where a document is or when it was published
+.app-v5-tab__secondary {
+  @include govuk-font($size: 16);
+  display: block;
+  color: govuk-functional-colour("secondary-text");
+}
+
+.app-v5-tab__list.govuk-list,
+.app-v5-tab__links.govuk-list {
+  margin-bottom: 0;
+}
+
+.app-v5-tab__links li {
+  margin-bottom: 10px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .app-v5-tab__secondary {
+    margin-top: 6px;
+  }
+}
+
+// Text from the data, as paragraphs and lists, with no space after the last one
+.app-v5-tab__text > :last-child {
+  margin-bottom: 0;
+}
+
 // ---- v5: the rule's diagram, which people can zoom and move around ----
 //
 // A white box with a grey border and rounded corners, the shape of the Figma design's (546 by
