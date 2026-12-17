@@ -1144,7 +1144,7 @@
   }
 
   &:hover {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
   }
 
   &:focus {
@@ -1992,7 +1992,7 @@ summary.app-dc-applied__summary {
   cursor: pointer;
 
   &:hover {
-    background-color: govuk-colour("light-grey");
+    background-color: govuk-colour("black", $variant: "tint-95");
   }
 
   &:focus {
@@ -2137,7 +2137,7 @@ summary.app-dc-applied__summary {
 }
 
 .app-v3-pin--link:hover .app-v3-pin__tag {
-  background-color: govuk-colour("dark-blue");
+  background-color: govuk-colour("blue", $variant: "shade-50");
 }
 
 // Handles on a drawn area: corners, and midpoints that add a corner when dragged
@@ -2515,7 +2515,7 @@ summary.app-dc-applied__summary {
   margin: 10px 0 0;
   padding: 10px 15px;
   border-left: 5px solid govuk-functional-colour("link");
-  background-color: govuk-colour("light-grey");
+  background-color: govuk-colour("black", $variant: "tint-95");
 
   &[hidden] {
     display: none;
@@ -4028,7 +4028,7 @@ summary.app-dc-applied__summary {
 .app-v5-find__panel {
   margin-bottom: govuk-spacing(6);
   padding: 20px;
-  background-color: govuk-colour("light-grey");
+  background-color: govuk-colour("black", $variant: "tint-95");
 
   .govuk-form-group {
     margin-bottom: 30px;
